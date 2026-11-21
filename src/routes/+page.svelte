@@ -140,7 +140,7 @@
 						class="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-line bg-paper px-4 text-sm font-medium text-ink transition-all hover:bg-paper-sunk active:scale-[0.98]"
 					>
 						<Layers size={16} class="text-accent-ink" />
-						<span>Kosakata ({activeDeck.cards.length})</span>
+						<span>Kosakata</span>
 					</a>
 				{/if}
 

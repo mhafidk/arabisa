@@ -100,41 +100,32 @@
 			</h2>
 		</div>
 
-		<ol class="space-y-3.5">
-			{#each lesson.grammarNotes as note, idx (note.title)}
-				<li class="rounded-2xl bg-paper-raised p-5 shadow-card">
-					<div class="flex items-start gap-3.5">
-						<span
-							class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md bg-accent-wash text-xs font-bold text-accent-ink tabular-nums"
-						>
-							{idx + 1}
-						</span>
-						<div class="min-w-0 flex-1">
-							<h3 class="font-semibold text-ink">{note.title}</h3>
-							<p class="mt-1.5 text-sm leading-relaxed text-ink-soft">{note.body}</p>
+		<div class="space-y-3.5">
+			{#each lesson.grammarNotes as note (note.title)}
+				<div class="rounded-2xl bg-paper-raised p-5 shadow-card">
+					<h3 class="font-semibold text-ink">{note.title}</h3>
+					<p class="mt-1.5 text-sm leading-relaxed text-ink-soft">{note.body}</p>
 
-							{#if note.examples?.length}
-								<div class="mt-3.5 space-y-2 rounded-xl bg-paper-sunk/75 p-3.5">
-									{#each note.examples as ex (ex.ar)}
-										<div class="flex flex-wrap items-baseline justify-between gap-3">
-											<span class="text-sm text-ink-soft">
-												{ex.id}
-												{#if ex.tr}
-													<span class="ml-1 text-xs text-ink-faint italic">({ex.tr})</span>
-												{/if}
-											</span>
-											<span lang="ar" dir="rtl" class="text-2xl font-medium text-ink">
-												{ex.ar}
-											</span>
-										</div>
-									{/each}
+					{#if note.examples?.length}
+						<div class="mt-3.5 divide-y divide-line/60 rounded-xl bg-paper-sunk/75 px-4 py-1">
+							{#each note.examples as ex (ex.ar)}
+								<div class="flex flex-col items-center justify-center gap-1.5 py-3.5 text-center">
+									<p lang="ar" dir="rtl" class="text-2xl font-medium text-ink">
+										{ex.ar}
+									</p>
+									<p class="text-sm text-ink-soft">
+										{ex.id}
+										{#if ex.tr}
+											<span class="ml-1 text-xs text-ink-faint italic">({ex.tr})</span>
+										{/if}
+									</p>
 								</div>
-							{/if}
+							{/each}
 						</div>
-					</div>
-				</li>
+					{/if}
+				</div>
 			{/each}
-		</ol>
+		</div>
 	</section>
 
 	<!-- Section 2: Example Sentences & Dialogues -->
@@ -181,11 +172,17 @@
 
 					<ul class="divide-y divide-line">
 						{#each group.items as item, idx (idx)}
-							<li
-								class="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-							>
-								<div class="order-2 sm:order-1">
-									<div class="flex items-center gap-2">
+							<li class="flex flex-col items-center justify-center gap-2 px-5 py-5 text-center">
+								<p
+									lang="ar"
+									dir="rtl"
+									class="text-2xl font-medium text-ink sm:text-3xl"
+								>
+									{item.ar}
+								</p>
+
+								<div class="flex flex-col items-center">
+									<div class="flex items-center justify-center gap-2">
 										{#if item.speaker === 'Q'}
 											<span
 												class="rounded-md bg-accent-wash px-1.5 py-0.5 text-[11px] font-semibold text-accent-ink"
@@ -202,17 +199,9 @@
 										<p class="text-sm font-medium text-ink">{item.id}</p>
 									</div>
 									{#if showTransliteration}
-										<p class="mt-0.5 text-xs text-ink-faint italic">{item.tr}</p>
+										<p class="mt-1 text-xs text-ink-faint italic">{item.tr}</p>
 									{/if}
 								</div>
-
-								<p
-									lang="ar"
-									dir="rtl"
-									class="order-1 text-right text-2xl font-medium text-ink sm:order-2 sm:text-3xl"
-								>
-									{item.ar}
-								</p>
 							</li>
 						{/each}
 					</ul>
@@ -229,7 +218,7 @@
 					id="vocab-heading"
 					class="text-sm font-semibold tracking-wide text-ink-soft uppercase sm:text-base"
 				>
-					Daftar Kosakata ({lesson.vocabulary.length})
+					Daftar Kosakata
 				</h2>
 				{#if lesson.vocabNote}
 					<p class="mt-0.5 text-xs text-ink-faint">{lesson.vocabNote}</p>
