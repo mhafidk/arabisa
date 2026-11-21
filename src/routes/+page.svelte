@@ -41,11 +41,11 @@
 	<title>Arabisa · Materi, Flashcard & Latihan Bahasa Arab</title>
 	<meta
 		name="description"
-		content="Arabisa — Pelajari kaidah dasar, percakapan, kosakata, flashcard, dan latihan bahasa Arab secara offline."
+		content="Arabisa: Pelajari kaidah dasar, percakapan, kosakata, flashcard, dan latihan bahasa Arab secara offline."
 	/>
 </svelte:head>
 
-<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-24 sm:px-5">
+<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
 	<!-- App Header -->
 	<header class="flex items-center justify-between">
 		<div class="flex items-center gap-2.5 text-ink">
@@ -56,7 +56,7 @@
 		<div class="flex items-center gap-2">
 			<div
 				class={[
-					'flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium tabular-nums',
+					'flex h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-medium tabular-nums',
 					progress.studiedToday ? 'bg-accent-wash text-accent-ink' : 'bg-paper-sunk text-ink-soft'
 				]}
 				role="status"
@@ -76,14 +76,14 @@
 				id="theme-switcher"
 				type="button"
 				onclick={() => progress.toggleTheme()}
-				class="grid size-8 place-items-center rounded-lg bg-paper-sunk text-ink-soft transition-colors hover:text-ink active:scale-[0.96]"
+				class="grid size-11 place-items-center rounded-xl bg-paper-sunk text-ink-soft transition-colors hover:text-ink active:scale-[0.96]"
 				aria-label={progress.theme === 'dark' ? 'Ganti ke tema terang' : 'Ganti ke tema gelap'}
 				title={progress.theme === 'dark' ? 'Tema terang' : 'Tema gelap'}
 			>
 				{#if progress.theme === 'dark'}
-					<Sun size={16} />
+					<Sun size={18} />
 				{:else}
-					<Moon size={16} />
+					<Moon size={18} />
 				{/if}
 			</button>
 		</div>
@@ -107,7 +107,7 @@
 				</span>
 			</div>
 
-			<h1 id="cta-heading" class="mt-3.5 text-xl font-bold tracking-tight text-ink sm:text-2xl">
+			<h1 id="cta-heading" class="mt-3.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
 				{nextLesson.title}
 			</h1>
 
@@ -172,7 +172,7 @@
 				<ol class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
 					<li class="flex items-start gap-3 rounded-xl bg-paper-sunk/60 p-3">
 						<div
-							class="grid size-7 shrink-0 place-items-center rounded-lg bg-accent-wash text-xs font-bold text-accent-ink"
+							class="grid size-7 shrink-0 place-items-center rounded-lg bg-accent-wash text-xs font-semibold text-accent-ink"
 						>
 							1
 						</div>
@@ -186,7 +186,7 @@
 
 					<li class="flex items-start gap-3 rounded-xl bg-paper-sunk/60 p-3">
 						<div
-							class="grid size-7 shrink-0 place-items-center rounded-lg bg-accent-wash text-xs font-bold text-accent-ink"
+							class="grid size-7 shrink-0 place-items-center rounded-lg bg-accent-wash text-xs font-semibold text-accent-ink"
 						>
 							2
 						</div>
@@ -200,7 +200,7 @@
 
 					<li class="flex items-start gap-3 rounded-xl bg-paper-sunk/60 p-3">
 						<div
-							class="grid size-7 shrink-0 place-items-center rounded-lg bg-accent-wash text-xs font-bold text-accent-ink"
+							class="grid size-7 shrink-0 place-items-center rounded-lg bg-accent-wash text-xs font-semibold text-accent-ink"
 						>
 							3
 						</div>
@@ -276,7 +276,7 @@
 					>
 						<div
 							class={[
-								'relative mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg text-sm font-bold tabular-nums transition-colors',
+								'relative mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg text-sm font-semibold tabular-nums transition-colors',
 								done ? 'bg-good-wash text-good' : 'bg-accent-wash text-accent-ink'
 							]}
 						>
@@ -293,7 +293,7 @@
 
 						<div class="min-w-0 flex-1">
 							<div>
-								<p class="text-xs font-semibold tracking-wide text-ink-faint uppercase">
+								<p class="text-xs font-semibold tracking-wide text-ink-faint uppercase opacity-75">
 									{lesson.label}
 								</p>
 								<h3 class="mt-0.5 font-semibold text-ink">{lesson.title}</h3>

@@ -61,7 +61,7 @@
 	/>
 </svelte:head>
 
-<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-24 sm:px-5">
+<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
 	<!-- Header -->
 	<header class="flex items-center gap-3">
 		<a
@@ -122,7 +122,7 @@
 			autocomplete="off"
 			autocorrect="off"
 			spellcheck="false"
-			class="h-11 w-full rounded-xl border border-line bg-paper-raised pr-11 pl-10 text-sm text-ink placeholder:text-ink-soft transition-colors focus:border-accent focus:outline-none"
+			class="h-11 w-full rounded-xl border border-line bg-paper-raised pr-11 pl-10 text-sm text-ink placeholder:text-ink-soft transition-colors focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none"
 		/>
 		{#if searchQuery}
 			<button
@@ -248,7 +248,7 @@
 
 							<div class="min-w-0 flex-1">
 								<div>
-									<p class="text-[11px] font-semibold tracking-wider text-ink-soft uppercase">
+									<p class="text-[11px] font-semibold tracking-wider text-ink-soft uppercase opacity-75">
 										{lesson.label}
 									</p>
 									<h2 class="mt-0.5 text-base font-semibold leading-snug text-ink text-balance">
@@ -277,13 +277,6 @@
 								</p>
 
 								<div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-ink-faint">
-									{#if isActive}
-										<span
-											class="inline-flex items-center gap-1 rounded-md bg-accent-wash px-2.5 py-1 font-semibold text-accent-ink"
-										>
-											Lanjutkan Belajar
-										</span>
-									{/if}
 									{#if done}
 										<span
 											class="inline-flex items-center gap-1 rounded-md bg-good-wash px-2.5 py-1 font-semibold text-good"

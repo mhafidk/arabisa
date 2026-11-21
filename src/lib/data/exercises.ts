@@ -77,7 +77,7 @@ export const exercises: QuizQuestion[] = [
 		lessonLabel: 'Pelajaran 1',
 		prompt:
 			'Jika seseorang bertanya dengan menunjuk seorang dokter, pertanyaan apa yang digunakan?',
-		arabicPrompt: '... ؟ — هَذَا طَبِيبٌ.',
+		arabicPrompt: '... ؟ : هَذَا طَبِيبٌ.',
 		options: [
 			{
 				text: 'مَا هَذَا',
@@ -133,7 +133,7 @@ export const exercises: QuizQuestion[] = [
 		lessonId: 'lesson-1',
 		lessonLabel: 'Pelajaran 1',
 		prompt: 'Lengkapi jawaban untuk pertanyaan berikut: "Bukan, ini adalah sebuah kursi."',
-		arabicPrompt: 'أَهَذَا سَرِيرٌ؟ — ...',
+		arabicPrompt: 'أَهَذَا سَرِيرٌ؟ : ...',
 		options: [
 			{
 				text: 'نَعَمْ، هَذَا سَرِيرٌ.',
@@ -268,19 +268,19 @@ export const exercises: QuizQuestion[] = [
 		lessonId: 'lesson-2',
 		lessonLabel: 'Pelajaran 2',
 		prompt: 'Apa arti dari pertanyaan dan jawaban berikut?',
-		arabicPrompt: 'مَا ذَلِكَ؟ — ذَلِكَ حَجَرٌ.',
+		arabicPrompt: 'مَا ذَلِكَ؟ : ذَلِكَ حَجَرٌ.',
 		options: [
 			{
-				text: 'Apa itu? — Itu adalah sebuah batu.'
+				text: 'Apa itu? : Itu adalah sebuah batu.'
 			},
 			{
-				text: 'Siapa itu? — Itu adalah seorang imam.'
+				text: 'Siapa itu? : Itu adalah seorang imam.'
 			},
 			{
-				text: 'Apa ini? — Ini adalah sebuah batu.'
+				text: 'Apa ini? : Ini adalah sebuah batu.'
 			},
 			{
-				text: 'Apakah itu bintang? — Bukan, itu batu.'
+				text: 'Apakah itu bintang? : Bukan, itu batu.'
 			}
 		],
 		correctIndex: 0,
@@ -443,19 +443,19 @@ export const exercises: QuizQuestion[] = [
 		lessonId: 'lesson-4',
 		lessonLabel: 'Pelajaran 4',
 		prompt: 'Apa arti kalimat tanya dan jawaban berikut?',
-		arabicPrompt: 'أَيْنَ الْكِتَابُ؟ — هُوَ عَلَى الْمَكْتَبِ.',
+		arabicPrompt: 'أَيْنَ الْكِتَابُ؟ : هُوَ عَلَى الْمَكْتَبِ.',
 		options: [
 			{
-				text: 'Di mana pena itu? — Pena itu di dalam tas.'
+				text: 'Di mana pena itu? : Pena itu di dalam tas.'
 			},
 			{
-				text: 'Di mana buku itu? — Buku itu di atas meja.'
+				text: 'Di mana buku itu? : Buku itu di atas meja.'
 			},
 			{
-				text: 'Siapa di atas meja? — Hamid di atas ranjang.'
+				text: 'Siapa di atas meja? : Hamid di atas ranjang.'
 			},
 			{
-				text: 'Apakah itu buku? — Ya, buku di kamar.'
+				text: 'Apakah itu buku? : Ya, buku di kamar.'
 			}
 		],
 		correctIndex: 1,
@@ -467,7 +467,7 @@ export const exercises: QuizQuestion[] = [
 		lessonId: 'lesson-4',
 		lessonLabel: 'Pelajaran 4',
 		prompt: 'Lengkapi kalimat berikut dengan kata ganti orang yang tepat:',
-		arabicPrompt: 'أَيْنَ السَّاعَةُ؟ — ... عَلَى السَّرِيرِ.',
+		arabicPrompt: 'أَيْنَ السَّاعَةُ؟ : ... عَلَى السَّرِيرِ.',
 		options: [
 			{
 				text: 'هِيَ',

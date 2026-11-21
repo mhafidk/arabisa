@@ -4,21 +4,17 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<meta name="text-scale" content="scale" />
-		<meta name="theme-color" content="#f8f3ea" media="(prefers-color-scheme: light)" />
-		<meta name="theme-color" content="#161b26" media="(prefers-color-scheme: dark)" />
+		<meta name="theme-color" content="#f8f3ea" />
 		<link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
 		<link rel="apple-touch-icon" href="%sveltekit.assets%/icon-192.png" />
 		<script>
 			try {
 				const raw = localStorage.getItem('learn-arabic:progress-v1');
 				const saved = raw && JSON.parse(raw).theme;
-				const theme =
-					saved === 'light' || saved === 'dark'
-						? saved
-						: window.matchMedia('(prefers-color-scheme: dark)').matches
-							? 'dark'
-							: 'light';
+				const theme = saved === 'dark' ? 'dark' : 'light';
 				document.documentElement.dataset.theme = theme;
+				const meta = document.querySelector('meta[name="theme-color"]');
+				if (meta) meta.setAttribute('content', theme === 'dark' ? '#161b26' : '#f8f3ea');
 			} catch {}
 		</script>
 		%sveltekit.head%

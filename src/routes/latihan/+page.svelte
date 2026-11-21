@@ -142,12 +142,12 @@
 	/>
 </svelte:head>
 
-<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-24 sm:px-5">
+<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
 	<header class="flex items-center gap-3">
 		<a
 			id="back-to-home"
 			href={topicFilter !== 'all' ? resolve('/lesson/[id]', { id: topicFilter }) : resolve('/')}
-			class="-ml-2 grid size-10 shrink-0 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
+			class="-ml-2 grid size-11 shrink-0 place-items-center rounded-xl text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
 			aria-label={topicFilter !== 'all' ? `Kembali ke ${activeFilter.label}` : 'Kembali ke beranda'}
 		>
 			<ArrowLeft size={22} />
@@ -176,7 +176,7 @@
 				</p>
 				<p class="mt-0.5 truncate text-sm font-semibold text-ink">
 					{activeFilter.label}{activeFilter.subtitle && activeFilter.value !== 'all'
-						? ` — ${activeFilter.subtitle}`
+						? `: ${activeFilter.subtitle}`
 						: ''}
 				</p>
 			</div>

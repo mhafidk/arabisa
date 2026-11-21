@@ -8,16 +8,16 @@
 	<title>Kebijakan Privasi · Arabisa</title>
 	<meta
 		name="description"
-		content="Kebijakan Privasi aplikasi Arabisa — 100% offline dan tidak mengumpulkan data pribadi pengguna."
+		content="Kebijakan Privasi aplikasi Arabisa: 100% offline dan tidak mengumpulkan data pribadi pengguna."
 	/>
 </svelte:head>
 
-<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-24 sm:px-5">
+<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
 	<header class="flex items-center gap-3">
 		<a
 			id="back-to-tentang"
 			href={resolve('/tentang')}
-			class="-ml-2 grid size-10 shrink-0 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
+			class="-ml-2 grid size-11 shrink-0 place-items-center rounded-xl text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
 			aria-label="Kembali ke halaman Tentang"
 		>
 			<ArrowLeft size={22} />
@@ -54,9 +54,9 @@
 		<section class="space-y-2">
 			<h2 class="text-base font-semibold text-ink">2. Penyimpanan Data Lokal di Perangkat</h2>
 			<p>
-				Seluruh catatan progres belajar Anda—termasuk topik pelajaran yang telah diselesaikan,
+				Seluruh catatan progres belajar Anda (termasuk topik pelajaran yang telah diselesaikan,
 				progres hafalan <em>flashcard</em> (Leitner box), runtutan hari belajar (<em>streak</em>),
-				dan preferensi tema tampilan (terang/gelap)—disimpan semata-mata secara lokal di dalam
+				dan preferensi tema tampilan terang atau gelap) disimpan semata-mata secara lokal di dalam
 				penyimpanan internal perangkat Anda (<code>localStorage</code>).
 			</p>
 			<p>

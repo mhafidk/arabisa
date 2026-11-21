@@ -13,6 +13,8 @@
 	$effect(() => {
 		const theme = progress.theme;
 		document.documentElement.dataset.theme = theme;
+		const meta = document.querySelector('meta[name="theme-color"]');
+		if (meta) meta.setAttribute('content', theme === 'dark' ? '#161b26' : '#f8f3ea');
 		if (Capacitor.isNativePlatform()) {
 			SystemBars.setStyle({
 				style: theme === 'dark' ? SystemBarsStyle.Dark : SystemBarsStyle.Light

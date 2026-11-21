@@ -33,12 +33,12 @@
 <button
 	id="flashcard"
 	type="button"
-	class="card-scene group flex h-full w-full max-h-[26rem] flex-col items-center justify-center cursor-pointer text-center"
+	class="card-scene group flex h-full w-full max-h-[min(26rem,58dvh)] flex-col items-center justify-center cursor-pointer text-center"
 	aria-label={flipped ? 'Sembunyikan jawaban' : 'Tampilkan jawaban'}
 	aria-pressed={flipped}
 	onclick={onflip}
 >
-	<div class="card-inner relative h-full w-full min-h-[13rem]" class:flipped>
+	<div class="card-inner relative h-full w-full min-h-[11rem] sm:min-h-[13rem]" class:flipped>
 		<!-- Front -->
 		<div
 			class="card-face face-front absolute inset-0 flex flex-col items-center justify-center rounded-3xl bg-paper-raised p-6 sm:p-8 shadow-card"

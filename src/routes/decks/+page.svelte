@@ -31,13 +31,13 @@
 				<a
 					id="deck-{deck.id}"
 					href={resolve('/deck/[id]', { id: deck.id })}
-					class="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-paper-sunk/60 focus-visible:bg-paper-sunk/60 focus-visible:outline-none"
+					class="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-paper-sunk/60 focus-visible:bg-paper-sunk/60 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset focus-visible:outline-none"
 				>
 					<div class="min-w-0 flex-1">
 						<div class="flex items-baseline justify-between gap-3">
 							<h3 class="font-semibold text-ink">{deck.title}</h3>
 						</div>
-						<p class="mt-0.5 truncate text-sm text-ink">{deck.description}</p>
+						<p class="mt-0.5 text-sm text-ink line-clamp-2">{deck.description}</p>
 						<div class="mt-3 flex items-center gap-3">
 							<DeckProgress {...stats} />
 							<span class="shrink-0 text-xs font-medium text-ink tabular-nums">
@@ -55,12 +55,12 @@
 	</ul>
 {/snippet}
 
-<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-24 sm:px-5">
+<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
 	<header class="flex items-center gap-3">
 		<a
 			id="back-to-home"
 			href={resolve('/')}
-			class="-ml-2 grid size-10 place-items-center rounded-lg text-ink transition-colors hover:bg-paper-sunk hover:text-ink"
+			class="-ml-2 grid size-11 place-items-center rounded-xl text-ink transition-colors hover:bg-paper-sunk hover:text-ink"
 			aria-label="Kembali ke beranda"
 		>
 			<ArrowLeft size={22} />
@@ -96,7 +96,7 @@
 						aria-checked={progress.front === side.value}
 						onclick={() => (progress.front = side.value)}
 						class={[
-							'rounded-md px-2.5 py-1 font-medium transition-all active:scale-[0.96]',
+							'min-h-[36px] rounded-md px-3 py-1.5 font-medium transition-all active:scale-[0.96]',
 							progress.front === side.value
 								? 'bg-paper-raised text-ink shadow-sm'
 								: 'text-ink/70 hover:text-ink'

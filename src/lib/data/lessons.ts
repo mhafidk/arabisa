@@ -1538,7 +1538,7 @@ export const lessons: Lesson[] = [
 		grammarNotes: [
 			{
 				title: 'Kaidah Kesesuaian Na\'at (Kata Sifat)',
-				body: 'Kata sifat (نَعْتٌ) selalu diletakkan setelah kata benda yang disifati (مَنْعُوتٌ) dan harus cocok dengannya dalam:\n1. Gender: وَلَدٌ صَغِيرٌ (anak laki-laki kecil) vs بِنْتٌ صَغِيرَةٌ (anak perempuan kecil).\n2. Kejelasan (Alif-Lam): بَيْتٌ جَدِيدٌ (sebuah rumah baru) vs الْبَيْتُ الْجَدِيدُ (rumah baru itu).\n3. Harakat: فِي بَيْتٍ جَدِيدٍ (di dalam rumah baru — keduanya kasrah).',
+				body: 'Kata sifat (نَعْتٌ) selalu diletakkan setelah kata benda yang disifati (مَنْعُوتٌ) dan harus cocok dengannya dalam:\n1. Gender: وَلَدٌ صَغِيرٌ (anak laki-laki kecil) vs بِنْتٌ صَغِيرَةٌ (anak perempuan kecil).\n2. Kejelasan (Alif-Lam): بَيْتٌ جَدِيدٌ (sebuah rumah baru) vs الْبَيْتُ الْجَدِيدُ (rumah baru itu).\n3. Harakat: فِي بَيْتٍ جَدِيدٍ (di dalam rumah baru, keduanya kasrah).',
 				examples: [
 					{ ar: 'عَبَّاسٌ تَاجِرٌ غَنِيٌّ', tr: 'ʿAbbāsun tājirun ghaniyyun', id: 'Abbas adalah pedagang yang kaya.' },
 					{

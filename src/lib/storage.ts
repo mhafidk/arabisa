@@ -22,6 +22,6 @@ export function save<T>(key: string, value: T): void {
 	try {
 		localStorage.setItem(PREFIX + key, JSON.stringify(value));
 	} catch {
-		// Storage full or unavailable — progress just won't persist this time.
+		// Storage full or unavailable: progress just won't persist this time.
 	}
 }

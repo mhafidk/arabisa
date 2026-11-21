@@ -52,7 +52,7 @@
 {#if !hidden}
 	<nav
 		aria-label="Navigasi utama"
-		class="fixed right-0 bottom-0 left-0 z-30 border-t border-line bg-paper-raised/95 backdrop-blur-md"
+		class="fixed right-0 bottom-0 left-0 z-30 border-t border-line bg-paper-raised"
 	>
 		<div
 			class="mx-auto grid max-w-xl grid-cols-5 px-1.5 pt-1.5 pb-[calc(0.375rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))]"

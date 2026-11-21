@@ -44,20 +44,20 @@
 	<meta name="description" content={lesson.summary} />
 </svelte:head>
 
-<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-24 sm:px-5">
+<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
 	<!-- Top Navigation Header -->
 	<header class="flex items-center gap-3">
 		<a
 			id="back-to-home"
 			href={resolve('/')}
-			class="-ml-2 grid size-10 shrink-0 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
+			class="-ml-2 grid size-11 shrink-0 place-items-center rounded-xl text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
 			aria-label="Kembali ke beranda"
 		>
 			<ArrowLeft size={22} />
 		</a>
 		<div class="min-w-0 flex-1">
 			<p class="text-xs font-semibold tracking-wide text-ink uppercase">{lesson.label}</p>
-			<h1 class="truncate text-lg leading-tight font-semibold text-ink">{lesson.title}</h1>
+			<h1 class="text-base sm:text-lg leading-snug font-semibold text-ink line-clamp-2">{lesson.title}</h1>
 		</div>
 	</header>
 
@@ -78,7 +78,7 @@
 					{lesson.coreConcept.highlightAr}
 				</p>
 				<p class="mt-1 text-xs text-ink">
-					<span class="italic text-latin">{lesson.coreConcept.highlightTr}</span> — {lesson.coreConcept
+					<span class="italic text-latin">{lesson.coreConcept.highlightTr}</span>: {lesson.coreConcept
 						.highlightId}
 				</p>
 			</div>
@@ -146,7 +146,7 @@
 				onclick={() => (showTransliteration = !showTransliteration)}
 				aria-pressed={showTransliteration}
 				class={[
-					'rounded-lg px-2.5 py-1 text-xs font-medium transition-colors active:scale-[0.97]',
+					'min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors active:scale-[0.97]',
 					showTransliteration
 						? 'bg-accent-wash text-accent-ink'
 						: 'bg-paper-sunk text-ink-faint hover:text-ink-soft'
@@ -226,7 +226,7 @@
 			</div>
 
 			{#if categories.length > 2}
-				<div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter kategori kosakata">
+				<div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori kosakata">
 					{#each categories as cat (cat)}
 						<button
 							type="button"
@@ -234,7 +234,7 @@
 							aria-selected={selectedCategory === cat}
 							onclick={() => (selectedCategory = cat)}
 							class={[
-								'rounded-lg px-2.5 py-1 text-xs font-medium transition-colors active:scale-[0.97]',
+								'min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors active:scale-[0.97]',
 								selectedCategory === cat
 									? 'bg-ink text-paper'
 									: 'bg-paper-sunk text-ink-soft hover:text-ink'

@@ -38,7 +38,7 @@
 		missed.clear();
 	}
 
-	// Restart only when the deck changes — not every time progress is saved.
+	// Restart only when the deck changes, not every time progress is saved.
 	$effect.pre(() => {
 		const d = deck;
 		untrack(() => start(d));
@@ -171,7 +171,7 @@
 		{:else if current}
 			<section class="flex flex-1 min-h-0 flex-col items-center justify-center py-2 sm:py-4">
 				{#key current.id + cleared}
-					<div class="card-enter flex h-full w-full max-h-[26rem] flex-col items-center justify-center">
+					<div class="card-enter flex h-full w-full max-h-[min(26rem,58dvh)] flex-col items-center justify-center">
 						<Flashcard
 							card={current}
 							front={progress.front}
