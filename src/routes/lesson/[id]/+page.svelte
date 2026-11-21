@@ -66,7 +66,7 @@
 		<div class="border-b border-line pb-5">
 			<div>
 				<span
-					class="inline-flex items-center gap-1.5 rounded-md bg-accent-wash px-2.5 py-0.5 text-xs font-semibold text-ink"
+					class="inline-flex items-center gap-1.5 rounded-md bg-accent-wash px-2.5 py-0.5 text-xs font-semibold text-accent"
 				>
 					Konsep Utama
 				</span>
@@ -185,13 +185,13 @@
 									<div class="flex items-center justify-center gap-2">
 										{#if item.speaker === 'Q'}
 											<span
-												class="rounded-md bg-accent-wash px-1.5 py-0.5 text-[11px] font-semibold text-ink"
+												class="rounded-md bg-accent-wash px-1.5 py-0.5 text-[11px] font-semibold text-accent"
 											>
 												Tanya
 											</span>
 										{:else if item.speaker === 'A'}
 											<span
-												class="rounded-md bg-good-wash px-1.5 py-0.5 text-[11px] font-semibold text-ink"
+												class="rounded-md bg-good-wash px-1.5 py-0.5 text-[11px] font-semibold text-good"
 											>
 												Jawab
 											</span>
