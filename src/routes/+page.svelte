@@ -97,10 +97,10 @@
 					class="inline-flex items-center gap-1.5 rounded-md bg-accent-wash px-2.5 py-1 text-xs font-semibold text-accent-ink"
 				>
 					{allCompleted
-						? 'Semua Topik Selesai'
+						? 'Semua topik selesai'
 						: completedCount === 0
-							? 'Mulai Belajar'
-							: 'Lanjutkan Belajar'}
+							? 'Mulai belajar'
+							: 'Lanjutkan belajar'}
 				</span>
 				<span class="text-xs font-semibold tracking-wide text-ink-faint uppercase">
 					{nextLesson.label}
@@ -207,7 +207,7 @@
 						<div class="min-w-0">
 							<p class="text-xs font-semibold text-ink">Uji Soal</p>
 							<p class="mt-0.5 text-[11px] leading-snug text-ink-soft">
-								Jawab kuis interaktif untuk memastikan pemahaman.
+								Kerjakan soal pilihan ganda untuk menguji pemahamanmu.
 							</p>
 						</div>
 					</li>
@@ -258,7 +258,7 @@
 				href={resolve('/materi')}
 				class="inline-flex items-center gap-1 text-xs font-semibold text-accent-ink hover:underline"
 			>
-				<span>Lihat Semua ({lessons.length})</span>
+				<span>Lihat semua ({lessons.length})</span>
 				<ArrowRight size={14} />
 			</a>
 		</div>
@@ -355,7 +355,7 @@
 				href={resolve('/materi')}
 				class="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-paper-raised font-semibold text-ink shadow-card transition-colors hover:bg-paper-sunk/60"
 			>
-				<span>Buka Seluruh Materi ({lessons.length} Pelajaran)</span>
+				<span>Buka seluruh materi ({lessons.length} pelajaran)</span>
 				<ArrowRight size={16} />
 			</a>
 		</div>

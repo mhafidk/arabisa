@@ -71,7 +71,7 @@ export const lessons: Lesson[] = [
 			highlightTr: 'hādhā',
 			highlightId: 'ini (tunggal mudzakkar)',
 			description:
-				'Pelajaran ini memperkenalkan kata tunjuk (isim isyarah) tunggal mudzakkar هَذَا (hādhā) yang berarti "ini". Kata ini digunakan untuk menunjuk benda, hewan, atau orang (laki-laki) yang berada di dekat kita.'
+				'Kata tunjuk (isim isyarah) tunggal mudzakkar هَذَا (hādhā) berarti "ini" dan digunakan untuk menunjuk benda, hewan, atau orang (laki-laki) yang berada di dekat kita.'
 		},
 		grammarNotes: [
 			{
@@ -253,7 +253,7 @@ export const lessons: Lesson[] = [
 			highlightTr: 'dhālika  •  wa',
 			highlightId: 'itu  •  dan',
 			description:
-				'Pelajaran ini memperkenalkan kata tunjuk tunggal mudzakkar ذَلِكَ (dhālika) yang berarti "itu" untuk menunjuk benda atau orang yang berada jauh dari pembicara, serta kata hubung وَ (wa) yang berarti "dan".'
+				'Kata tunjuk tunggal mudzakkar ذَلِكَ (dhālika) berarti "itu" untuk menunjuk benda atau orang yang berada jauh dari pembicara, sedangkan kata hubung وَ (wa) berarti "dan" untuk menggabungkan dua kalimat.'
 		},
 		grammarNotes: [
 			{
@@ -388,7 +388,7 @@ export const lessons: Lesson[] = [
 			highlightTr: 'al-  •  baitun → al-baitu',
 			highlightId: 'itu / tersebut (kata benda tertentu)',
 			description:
-				'Pelajaran ini memperkenalkan cara mengubah kata benda umum (nakirah) menjadi kata benda tertentu (ma\'rifah) dengan menambahkan awalan ال (al-), serta cara menyusun kalimat nominal sederhana menggunakan subjek tertentu dan kata sifat (contoh: "Pintu itu terbuka").'
+				'Awalan ال (al-) mengubah kata benda umum (nakirah) menjadi kata benda tertentu (ma\'rifah). Subjek berawalan ال dapat dipasangkan dengan kata sifat tanpa ال untuk menyusun kalimat nominal sederhana (contoh: "Pintu itu terbuka").'
 		},
 		grammarNotes: [
 			{
@@ -577,7 +577,7 @@ export const lessons: Lesson[] = [
 			highlightTr: 'fī l-baiti  •  \'alā l-maktabi',
 			highlightId: 'di dalam rumah  •  di atas meja',
 			description:
-				'Pelajaran ini mengenalkan huruf jar (kata depan). Ketika kata benda diawali huruf jar, harakat akhirnya berubah dari dhammah (-u/-un) menjadi kasrah (-i/-in), yang disebut keadaan majrūr. Kita juga mempelajari kata ganti هُوَ (dia mudzakkar) dan هِيَ (dia muannats).'
+				'Ketika kata benda diawali huruf jar (kata depan), harakat akhirnya berubah dari dhammah (-u/-un) menjadi kasrah (-i/-in), yang disebut keadaan majrūr. Kata ganti هُوَ (dia mudzakkar) dan هِيَ (dia muannats) digunakan untuk menggantikan kata benda maupun orang.'
 		},
 		grammarNotes: [
 			{
@@ -987,7 +987,7 @@ export const lessons: Lesson[] = [
 			highlightTr: 'hādhā waladun wa hādhihi bintun',
 			highlightId: 'ini anak laki-laki dan ini anak perempuan',
 			description:
-				'Pelajaran ini mengenalkan kata tunjuk tunggal perempuan هَذِهِ (hādhihi = ini). Kita belajar mengenali kata muannats melalui ta marbuthah (ة), jenis biologis wanita, dan anggota tubuh berpasangan (mata, telinga, tangan, kaki), serta huruf kepemilikan لِـ (milik/untuk).'
+				'Kata tunjuk tunggal perempuan هَذِهِ (hādhihi) berarti "ini". Kata benda muannats dikenali melalui akhiran ta marbuthah (ة), jenis biologis perempuan, atau anggota tubuh yang berpasangan (mata, telinga, tangan, kaki), sedangkan huruf لِـ menyatakan kepemilikan ("milik/untuk").'
 		},
 		grammarNotes: [
 			{
@@ -1533,7 +1533,7 @@ export const lessons: Lesson[] = [
 			highlightTr: 'tājirun ghaniyyun  •  al-mudarrisu l-jadīdu',
 			highlightId: 'pedagang kaya (nakirah)  •  guru baru itu (ma\'rifah)',
 			description:
-				'Dalam bahasa Arab, kata sifat (na\'at) diletakkan SETELAH kata benda yang disifati (man\'ut). Kata sifat wajib menyamai kata bendanya dalam tiga hal: jenis kelamin (mudzakkar/muannats), status ketertentuan (pakai ال atau tanwin), dan harakat akhir.'
+				'Dalam bahasa Arab, kata sifat (na\'at) selalu diletakkan setelah kata benda yang disifati (man\'ut). Kata sifat wajib menyamai kata bendanya dalam tiga hal: jenis kelamin (mudzakkar/muannats), status ketertentuan (pakai ال atau tanwin), dan harakat akhir.'
 		},
 		grammarNotes: [
 			{
@@ -1769,7 +1769,7 @@ export const lessons: Lesson[] = [
 			highlightTr: 'kitābī  •  kitābuka  •  kitābuhu  •  kitābuhā',
 			highlightId: 'bukuku  •  bukumu (lk)  •  bukunya (lk)  •  bukunya (pr)',
 			description:
-				'Pelajaran ini mengenalkan kata ganti kepemilikan yang ditempel langsung di akhir kata benda: ـِي (-ī = -ku), ـكَ (-ka = -mu pria), ـهُ (-hu = -nya pria), dan ـهَا (-hā = -nya wanita). Pelajaran ini juga mengulas kata sambung kebersamaan مَعَ (bersama) dan perubahan kata kerja lampau untuk subjek aku (ذَهَبْتُ) dan kamu (ذَهَبْتَ).'
+				'Kata ganti kepemilikan ditempel langsung di akhir kata benda: ـِي (-ī = -ku), ـكَ (-ka = -mu pria), ـهُ (-hu = -nya pria), dan ـهَا (-hā = -nya wanita). Preposisi مَعَ menyatakan kebersamaan ("bersama"), sedangkan kata kerja lampau berubah akhiran untuk subjek aku (ذَهَبْتُ) dan kamu (ذَهَبْتَ).'
 		},
 		grammarNotes: [
 			{

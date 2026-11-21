@@ -11,11 +11,11 @@
 	const faqs = [
 		{
 			q: 'Bagaimana urutan belajar yang disarankan di aplikasi ini?',
-			a: 'Mulailah dengan membaca kaidah dan contoh percakapan pada menu Materi Pembelajaran (Pelajaran 1, 2, dan seterusnya). Setelah memahami konsepnya, gunakan menu Flashcard untuk menghafal kosakata pelajaran tersebut, lalu uji pemahaman Anda di menu Latihan Soal.'
+			a: 'Mulailah dengan membaca kaidah dan contoh percakapan pada menu Materi Pembelajaran (Pelajaran 1, 2, dan seterusnya). Setelah memahami konsepnya, gunakan menu Flashcard untuk menghafal kosakata pelajaran tersebut, lalu uji pemahamanmu di menu Latihan Soal.'
 		},
 		{
 			q: 'Mengapa progres Flashcard belum langsung menjadi "Dikuasai" setelah 1 kali selesai?',
-			a: 'Aplikasi ini menggunakan metode pengulangan berjarak (Leitner Box). Saat Anda menjawab benar untuk pertama kali, kartu masuk ke tahap "Sedang dipelajari". Kartu baru dihitung sebagai "Dikuasai" setelah Anda berhasil menjawabnya dengan benar sebanyak 3 kali berturut-turut.'
+			a: 'Aplikasi ini menggunakan metode pengulangan berjarak (Leitner Box). Saat kamu menjawab benar untuk pertama kali, kartu masuk ke tahap "Sedang dipelajari". Kartu baru dihitung sebagai "Dikuasai" setelah kamu menjawabnya dengan benar sebanyak 3 kali berturut-turut.'
 		},
 		{
 			q: 'Apakah aplikasi ini membutuhkan koneksi internet?',
@@ -23,11 +23,11 @@
 		},
 		{
 			q: 'Apakah progres belajar saya aman jika aplikasi ditutup?',
-			a: 'Ya. Progres topik yang selesai, hafalan flashcard, runtutan hari belajar (streak), dan pilihan tema disimpan secara otomatis di penyimpanan internal perangkat Anda. Data hanya akan terhapus jika Anda menghapus data aplikasi atau mencopot pemasangan (uninstall) aplikasi.'
+			a: 'Ya. Progres topik yang selesai, hafalan flashcard, runtutan hari belajar (streak), dan pilihan tema disimpan otomatis di penyimpanan internal perangkatmu. Data hanya akan terhapus jika kamu menghapus data aplikasi atau mencopot pemasangan (uninstall) aplikasi.'
 		},
 		{
 			q: 'Apa rujukan materi bahasa Arab yang digunakan?',
-			a: 'Seluruh materi disusun dan diadaptasi ke dalam bahasa Indonesia dari buku pembelajaran bahasa Arab "Madinah Arabic Book" (Durūs al-Lughah al-ʿArabiyyah li-Ghayr an-Nāṭiqīna bihā) karya Dr. V. Abdur Rahim, mantan Profesor Bahasa Arab di Universitas Islam Madinah dan Direktur Pusat Penerjemahan di Kompleks Percetakan Al-Qur\'an Raja Fahd.'
+			a: 'Seluruh materi disusun dan diadaptasi ke dalam bahasa Indonesia dari seri 8 buku "Madinah Arabic Book" (Durūs al-Lughah al-ʿArabiyyah li-Ghayr an-Nāṭiqīna bihā) karya Dr. V. Abdur Rahim, mantan Profesor Bahasa Arab di Universitas Islam Madinah dan Direktur Pusat Penerjemahan di Kompleks Percetakan Al-Qur\'an Raja Fahd. Saat ini aplikasi mencakup buku pertama (Madinah Arabic Book 1) yang terdiri dari 10 pelajaran.'
 		},
 		{
 			q: 'Ke mana saya dapat menyampaikan masukan, kritik, atau pertanyaan?',
@@ -80,18 +80,18 @@
 		</div>
 
 		<p class="mt-3.5 text-sm leading-relaxed text-ink-soft">
-			Aplikasi ini dirancang agar siapa saja dapat mempelajari dasar-dasar bahasa Arab secara
-			bertahap, ringkas, dan mudah dipahami dalam bahasa Indonesia, langsung dari ponsel tanpa
-			gangguan iklan maupun keharusan membuat akun.
+			Arabisa membantu kamu mempelajari dasar-dasar bahasa Arab dalam bahasa Indonesia langsung dari
+			ponsel, tanpa gangguan iklan dan tanpa perlu membuat akun.
 		</p>
 
 		<p class="mt-2.5 text-sm leading-relaxed text-ink-soft">
-			Seluruh materi pembelajaran di aplikasi ini disusun berdasarkan buku <strong
+			Materi pembelajaran disusun dari seri 8 buku <strong
 				class="font-semibold text-ink">Madinah Arabic Book</strong
 			>
 			karya <strong class="font-semibold text-ink">Dr. V. Abdur Rahim</strong>, mantan Profesor
 			Bahasa Arab di Universitas Islam Madinah dan Direktur Pusat Penerjemahan di Kompleks
-			Percetakan Al-Qur'an Raja Fahd (<em>King Fahd Qur'an Printing Complex</em>).
+			Percetakan Al-Qur'an Raja Fahd (<em>King Fahd Qur'an Printing Complex</em>). Saat ini aplikasi
+			mencakup buku pertama yang terdiri dari 10 pelajaran.
 		</p>
 
 		<div class="mt-4 grid grid-cols-1 gap-2.5 border-t border-line pt-4 sm:grid-cols-3">
@@ -100,7 +100,7 @@
 				<div>
 					<p class="text-xs font-semibold text-ink">Materi Bertahap</p>
 					<p class="mt-0.5 text-[11px] leading-snug text-ink-faint">
-						Berdasarkan kurikulum Madina Arabic Reader
+						10 pelajaran dari Madinah Arabic Book 1
 					</p>
 				</div>
 			</div>
@@ -110,7 +110,7 @@
 				<div>
 					<p class="text-xs font-semibold text-ink">Metode Leitner</p>
 					<p class="mt-0.5 text-[11px] leading-snug text-ink-faint">
-						Kartu hafalan pintar yang fokus pada kata sulit
+						Mengulang kata yang belum hafal lebih sering
 					</p>
 				</div>
 			</div>
@@ -120,7 +120,7 @@
 				<div>
 					<p class="text-xs font-semibold text-ink">100% Offline</p>
 					<p class="mt-0.5 text-[11px] leading-snug text-ink-faint">
-						Tanpa internet, semua progres tersimpan di perangkat
+						Tanpa internet, semua progres tersimpan di perangkatmu
 					</p>
 				</div>
 			</div>
@@ -131,7 +131,7 @@
 				class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-ink hover:underline"
 			>
 				<ShieldCheck size={15} />
-				<span>Baca Kebijakan Privasi (Privacy Policy)</span>
+				<span>Baca kebijakan privasi</span>
 			</a>
 		</div>
 	</section>

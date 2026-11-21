@@ -35,8 +35,7 @@
 			<ShieldCheck size={20} class="mt-0.5 shrink-0 text-good" />
 			<p class="text-xs leading-relaxed">
 				<strong class="font-semibold">Ringkasan:</strong> Arabisa berjalan 100% secara offline. Kami tidak
-				mengumpulkan, menyimpan di server, melacak, atau membagikan data pribadi apa pun dari perangkat
-				Anda.
+				mengumpulkan, menyimpan di server, melacak, atau membagikan data pribadi apa pun dari perangkatmu.
 			</p>
 		</div>
 
@@ -54,13 +53,14 @@
 		<section class="space-y-2">
 			<h2 class="text-base font-semibold text-ink">2. Penyimpanan Data Lokal di Perangkat</h2>
 			<p>
-				Seluruh catatan progres belajar Anda (termasuk topik pelajaran yang telah diselesaikan,
-				progres hafalan <em>flashcard</em> (Leitner box), runtutan hari belajar (<em>streak</em>),
-				dan preferensi tema tampilan terang atau gelap) disimpan semata-mata secara lokal di dalam
-				penyimpanan internal perangkat Anda (<code>localStorage</code>).
+				Seluruh catatan progres belajarmu, meliputi topik pelajaran yang selesai, progres hafalan
+				<em>flashcard</em> (Leitner box), runtutan hari belajar (<em>streak</em>), serta pilihan tema
+				tampilan terang atau gelap, disimpan secara lokal di penyimpanan internal perangkatmu (<code
+					>localStorage</code
+				>).
 			</p>
 			<p>
-				Data tersebut tidak pernah dikirim ke server mana pun dan dapat Anda hapus kapan saja dengan
+				Data tersebut tidak pernah dikirim ke server mana pun dan dapat kamu hapus kapan saja dengan
 				menghapus data aplikasi melalui pengaturan perangkat atau mencopot pemasangan (<em
 					>uninstall</em
 				>) aplikasi.
@@ -96,7 +96,7 @@
 		<section class="space-y-2 border-t border-line pt-4">
 			<h2 class="text-base font-semibold text-ink">6. Kontak</h2>
 			<p>
-				Jika Anda memiliki pertanyaan mengenai Kebijakan Privasi ini, silakan hubungi pengembang
+				Jika kamu memiliki pertanyaan mengenai Kebijakan Privasi ini, silakan hubungi pengembang
 				melalui email di
 				<a
 					href="mailto:mhafidk@gmail.com"

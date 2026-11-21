@@ -19,7 +19,7 @@
 	<title>Kartu Hafalan · Arabisa</title>
 	<meta
 		name="description"
-		content="Latih kosakata bahasa Arab Anda dengan kartu hafalan. Bisa digunakan secara offline."
+		content="Latih kosakata bahasa Arabmu dengan kartu hafalan. Bisa digunakan secara offline."
 	/>
 </svelte:head>
 
@@ -114,7 +114,7 @@
 			id="lesson-decks-heading"
 			class="mb-2.5 text-xs font-semibold tracking-wide text-ink-soft uppercase"
 		>
-			Berdasarkan Pelajaran (Madina Arabic Reader)
+			Berdasarkan Pelajaran (Madinah Arabic Book 1)
 		</h2>
 		{@render deckList(lessonDecks)}
 	</section>

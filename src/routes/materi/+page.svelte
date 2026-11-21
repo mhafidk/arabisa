@@ -77,9 +77,9 @@
 				Materi Pembelajaran
 			</h1>
 			<p class="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-ink-soft">
-				<span>Madina Arabic Reader 1</span>
+				<span>Madinah Arabic Book 1</span>
 				<span class="text-ink-faint" aria-hidden="true">·</span>
-				<span class="tabular-nums">{lessons.length} Pelajaran</span>
+				<span class="tabular-nums">{lessons.length} pelajaran</span>
 			</p>
 		</div>
 	</header>
@@ -162,7 +162,7 @@
 					: 'bg-paper-raised border border-line text-ink-soft hover:bg-paper-sunk hover:text-ink'
 			]}
 		>
-			Belum Selesai ({lessons.length - completedCount})
+			Belum selesai ({lessons.length - completedCount})
 		</button>
 		<button
 			type="button"
@@ -196,7 +196,7 @@
 					}}
 					class="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-paper transition-all hover:bg-ink/90 active:scale-[0.97]"
 				>
-					Tampilkan Semua Materi
+					Tampilkan semua materi
 				</button>
 			</div>
 		{:else}
@@ -205,7 +205,7 @@
 					{#if searchQuery || filterStatus !== 'all'}
 						Menampilkan <strong class="text-ink">{filteredLessons.length}</strong> dari {lessons.length} materi
 					{:else}
-						Semua Materi ({lessons.length} Pelajaran)
+						Semua materi ({lessons.length} pelajaran)
 					{/if}
 				</span>
 			</div>

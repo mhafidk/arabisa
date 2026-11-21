@@ -138,7 +138,7 @@
 	<title>Latihan Soal · Arabisa</title>
 	<meta
 		name="description"
-		content="Uji pemahaman kaidah dan kosakata bahasa Arab dari Pelajaran 1 dan Pelajaran 2."
+		content="Uji pemahaman kaidah dan kosakata bahasa Arab dari 10 pelajaran Madinah Arabic Book 1."
 	/>
 </svelte:head>
 
@@ -264,7 +264,7 @@
 			aria-live="polite"
 		>
 			<p lang="ar" dir="rtl" class="text-6xl font-bold text-accent-ink">مُمْتَازٌ</p>
-			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink">Latihan Selesai!</h2>
+			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink">Latihan selesai!</h2>
 			<p class="mt-2 text-ink-soft">
 				Kamu menjawab benar <strong class="font-semibold text-ink">{score} dari {total}</strong>
 				soal (<strong class="font-semibold text-ink">{accuracy}%</strong>).
@@ -276,7 +276,7 @@
 					onclick={() => resetQuiz()}
 					class="flex h-12 items-center justify-center gap-2 rounded-xl bg-ink font-semibold text-paper transition-transform active:scale-[0.98]"
 				>
-					<RotateCcw size={18} /> Coba Lagi
+					<RotateCcw size={18} /> Coba lagi
 				</button>
 				{#if topicFilter !== 'all'}
 					<a
@@ -290,7 +290,7 @@
 					href={resolve('/')}
 					class="flex h-12 items-center justify-center rounded-xl font-semibold text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
 				>
-					Kembali ke Beranda
+					Kembali ke beranda
 				</a>
 			</div>
 		</section>
@@ -309,7 +309,7 @@
 
 					{#if currentQuestion.arabicPrompt}
 						<div class="mt-4 rounded-xl bg-paper-sunk px-4 py-4 text-center">
-							<p lang="ar" dir="rtl" class="text-3xl font-bold text-ink">
+							<p lang="ar" dir="rtl" class="text-3xl font-semibold text-ink">
 								{currentQuestion.arabicPrompt}
 							</p>
 						</div>
@@ -371,7 +371,7 @@
 					onclick={nextQuestion}
 					class="flex h-13 w-full items-center justify-center rounded-xl bg-ink font-semibold text-paper transition-transform active:scale-[0.98]"
 				>
-					{currentIndex + 1 < total ? 'Soal Berikutnya' : 'Lihat Hasil'}
+					{currentIndex + 1 < total ? 'Soal berikutnya' : 'Lihat hasil'}
 				</button>
 			{/if}
 		</section>

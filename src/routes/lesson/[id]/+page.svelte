@@ -313,7 +313,7 @@
 			]}
 		>
 			<Check size={18} strokeWidth={2.5} />
-			{isDone ? 'Selesai Dipelajari' : 'Tandai Materi Selesai'}
+			{isDone ? 'Selesai dipelajari' : 'Tandai materi selesai'}
 		</button>
 
 		<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -324,7 +324,7 @@
 				>
 					<ArrowLeft size={18} class="shrink-0 text-ink-faint" />
 					<div class="min-w-0">
-						<p class="text-xs text-ink-faint">Materi Sebelumnya</p>
+						<p class="text-xs text-ink-faint">Materi sebelumnya</p>
 						<p class="truncate text-sm font-semibold text-ink">
 							{prevLesson.label}: {prevLesson.title}
 						</p>
@@ -340,7 +340,7 @@
 					class="flex items-center justify-between gap-3 rounded-2xl bg-paper-raised px-4 py-3.5 text-right shadow-card transition-colors hover:bg-paper-sunk/60"
 				>
 					<div class="min-w-0 flex-1">
-						<p class="text-xs text-ink-faint">Materi Selanjutnya</p>
+						<p class="text-xs text-ink-faint">Materi selanjutnya</p>
 						<p class="truncate text-sm font-semibold text-ink">
 							{nextLesson.label}: {nextLesson.title}
 						</p>

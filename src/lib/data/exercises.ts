@@ -160,7 +160,7 @@ export const exercises: QuizQuestion[] = [
 		lessonId: 'lesson-2',
 		lessonLabel: 'Pelajaran 2',
 		prompt:
-			'Kata tunjuk mana yang digunakan untuk menunjuk benda tunggal mudzakkar yang berada JAUH ("itu")?',
+			'Kata tunjuk mana yang digunakan untuk menunjuk benda tunggal mudzakkar yang berada jauh ("itu")?',
 		options: [
 			{
 				text: 'ذَلِكَ',
@@ -549,7 +549,7 @@ export const exercises: QuizQuestion[] = [
 		lessonId: 'lesson-5',
 		lessonLabel: 'Pelajaran 5',
 		prompt:
-			'Manakah kaidah yang BENAR untuk kata pertama (Mudhāf) dalam susunan Idhafah (kepemilikan)?',
+			'Manakah kaidah yang benar untuk kata pertama (Mudhāf) dalam susunan Idhafah (kepemilikan)?',
 		options: [
 			{
 				text: 'Harus berawalan ال dan berharakat kasrah'
@@ -700,7 +700,7 @@ export const exercises: QuizQuestion[] = [
 		id: 'q-l6-2',
 		lessonId: 'lesson-6',
 		lessonLabel: 'Pelajaran 6',
-		prompt: 'Manakah anggota tubuh yang diperlakukan sebagai MUANNATS dalam bahasa Arab?',
+		prompt: 'Manakah anggota tubuh yang diperlakukan sebagai muannats dalam bahasa Arab?',
 		options: [
 			{
 				text: 'Anggota tubuh tunggal (seperti أَنْفٌ / hidung dan فَمٌ / mulut)'

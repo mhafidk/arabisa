@@ -37,7 +37,7 @@ const deck = (
 });
 
 export const decks: Deck[] = [
-	// --- Dek per Pelajaran (Madina Arabic Reader) ---
+	// --- Dek per Pelajaran (Madinah Arabic Book 1) ---
 	deck(
 		'lesson-1',
 		'lesson',
@@ -319,7 +319,7 @@ export const decks: Deck[] = [
 		'topic',
 		'Benda Sehari-hari',
 		'الأَشْيَاء',
-		'Kata benda di sekitar rumah, masjid, dan sekolah dari Pelajaran 1–3',
+		'Kata benda di sekitar rumah, masjid, dan sekolah dari Pelajaran 1 sampai 3',
 		[
 			['بَيْتٌ', 'baitu-n', 'rumah'],
 			['مَسْجِدٌ', 'masjidu-n', 'masjid'],
@@ -345,7 +345,7 @@ export const decks: Deck[] = [
 		'topic',
 		'Orang & Profesi',
 		'النَّاسُ وَالْمِهَنُ',
-		'Kosakata manusia dan pekerjaan dari Pelajaran 1–2',
+		'Kosakata manusia dan pekerjaan dari Pelajaran 1 dan 2',
 		[
 			['طَبِيبٌ', 'ṭabību-n', 'dokter'],
 			['مُدَرِّسٌ', 'mudarrisu-n', 'guru / pengajar'],

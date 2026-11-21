@@ -136,7 +136,7 @@
 			{#if filteredWords.length === 0}
 				Tidak ada kosakata ditemukan
 			{:else}
-				Menampilkan {startItem}–{endItem} dari {filteredWords.length} kata
+				Menampilkan {startItem}-{endItem} dari {filteredWords.length} kata
 			{/if}
 		</span>
 		{#if filteredWords.length > 0}
