@@ -36,21 +36,18 @@
 					<div class="min-w-0 flex-1">
 						<div class="flex items-baseline justify-between gap-3">
 							<h3 class="font-semibold text-ink">{deck.title}</h3>
-							<span lang="ar" dir="rtl" class="shrink-0 text-xl font-medium text-ink-soft">
-								{deck.titleAr}
-							</span>
 						</div>
-						<p class="mt-0.5 truncate text-sm text-ink-faint">{deck.description}</p>
+						<p class="mt-0.5 truncate text-sm text-ink">{deck.description}</p>
 						<div class="mt-3 flex items-center gap-3">
 							<DeckProgress {...stats} />
-							<span class="shrink-0 text-xs font-medium text-ink-faint tabular-nums">
+							<span class="shrink-0 text-xs font-medium text-ink tabular-nums">
 								{stats.mastered}/{stats.total}
 							</span>
 						</div>
 					</div>
 					<ChevronRight
 						size={20}
-						class="shrink-0 text-ink-faint transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5"
+						class="shrink-0 text-ink transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5"
 					/>
 				</a>
 			</li>
@@ -63,29 +60,29 @@
 		<a
 			id="back-to-home"
 			href={resolve('/')}
-			class="-ml-2 grid size-10 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
+			class="-ml-2 grid size-10 place-items-center rounded-lg text-ink transition-colors hover:bg-paper-sunk hover:text-ink"
 			aria-label="Kembali ke beranda"
 		>
 			<ArrowLeft size={22} />
 		</a>
 		<div class="min-w-0 flex-1">
 			<h1 class="truncate text-lg leading-tight font-semibold text-ink">Kartu Hafalan</h1>
-			<p class="text-xs text-ink-faint">Latihan kosakata berdasarkan pelajaran & kategori</p>
+			<p class="text-xs text-ink">Latihan kosakata berdasarkan pelajaran & kategori</p>
 		</div>
 	</header>
 
 	<div class="mt-5 flex items-center justify-between gap-4">
-		<p class="flex items-center gap-4 text-xs text-ink-faint">
-			<span class="flex items-center gap-1.5">
+		<div class="flex flex-col gap-1 text-xs text-ink">
+			<span class="flex items-center gap-1.5 whitespace-nowrap">
 				<span class="size-2 rounded-full bg-good"></span> Dikuasai
 			</span>
-			<span class="flex items-center gap-1.5">
+			<span class="flex items-center gap-1.5 whitespace-nowrap">
 				<span class="size-2 rounded-full bg-accent"></span> Sedang dipelajari
 			</span>
-		</p>
+		</div>
 
-		<div class="flex items-center gap-2 text-xs text-ink-faint">
-			<span id="front-label">Sisi depan</span>
+		<div class="flex shrink-0 items-center gap-2 text-xs text-ink">
+			<span id="front-label" class="whitespace-nowrap">Sisi depan</span>
 			<div
 				role="radiogroup"
 				aria-labelledby="front-label"
@@ -102,7 +99,7 @@
 							'rounded-md px-2.5 py-1 font-medium transition-all active:scale-[0.96]',
 							progress.front === side.value
 								? 'bg-paper-raised text-ink shadow-sm'
-								: 'text-ink-faint hover:text-ink-soft'
+								: 'text-ink/70 hover:text-ink'
 						]}
 					>
 						{side.label}

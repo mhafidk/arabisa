@@ -73,14 +73,14 @@
 		>
 			{#if front === 'ar'}
 				<p class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-ink">{card.en}</p>
-				<p class="text-base sm:text-lg text-accent-ink italic">{card.tr}</p>
+				<p class="text-base sm:text-lg text-latin italic">{card.tr}</p>
 				<div class="mt-3 sm:mt-5 w-12 border-t border-line"></div>
 				<div class="mt-2 sm:mt-3">{@render arabic('md')}</div>
 			{:else}
 				{@render arabic('lg')}
-				<p class="mt-1 sm:mt-2 text-base sm:text-lg text-accent-ink italic">{card.tr}</p>
+				<p class="mt-1 sm:mt-2 text-base sm:text-lg text-latin italic">{card.tr}</p>
 				<div class="mt-3 sm:mt-5 w-12 border-t border-line"></div>
-				<p class="mt-2 sm:mt-3 text-lg sm:text-xl text-ink-soft">{card.en}</p>
+				<p class="mt-2 sm:mt-3 text-lg sm:text-xl text-ink">{card.en}</p>
 			{/if}
 		</div>
 	</div>

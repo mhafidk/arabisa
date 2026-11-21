@@ -7,21 +7,22 @@
  */
 :root,
 :root[data-theme='light'] {
-	--paper: oklch(97.5% 0.012 85);
-	--paper-raised: oklch(99.3% 0.006 85);
-	--paper-sunk: oklch(94% 0.018 82);
-	--line: oklch(88% 0.02 80);
-	--ink: oklch(24% 0.035 260);
-	--ink-soft: oklch(44% 0.03 260);
-	--ink-faint: oklch(58% 0.022 260);
-	--accent: oklch(64% 0.15 50);
-	--accent-ink: oklch(48% 0.13 45);
-	--accent-wash: oklch(93% 0.045 70);
-	--good: oklch(52% 0.1 170);
-	--good-wash: oklch(93% 0.04 170);
-	--again: oklch(52% 0.14 25);
-	--again-wash: oklch(94% 0.035 30);
-	--shadow-ink: oklch(30% 0.04 60 / 0.14);
+	--paper: #f8f3ea;
+	--paper-raised: #ffffff;
+	--paper-sunk: #efe8dc;
+	--line: #e3dcce;
+	--ink: #23272a;
+	--ink-soft: #23272a;
+	--ink-faint: #23272a;
+	--latin: #5c7a89;
+	--accent: #d2691e;
+	--accent-ink: #23272a;
+	--accent-wash: #faeee4;
+	--good: #1f5c6e;
+	--good-wash: #e2eff2;
+	--again: #c2492a;
+	--again-wash: #fbeee9;
+	--shadow-ink: rgba(35, 39, 42, 0.08);
 
 	color-scheme: light;
 }
@@ -34,6 +35,7 @@
 	--ink: oklch(94% 0.015 85);
 	--ink-soft: oklch(80% 0.02 85);
 	--ink-faint: oklch(66% 0.02 85);
+	--latin: oklch(78% 0.06 200);
 	--accent: oklch(74% 0.14 60);
 	--accent-ink: oklch(80% 0.12 65);
 	--accent-wash: oklch(30% 0.05 60);
@@ -55,6 +57,7 @@
 		--ink: oklch(94% 0.015 85);
 		--ink-soft: oklch(80% 0.02 85);
 		--ink-faint: oklch(66% 0.02 85);
+		--latin: oklch(78% 0.06 200);
 		--accent: oklch(74% 0.14 60);
 		--accent-ink: oklch(80% 0.12 65);
 		--accent-wash: oklch(30% 0.05 60);
@@ -76,6 +79,7 @@
 	--color-ink: var(--ink);
 	--color-ink-soft: var(--ink-soft);
 	--color-ink-faint: var(--ink-faint);
+	--color-latin: var(--latin);
 	--color-accent: var(--accent);
 	--color-accent-ink: var(--accent-ink);
 	--color-accent-wash: var(--accent-wash);

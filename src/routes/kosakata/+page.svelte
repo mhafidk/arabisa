@@ -181,7 +181,7 @@
 							{/if}
 						</div>
 						<p class="mt-1 font-semibold text-ink">{card.en}</p>
-						<p class="text-xs text-ink-faint italic">{card.tr}</p>
+						<p class="text-xs text-latin italic">{card.tr}</p>
 					</div>
 
 					<span lang="ar" dir="rtl" class="shrink-0 text-3xl font-medium text-ink">

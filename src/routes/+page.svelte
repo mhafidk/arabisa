@@ -111,7 +111,7 @@
 				{nextLesson.title}
 			</h1>
 
-			<p class="mt-1.5 text-sm leading-relaxed text-ink-soft">
+			<p class="mt-1.5 text-sm leading-relaxed text-ink">
 				{nextLesson.summary}
 			</p>
 
@@ -299,7 +299,7 @@
 								<h3 class="mt-0.5 font-semibold text-ink">{lesson.title}</h3>
 							</div>
 
-							<p class="mt-1.5 text-sm leading-relaxed text-ink-soft">
+							<p class="mt-1.5 text-sm leading-relaxed text-ink">
 								{lesson.summary}
 							</p>
 

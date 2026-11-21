@@ -279,7 +279,7 @@
 									</div>
 								{/if}
 
-								<p class="mt-2 text-sm leading-relaxed text-ink-soft text-pretty">
+								<p class="mt-2 text-sm leading-relaxed text-ink text-pretty">
 									{lesson.summary}
 								</p>
 

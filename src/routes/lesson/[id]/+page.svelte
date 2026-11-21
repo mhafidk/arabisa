@@ -56,7 +56,7 @@
 			<ArrowLeft size={22} />
 		</a>
 		<div class="min-w-0 flex-1">
-			<p class="text-xs font-semibold tracking-wide text-accent-ink uppercase">{lesson.label}</p>
+			<p class="text-xs font-semibold tracking-wide text-ink uppercase">{lesson.label}</p>
 			<h1 class="truncate text-lg leading-tight font-semibold text-ink">{lesson.title}</h1>
 		</div>
 	</header>
@@ -66,7 +66,7 @@
 		<div class="border-b border-line pb-5">
 			<div>
 				<span
-					class="inline-flex items-center gap-1.5 rounded-md bg-accent-wash px-2.5 py-0.5 text-xs font-semibold text-accent-ink"
+					class="inline-flex items-center gap-1.5 rounded-md bg-accent-wash px-2.5 py-0.5 text-xs font-semibold text-ink"
 				>
 					Konsep Utama
 				</span>
@@ -74,16 +74,16 @@
 			</div>
 
 			<div class="mt-4 w-full rounded-xl bg-paper-sunk px-5 py-3.5 text-center">
-				<p lang="ar" dir="rtl" class="text-4xl font-medium text-accent-ink">
+				<p lang="ar" dir="rtl" class="text-4xl font-medium text-ink">
 					{lesson.coreConcept.highlightAr}
 				</p>
-				<p class="mt-1 text-xs text-ink-soft">
-					<span class="italic">{lesson.coreConcept.highlightTr}</span> — {lesson.coreConcept
+				<p class="mt-1 text-xs text-ink">
+					<span class="italic text-latin">{lesson.coreConcept.highlightTr}</span> — {lesson.coreConcept
 						.highlightId}
 				</p>
 			</div>
 		</div>
-		<p class="mt-4 leading-relaxed text-ink-soft">
+		<p class="mt-4 leading-relaxed text-ink">
 			{lesson.coreConcept.description}
 		</p>
 	</section>
@@ -94,7 +94,7 @@
 			<BookOpen size={18} class="text-accent-ink" />
 			<h2
 				id="grammar-heading"
-				class="text-sm font-semibold tracking-wide text-ink-soft uppercase sm:text-base"
+				class="text-sm font-semibold tracking-wide text-ink uppercase sm:text-base"
 			>
 				Kaidah & Catatan Tata Bahasa
 			</h2>
@@ -104,21 +104,21 @@
 			{#each lesson.grammarNotes as note (note.title)}
 				<div class="rounded-2xl bg-paper-raised p-5 shadow-card">
 					<h3 class="font-semibold text-ink">{note.title}</h3>
-					<p class="mt-1.5 text-sm leading-relaxed text-ink-soft">{note.body}</p>
+					<p class="mt-1.5 text-sm leading-relaxed text-ink">{note.body}</p>
 
 					{#if note.examples?.length}
 						<div class="mt-3.5 divide-y divide-line/60 rounded-xl bg-paper-sunk/75 px-4 py-1">
 							{#each note.examples as ex (ex.ar)}
-								<div class="flex flex-col items-center justify-center gap-1.5 py-3.5 text-center">
+								<div class="flex flex-col items-center justify-center gap-2 py-3.5 text-center">
 									<p lang="ar" dir="rtl" class="text-2xl font-medium text-ink">
 										{ex.ar}
 									</p>
-									<p class="text-sm text-ink-soft">
-										{ex.id}
+									<div class="flex flex-col items-center gap-0.5">
+										<p class="text-sm text-ink">{ex.id}</p>
 										{#if ex.tr}
-											<span class="ml-1 text-xs text-ink-faint italic">({ex.tr})</span>
+											<p class="text-xs text-latin italic">{ex.tr}</p>
 										{/if}
-									</p>
+									</div>
 								</div>
 							{/each}
 						</div>
@@ -135,7 +135,7 @@
 				<MessageSquareText size={18} class="text-accent-ink" />
 				<h2
 					id="examples-heading"
-					class="text-sm font-semibold tracking-wide text-ink-soft uppercase sm:text-base"
+					class="text-sm font-semibold tracking-wide text-ink uppercase sm:text-base"
 				>
 					Contoh Kalimat & Percakapan
 				</h2>
@@ -164,7 +164,7 @@
 					>
 						<h3 class="text-sm font-semibold text-ink">{group.title}</h3>
 						{#if group.subtitleAr}
-							<span lang="ar" dir="rtl" class="text-lg font-medium text-accent-ink">
+							<span lang="ar" dir="rtl" class="text-lg font-medium text-ink">
 								{group.subtitleAr}
 							</span>
 						{/if}
@@ -185,13 +185,13 @@
 									<div class="flex items-center justify-center gap-2">
 										{#if item.speaker === 'Q'}
 											<span
-												class="rounded-md bg-accent-wash px-1.5 py-0.5 text-[11px] font-semibold text-accent-ink"
+												class="rounded-md bg-accent-wash px-1.5 py-0.5 text-[11px] font-semibold text-ink"
 											>
 												Tanya
 											</span>
 										{:else if item.speaker === 'A'}
 											<span
-												class="rounded-md bg-good-wash px-1.5 py-0.5 text-[11px] font-semibold text-good"
+												class="rounded-md bg-good-wash px-1.5 py-0.5 text-[11px] font-semibold text-ink"
 											>
 												Jawab
 											</span>
@@ -199,7 +199,7 @@
 										<p class="text-sm font-medium text-ink">{item.id}</p>
 									</div>
 									{#if showTransliteration}
-										<p class="mt-1 text-xs text-ink-faint italic">{item.tr}</p>
+										<p class="mt-1 text-xs text-latin italic">{item.tr}</p>
 									{/if}
 								</div>
 							</li>
@@ -216,7 +216,7 @@
 			<div>
 				<h2
 					id="vocab-heading"
-					class="text-sm font-semibold tracking-wide text-ink-soft uppercase sm:text-base"
+					class="text-sm font-semibold tracking-wide text-ink uppercase sm:text-base"
 				>
 					Daftar Kosakata
 				</h2>
@@ -259,7 +259,7 @@
 							{item.category}
 						</span>
 						<p class="mt-1 font-semibold text-ink">{item.id}</p>
-						<p class="text-xs text-ink-faint italic">{item.tr}</p>
+						<p class="text-xs text-latin italic">{item.tr}</p>
 					</div>
 					<span lang="ar" dir="rtl" class="shrink-0 text-3xl font-medium text-ink">
 						{item.ar}
