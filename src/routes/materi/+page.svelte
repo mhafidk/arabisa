@@ -79,10 +79,6 @@
 			<p class="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-ink-soft">
 				<span>Madina Arabic Reader 1</span>
 				<span class="text-ink-faint" aria-hidden="true">·</span>
-				<span lang="ar" dir="rtl" class="font-arabic text-sm font-medium text-ink-soft">
-					دُرُوسُ اللُّغَةِ الْعَرَبِيَّةِ
-				</span>
-				<span class="text-ink-faint" aria-hidden="true">·</span>
 				<span class="tabular-nums">{lessons.length} Pelajaran</span>
 			</p>
 		</div>
@@ -260,22 +256,19 @@
 									</h2>
 								</div>
 
-								<!-- Core Concept Chip -->
+								<!-- Core Concept Box -->
 								{#if lesson.coreConcept}
-									<div class="mt-2.5 flex items-center">
-										<span
-											class="inline-flex items-center gap-1.5 rounded-md bg-paper-sunk px-2.5 py-1 text-xs text-ink-soft"
+									<div class="mt-2.5 flex flex-col items-center justify-center rounded-xl bg-paper-sunk/80 px-3 py-2 text-center">
+										<p
+											lang="ar"
+											dir="rtl"
+											class="font-arabic text-base font-bold leading-normal text-ink sm:text-lg"
 										>
-											<strong
-												lang="ar"
-												dir="rtl"
-												class="font-arabic text-sm font-bold leading-normal text-ink sm:text-base"
-											>
-												{lesson.coreConcept.highlightAr}
-											</strong>
-											<span>·</span>
-											<span>{lesson.coreConcept.highlightId}</span>
-										</span>
+											{lesson.coreConcept.highlightAr}
+										</p>
+										<p class="mt-0.5 text-xs text-ink">
+											{lesson.coreConcept.highlightId}
+										</p>
 									</div>
 								{/if}
 

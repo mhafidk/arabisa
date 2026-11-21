@@ -101,7 +101,6 @@
 					{#if finished}Selesai{:else}{Math.min(cleared + 1, total)} dari {total}{/if}
 				</p>
 			</div>
-			<span lang="ar" dir="rtl" class="text-2xl text-ink-soft">{deck.titleAr}</span>
 		</header>
 
 		<div

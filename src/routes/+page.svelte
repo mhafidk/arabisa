@@ -355,7 +355,7 @@
 				href={resolve('/materi')}
 				class="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-paper-raised font-semibold text-ink shadow-card transition-colors hover:bg-paper-sunk/60"
 			>
-				<span>Buka Seluruh Silabus ({lessons.length} Pelajaran)</span>
+				<span>Buka Seluruh Materi ({lessons.length} Pelajaran)</span>
 				<ArrowRight size={16} />
 			</a>
 		</div>
