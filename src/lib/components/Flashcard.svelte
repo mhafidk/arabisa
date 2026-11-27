@@ -51,6 +51,7 @@
 		<div
 			class="card-face face-front absolute inset-0 flex flex-col items-center justify-center rounded-3xl bg-paper-raised p-6 sm:p-8 shadow-card"
 			aria-hidden={flipped}
+			inert={flipped}
 		>
 			{@render flipTrigger('Tampilkan jawaban')}
 
@@ -89,6 +90,7 @@
 		<div
 			class="card-face face-back absolute inset-0 flex flex-col items-center justify-center gap-1.5 overflow-y-auto rounded-3xl bg-paper-raised px-5 pt-14 pb-5 shadow-card sm:gap-2 sm:p-8 sm:pt-16"
 			aria-hidden={!flipped}
+			inert={!flipped}
 			aria-live="polite"
 		>
 			{@render flipTrigger('Sembunyikan jawaban')}
