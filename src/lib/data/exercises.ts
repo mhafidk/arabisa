@@ -1,3 +1,5 @@
+export type QuestionType = 'mcq' | 'harakat' | 'scramble';
+
 export interface QuizQuestion {
 	id: string;
 	lessonId:
@@ -12,10 +14,18 @@ export interface QuizQuestion {
 		| 'lesson-9'
 		| 'lesson-10';
 	lessonLabel: string;
+	type?: QuestionType;
 	prompt: string;
 	arabicPrompt?: string;
+	/** Spoken/playable complete Arabic sentence (used for audio playback after answering). */
+	audioAr?: string;
+	/** Multiple-choice & Tebak Harakat options */
 	options: { text: string; isArabic?: boolean }[];
 	correctIndex: number;
+	/** Susun Kata (Sentence Scramble): ordered Arabic words that form the correct sentence */
+	scrambleWords?: string[];
+	/** Susun Kata: optional distractor Arabic words mixed into the word bank */
+	scrambleDistractors?: string[];
 	explanation: string;
 }
 
@@ -1285,5 +1295,810 @@ export const exercises: QuizQuestion[] = [
 		correctIndex: 0,
 		explanation:
 			"Untuk dhomir aku (mutakallim), fi'il mādhī diakhiri ta fa'il dhammah (ـتُ): خَرَجْتُ (aku telah keluar). Sedangkan خَرَجْتَ artinya kamu (lk) keluar, dan خَرَجَ artinya dia (lk) keluar."
+	},
+
+	// ============================================================================
+	// PELAJARAN 1 — Interactive Questions (Tebak Harakat & Susun Kata)
+	// ============================================================================
+	{
+		id: 'q-l1-6',
+		lessonId: 'lesson-1',
+		lessonLabel: 'Pelajaran 1',
+		type: 'harakat',
+		prompt: 'Pilih bentuk harakat akhir yang tepat untuk melengkapi kalimat: "Ini adalah sebuah masjid."',
+		arabicPrompt: 'هَذَا ___',
+		audioAr: 'هَذَا مَسْجِدٌ',
+		options: [
+			{ text: 'مَسْجِدٌ', isArabic: true },
+			{ text: 'مَسْجِدٍ', isArabic: true },
+			{ text: 'مَسْجِدً', isArabic: true },
+			{ text: 'مَسْجِدْ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Khabar (predikat) tunggal yang nakirah (tanpa Al-) berada dalam keadaan marfū\' sehingga berakhiran tanwīn dhammah (-un): مَسْجِدٌ.'
+	},
+	{
+		id: 'q-l1-7',
+		lessonId: 'lesson-1',
+		lessonLabel: 'Pelajaran 1',
+		type: 'harakat',
+		prompt: 'Pilih harakat akhir yang tepat pada kalimat: "Siapa ini? Ini adalah seorang pedagang."',
+		arabicPrompt: 'مَنْ هَذَا؟ هَذَا ___',
+		audioAr: 'هَذَا تَاجِرٌ',
+		options: [
+			{ text: 'تَاجِرٌ', isArabic: true },
+			{ text: 'تَاجِرٍ', isArabic: true },
+			{ text: 'تَاجِرَ', isArabic: true },
+			{ text: 'تَاجِرْ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Kata تَاجِرٌ (pedagang) berkedudukan sebagai khabar dari هَذَا, sehingga wajib marfū\' dengan tanwīn dhammah (-un).'
+	},
+	{
+		id: 'q-l1-8',
+		lessonId: 'lesson-1',
+		lessonLabel: 'Pelajaran 1',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Apakah ini sebuah pena?"',
+		audioAr: 'أَهَذَا قَلَمٌ؟',
+		scrambleWords: ['أَهَذَا', 'قَلَمٌ؟'],
+		scrambleDistractors: ['مَنْ', 'لَا،'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'Kalimat tanya Ya/Tidak diawali dengan أَهَذَا (Apakah ini...) diikuti objek yang ditanyakan: أَهَذَا قَلَمٌ؟.'
+	},
+	{
+		id: 'q-l1-9',
+		lessonId: 'lesson-1',
+		lessonLabel: 'Pelajaran 1',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Bukan, ini adalah sebuah kunci."',
+		audioAr: 'لَا، هَذَا مِفْتَاحٌ.',
+		scrambleWords: ['لَا،', 'هَذَا', 'مِفْتَاحٌ.'],
+		scrambleDistractors: ['نَعَمْ،', 'مَا'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'Jawaban sanggahan diawali لَا، (Bukan/Tidak), diikuti mubtada هَذَا (ini) dan khabar مِفْتَاحٌ (sebuah kunci).'
+	},
+	{
+		id: 'q-l1-10',
+		lessonId: 'lesson-1',
+		lessonLabel: 'Pelajaran 1',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Ya, ini adalah seorang dokter."',
+		audioAr: 'نَعَمْ، هَذَا طَبِيبٌ.',
+		scrambleWords: ['نَعَمْ،', 'هَذَا', 'طَبِيبٌ.'],
+		scrambleDistractors: ['مَا', 'لَا،'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'Jawaban pembenaran diawali نَعَمْ، (Ya), diikuti هَذَا (ini) dan طَبِيبٌ (seorang dokter).'
+	},
+
+	// ============================================================================
+	// PELAJARAN 2 — Interactive Questions (Tebak Harakat & Susun Kata)
+	// ============================================================================
+	{
+		id: 'q-l2-6',
+		lessonId: 'lesson-2',
+		lessonLabel: 'Pelajaran 2',
+		type: 'harakat',
+		prompt: 'Pilih bentuk kata dengan harakat yang benar untuk: "Itu adalah seorang imam."',
+		arabicPrompt: 'ذَلِكَ ___',
+		audioAr: 'ذَلِكَ إِمَامٌ',
+		options: [
+			{ text: 'إِمَامٌ', isArabic: true },
+			{ text: 'إِمَامٍ', isArabic: true },
+			{ text: 'إِمَامَ', isArabic: true },
+			{ text: 'إِمَامْ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Sama seperti هَذَا, kata benda nakirah setelah kata tunjuk jauh ذَلِكَ berkedudukan sebagai khabar marfū\' dengan tanwīn dhammah: إِمَامٌ.'
+	},
+	{
+		id: 'q-l2-7',
+		lessonId: 'lesson-2',
+		lessonLabel: 'Pelajaran 2',
+		type: 'harakat',
+		prompt: 'Pilih harakat yang tepat untuk melengkapi kalimat: "Ini gula dan itu susu."',
+		arabicPrompt: 'هَذَا سُكَّرٌ وَذَلِكَ ___',
+		audioAr: 'هَذَا سُكَّرٌ وَذَلِكَ لَبَنٌ',
+		options: [
+			{ text: 'لَبَنٌ', isArabic: true },
+			{ text: 'لَبَنٍ', isArabic: true },
+			{ text: 'لَبَنَ', isArabic: true },
+			{ text: 'لَبَنُ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Kata لَبَنٌ (susu) adalah khabar dari ذَلِكَ dan berbentuk nakirah (tanpa Al-), sehingga berharakat tanwīn dhammah (-un).'
+	},
+	{
+		id: 'q-l2-8',
+		lessonId: 'lesson-2',
+		lessonLabel: 'Pelajaran 2',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Ini sebuah rumah dan itu sebuah masjid."',
+		audioAr: 'هَذَا بَيْتٌ وَذَلِكَ مَسْجِدٌ.',
+		scrambleWords: ['هَذَا', 'بَيْتٌ', 'وَذَلِكَ', 'مَسْجِدٌ.'],
+		scrambleDistractors: ['مَنْ'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'هَذَا بَيْتٌ (Ini sebuah rumah) dihubungkan dengan وَذَلِكَ مَسْجِدٌ (dan itu sebuah masjid).'
+	},
+	{
+		id: 'q-l2-9',
+		lessonId: 'lesson-2',
+		lessonLabel: 'Pelajaran 2',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Siapa itu? Itu adalah seorang imam."',
+		audioAr: 'مَنْ ذَلِكَ؟ ذَلِكَ إِمَامٌ.',
+		scrambleWords: ['مَنْ', 'ذَلِكَ؟', 'ذَلِكَ', 'إِمَامٌ.'],
+		scrambleDistractors: ['مَا'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'Untuk menanyakan manusia yang jauh digunakan مَنْ ذَلِكَ؟ (Siapa itu?), dijawab ذَلِكَ إِمَامٌ (Itu seorang imam).'
+	},
+	{
+		id: 'q-l2-10',
+		lessonId: 'lesson-2',
+		lessonLabel: 'Pelajaran 2',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Apakah itu seekor kucing? Bukan, itu seekor anjing."',
+		audioAr: 'أَذَلِكَ قِطٌّ؟ لَا، ذَلِكَ كَلْبٌ.',
+		scrambleWords: ['أَذَلِكَ', 'قِطٌّ؟', 'لَا،', 'ذَلِكَ', 'كَلْبٌ.'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'Pertanyaan أَذَلِكَ قِطٌّ؟ (Apakah itu kucing?) disanggah dengan لَا، ذَلِكَ كَلْبٌ (Bukan, itu anjing).'
+	},
+
+	// ============================================================================
+	// PELAJARAN 3 — Interactive Questions (Tebak Harakat & Susun Kata)
+	// ============================================================================
+	{
+		id: 'q-l3-6',
+		lessonId: 'lesson-3',
+		lessonLabel: 'Pelajaran 3',
+		type: 'harakat',
+		prompt: 'Pilih penulisan subjek berawalan Al- (ال) dengan harakat akhir yang benar: "Pena itu rusak."',
+		arabicPrompt: '___ مَكْسُورٌ.',
+		audioAr: 'الْقَلَمُ مَكْسُورٌ',
+		options: [
+			{ text: 'الْقَلَمُ', isArabic: true },
+			{ text: 'الْقَلَمٌ', isArabic: true },
+			{ text: 'الْقَلَمِ', isArabic: true },
+			{ text: 'الْقَلَمَ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Kata yang diawali الـ tidak boleh memakai tanwīn, dan sebagai mubtada (subjek) ia wajib berharakat dhammah tunggal: الْقَلَمُ.'
+	},
+	{
+		id: 'q-l3-7',
+		lessonId: 'lesson-3',
+		lessonLabel: 'Pelajaran 3',
+		type: 'harakat',
+		prompt: 'Pilih bentuk khabar (predikat) dengan harakat yang tepat untuk kalimat: "Pintu itu terbuka."',
+		arabicPrompt: 'الْبَابُ ___',
+		audioAr: 'الْبَابُ مَفْتُوحٌ',
+		options: [
+			{ text: 'مَفْتُوحٌ', isArabic: true },
+			{ text: 'الْمَفْتُوحُ', isArabic: true },
+			{ text: 'مَفْتُوحٍ', isArabic: true },
+			{ text: 'مَفْتُوحَ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Dalam kalimat Mubtada-Khabar sederhana, mubtada memakai الـ (الْبَابُ) sedangkan khabar tetap nakirah dengan tanwīn dhammah: مَفْتُوحٌ.'
+	},
+	{
+		id: 'q-l3-8',
+		lessonId: 'lesson-3',
+		lessonLabel: 'Pelajaran 3',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Buku itu baru dan pena itu lama."',
+		audioAr: 'الْكِتَابُ جَدِيدٌ وَالْقَلَمُ قَدِيمٌ.',
+		scrambleWords: ['الْكِتَابُ', 'جَدِيدٌ', 'وَالْقَلَمُ', 'قَدِيمٌ.'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'Mubtada pertama الْكِتَابُ diikuti khabarnya جَدِيدٌ, lalu dihubungkan dengan وَالْقَلَمُ قَدِيمٌ.'
+	},
+	{
+		id: 'q-l3-9',
+		lessonId: 'lesson-3',
+		lessonLabel: 'Pelajaran 3',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Air itu dingin dan bulan itu indah."',
+		audioAr: 'الْمَاءُ بَارِدٌ وَالْقَمَرُ جَمِيلٌ.',
+		scrambleWords: ['الْمَاءُ', 'بَارِدٌ', 'وَالْقَمَرُ', 'جَمِيلٌ.'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'الْمَاءُ بَارِدٌ (Air itu dingin) dan وَالْقَمَرُ جَمِيلٌ (dan bulan itu indah).'
+	},
+	{
+		id: 'q-l3-10',
+		lessonId: 'lesson-3',
+		lessonLabel: 'Pelajaran 3',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Anak laki-laki itu duduk dan guru itu berdiri."',
+		audioAr: 'الْوَلَدُ جَالِسٌ وَالْمُدَرِّسُ وَاقِفٌ.',
+		scrambleWords: ['الْوَلَدُ', 'جَالِسٌ', 'وَالْمُدَرِّسُ', 'وَاقِفٌ.'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'الْوَلَدُ جَالِسٌ (Anak laki-laki itu duduk) dan وَالْمُدَرِّسُ وَاقِفٌ (dan guru itu berdiri).'
+	},
+
+	// ============================================================================
+	// PELAJARAN 4 — Interactive Questions (Tebak Harakat & Susun Kata)
+	// ============================================================================
+	{
+		id: 'q-l4-6',
+		lessonId: 'lesson-4',
+		lessonLabel: 'Pelajaran 4',
+		type: 'harakat',
+		prompt: 'Pilih harakat akhir yang tepat setelah huruf jar فِي: "Muhammad berada di dalam kamar."',
+		arabicPrompt: 'مُحَمَّدٌ فِي ___',
+		audioAr: 'مُحَمَّدٌ فِي الْغُرْفَةِ',
+		options: [
+			{ text: 'الْغُرْفَةِ', isArabic: true },
+			{ text: 'الْغُرْفَةُ', isArabic: true },
+			{ text: 'الْغُرْفَةَ', isArabic: true },
+			{ text: 'غُرْفَةٌ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Kata benda setelah huruf jar فِي wajib berada dalam keadaan majrūr (berharakat kasrah): فِي الْغُرْفَةِ.'
+	},
+	{
+		id: 'q-l4-7',
+		lessonId: 'lesson-4',
+		lessonLabel: 'Pelajaran 4',
+		type: 'harakat',
+		prompt: 'Pilih penulisan nama perempuan dengan harakat akhir yang tepat: "Di mana Aminah?"',
+		arabicPrompt: 'أَيْنَ ___؟',
+		audioAr: 'أَيْنَ آمِنَةُ؟',
+		options: [
+			{ text: 'آمِنَةُ', isArabic: true },
+			{ text: 'آمِنَةٌ', isArabic: true },
+			{ text: 'آمِنَةِ', isArabic: true },
+			{ text: 'آمِنَةٍ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Nama diri perempuan (seperti آمِنَةُ, فَاطِمَةُ, زَيْنَبُ) termasuk mamnū\' min ash-sharf sehingga tidak boleh menerima tanwīn.'
+	},
+	{
+		id: 'q-l4-8',
+		lessonId: 'lesson-4',
+		lessonLabel: 'Pelajaran 4',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Buku itu berada di atas meja tulis."',
+		audioAr: 'الْكِتَابُ عَلَى الْمَكْتَبِ.',
+		scrambleWords: ['الْكِتَابُ', 'عَلَى', 'الْمَكْتَبِ.'],
+		scrambleDistractors: ['فِي', 'مِنَ'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'الْكِتَابُ (Buku itu) diikuti huruf jar عَلَى (di atas) dan isim majrūr الْمَكْتَبِ (meja tulis).'
+	},
+	{
+		id: 'q-l4-9',
+		lessonId: 'lesson-4',
+		lessonLabel: 'Pelajaran 4',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Kepala sekolah telah keluar dari kelas."',
+		audioAr: 'خَرَجَ الْمُدِيرُ مِنَ الْفَصْلِ.',
+		scrambleWords: ['خَرَجَ', 'الْمُدِيرُ', 'مِنَ', 'الْفَصْلِ.'],
+		scrambleDistractors: ['إِلَى'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'Fi\'il خَرَجَ (telah keluar) diikuti pelaku الْمُدِيرُ (kepala sekolah) dan frasa jar مِنَ الْفَصْلِ (dari kelas).'
+	},
+	{
+		id: 'q-l4-10',
+		lessonId: 'lesson-4',
+		lessonLabel: 'Pelajaran 4',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Saya berasal dari Jepang dan dia berasal dari Tiongkok."',
+		audioAr: 'أَنَا مِنَ الْيَابَانِ وَهُوَ مِنَ الصِّينِ.',
+		scrambleWords: ['أَنَا', 'مِنَ', 'الْيَابَانِ', 'وَهُوَ', 'مِنَ', 'الصِّينِ.'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'أَنَا مِنَ الْيَابَانِ (Saya dari Jepang) dihubungkan dengan وَهُوَ مِنَ الصِّينِ (dan dia dari Tiongkok).'
+	},
+
+	// ============================================================================
+	// PELAJARAN 5 — Interactive Questions (Tebak Harakat & Susun Kata)
+	// ============================================================================
+	{
+		id: 'q-l5-6',
+		lessonId: 'lesson-5',
+		lessonLabel: 'Pelajaran 5',
+		type: 'harakat',
+		prompt: 'Pilih susunan idhāfah dengan harakat yang tepat untuk: "Rumah sang imam itu jauh."',
+		arabicPrompt: '___ بَعِيدٌ.',
+		audioAr: 'بَيْتُ الْإِمَامِ بَعِيدٌ',
+		options: [
+			{ text: 'بَيْتُ الْإِمَامِ', isArabic: true },
+			{ text: 'بَيْتٌ الْإِمَامِ', isArabic: true },
+			{ text: 'الْبَيْتُ الْإِمَامِ', isArabic: true },
+			{ text: 'بَيْتُ الْإِمَامُ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Mudhāf (بَيْتُ) tidak boleh memakai tanwīn maupun الـ, sedangkan mudhāf ilaih (الْإِمَامِ) wajib majrūr (kasrah).'
+	},
+	{
+		id: 'q-l5-7',
+		lessonId: 'lesson-5',
+		lessonLabel: 'Pelajaran 5',
+		type: 'harakat',
+		prompt: 'Pilih harakat yang tepat ketika mudhāf didahului huruf jar: "Saya keluar dari rumah guru."',
+		arabicPrompt: 'خَرَجْتُ مِنْ ___',
+		audioAr: 'خَرَجْتُ مِنْ بَيْتِ الْمُدَرِّسِ',
+		options: [
+			{ text: 'بَيْتِ الْمُدَرِّسِ', isArabic: true },
+			{ text: 'بَيْتُ الْمُدَرِّسِ', isArabic: true },
+			{ text: 'بَيْتِ الْمُدَرِّسُ', isArabic: true },
+			{ text: 'بَيْتٍ الْمُدَرِّسِ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Karena didahului huruf jar مِنْ, mudhāf berubah menjadi kasrah (بَيْتِ), dan mudhāf ilaih juga selalu kasrah (الْمُدَرِّسِ).'
+	},
+	{
+		id: 'q-l5-8',
+		lessonId: 'lesson-5',
+		lessonLabel: 'Pelajaran 5',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Apakah ini buku milik Muhammad?"',
+		audioAr: 'أَهَذَا كِتَابُ مُحَمَّدٍ؟',
+		scrambleWords: ['أَهَذَا', 'كِتَابُ', 'مُحَمَّدٍ؟'],
+		scrambleDistractors: ['كِتَابٌ'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'أَهَذَا (Apakah ini) diikuti susunan idhāfah كِتَابُ مُحَمَّدٍ (buku milik Muhammad).'
+	},
+	{
+		id: 'q-l5-9',
+		lessonId: 'lesson-5',
+		lessonLabel: 'Pelajaran 5',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Tas guru berada di bawah meja tulis."',
+		audioAr: 'حَقِيبَةُ الْمُدَرِّسِ تَحْتَ الْمَكْتَبِ.',
+		scrambleWords: ['حَقِيبَةُ', 'الْمُدَرِّسِ', 'تَحْتَ', 'الْمَكْتَبِ.'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'Subjek idhāfah حَقِيبَةُ الْمُدَرِّسِ (Tas guru) diikuti zharaf تَحْتَ الْمَكْتَبِ (di bawah meja tulis).'
+	},
+	{
+		id: 'q-l5-10',
+		lessonId: 'lesson-5',
+		lessonLabel: 'Pelajaran 5',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Nama insinyur itu adalah Khalid."',
+		audioAr: 'اِسْمُ الْمُهَنْدِسِ خَالِدٌ.',
+		scrambleWords: ['اِسْمُ', 'الْمُهَنْدِسِ', 'خَالِدٌ.'],
+		scrambleDistractors: ['ابْنُ'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'Kata اِسْمُ (nama) menjadi mudhāf bagi الْمُهَنْدِسِ (insinyur itu), dan خَالِدٌ menjadi khabarnya.'
+	},
+
+	// ============================================================================
+	// PELAJARAN 6 — Interactive Questions (Tebak Harakat & Susun Kata)
+	// ============================================================================
+	{
+		id: 'q-l6-6',
+		lessonId: 'lesson-6',
+		lessonLabel: 'Pelajaran 6',
+		type: 'harakat',
+		prompt: 'Pilih kata sifat dengan bentuk dan harakat yang sesuai: "Mobil itu cepat."',
+		arabicPrompt: 'السَّيَّارَةُ ___',
+		audioAr: 'السَّيَّارَةُ سَرِيعَةٌ',
+		options: [
+			{ text: 'سَرِيعَةٌ', isArabic: true },
+			{ text: 'سَرِيعٌ', isArabic: true },
+			{ text: 'السَّرِيعَةُ', isArabic: true },
+			{ text: 'سَرِيعَةٍ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Karena السَّيَّارَةُ adalah isim muannats (berakhiran ta marbuthah), maka khabarnya juga wajib muannats dan marfū\': سَرِيعَةٌ.'
+	},
+	{
+		id: 'q-l6-7',
+		lessonId: 'lesson-6',
+		lessonLabel: 'Pelajaran 6',
+		type: 'harakat',
+		prompt: 'Pilih bentuk khabar yang tepat untuk anggota tubuh berpasangan: "Tangan itu kotor."',
+		arabicPrompt: 'الْيَدُ ___',
+		audioAr: 'الْيَدُ وَسِخَةٌ',
+		options: [
+			{ text: 'وَسِخَةٌ', isArabic: true },
+			{ text: 'وَسِخٌ', isArabic: true },
+			{ text: 'وَسِخَةٍ', isArabic: true },
+			{ text: 'الْوَسِخَةُ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Anggota tubuh yang berpasangan seperti الْيَدُ (tangan), الْعَيْنُ (mata), dan الْأُذُنُ (telinga) dihukumi muannats, sehingga khabarnya memakai ta marbuthah: وَسِخَةٌ.'
+	},
+	{
+		id: 'q-l6-8',
+		lessonId: 'lesson-6',
+		lessonLabel: 'Pelajaran 6',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Ini adalah saudara perempuan milik Abbas."',
+		audioAr: 'هَذِهِ أُخْتُ عَبَّاسٍ.',
+		scrambleWords: ['هَذِهِ', 'أُخْتُ', 'عَبَّاسٍ.'],
+		scrambleDistractors: ['هَذَا', 'أَخُو'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'Kata tunjuk muannats هَذِهِ diikuti mudhāf أُخْتُ (saudara perempuan) dan mudhāf ilaih عَبَّاسٍ.'
+	},
+	{
+		id: 'q-l6-9',
+		lessonId: 'lesson-6',
+		lessonLabel: 'Pelajaran 6',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Milik siapa jam tangan ini? Ini milik Fatimah."',
+		audioAr: 'لِمَنْ هَذِهِ السَّاعَةُ؟ هِيَ لِفَاطِمَةَ.',
+		scrambleWords: ['لِمَنْ', 'هَذِهِ', 'السَّاعَةُ؟', 'هِيَ', 'لِفَاطِمَةَ.'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'لِمَنْ هَذِهِ السَّاعَةُ؟ (Milik siapa jam tangan ini?) dijawab هِيَ لِفَاطِمَةَ (Ia milik Fatimah).'
+	},
+	{
+		id: 'q-l6-10',
+		lessonId: 'lesson-6',
+		lessonLabel: 'Pelajaran 6',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Pintu masjid itu terbuka dan pintu sekolah itu tertutup."',
+		audioAr: 'بَابُ الْمَسْجِدِ مَفْتُوحٌ وَبَابُ الْمَدْرَسَةِ مُغْلَقٌ.',
+		scrambleWords: ['بَابُ', 'الْمَسْجِدِ', 'مَفْتُوحٌ', 'وَبَابُ', 'الْمَدْرَسَةِ', 'مُغْلَقٌ.'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'Meskipun الْمَدْرَسَةِ muannats, subjek utamanya (mudhāf) adalah بَابُ yang mudzakkar, sehingga kedua khabarnya tetap mudzakkar: مَفْتُوحٌ dan مُغْلَقٌ.'
+	},
+
+	// ============================================================================
+	// PELAJARAN 7 — Interactive Questions (Tebak Harakat & Susun Kata)
+	// ============================================================================
+	{
+		id: 'q-l7-6',
+		lessonId: 'lesson-7',
+		lessonLabel: 'Pelajaran 7',
+		type: 'harakat',
+		prompt: 'Pilih pasangan kata tunjuk jauh dan khabar yang tepat: "Itu adalah seorang perawat wanita."',
+		arabicPrompt: '___ مُمَرِّضَةٌ.',
+		audioAr: 'تِلْكَ مُمَرِّضَةٌ',
+		options: [
+			{ text: 'تِلْكَ', isArabic: true },
+			{ text: 'ذَلِكَ', isArabic: true },
+			{ text: 'هَذَا', isArabic: true },
+			{ text: 'هُوَ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Untuk menunjuk perempuan atau benda muannats tunggal yang berada jauh ("itu") digunakan تِلْكَ (tilka).'
+	},
+	{
+		id: 'q-l7-7',
+		lessonId: 'lesson-7',
+		lessonLabel: 'Pelajaran 7',
+		type: 'harakat',
+		prompt: 'Pilih harakat yang tepat untuk susunan idhāfah pada kalimat: "Itu adalah mobil milik guru."',
+		arabicPrompt: 'تِلْكَ ___',
+		audioAr: 'تِلْكَ سَيَّارَةُ الْمُدَرِّسِ',
+		options: [
+			{ text: 'سَيَّارَةُ الْمُدَرِّسِ', isArabic: true },
+			{ text: 'سَيَّارَةٌ الْمُدَرِّسِ', isArabic: true },
+			{ text: 'السَّيَّارَةُ الْمُدَرِّسِ', isArabic: true },
+			{ text: 'سَيَّارَةُ الْمُدَرِّسُ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'سَيَّارَةُ menjadi mudhāf (dhammah tunggal tanpa tanwīn/Al-) dan الْمُدَرِّسِ menjadi mudhāf ilaih (kasrah).'
+	},
+	{
+		id: 'q-l7-8',
+		lessonId: 'lesson-7',
+		lessonLabel: 'Pelajaran 7',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Siapa itu? Itu adalah Maryam."',
+		audioAr: 'مَنْ تِلْكَ؟ تِلْكَ مَرْيَمُ.',
+		scrambleWords: ['مَنْ', 'تِلْكَ؟', 'تِلْكَ', 'مَرْيَمُ.'],
+		scrambleDistractors: ['ذَلِكَ'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'Menanyakan perempuan yang jauh menggunakan مَنْ تِلْكَ؟ dan dijawab تِلْكَ مَرْيَمُ.'
+	},
+	{
+		id: 'q-l7-9',
+		lessonId: 'lesson-7',
+		lessonLabel: 'Pelajaran 7',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Apakah itu jam tangan milik Fatimah?"',
+		audioAr: 'أَتِلْكَ سَاعَةُ فَاطِمَةَ؟',
+		scrambleWords: ['أَتِلْكَ', 'سَاعَةُ', 'فَاطِمَةَ؟'],
+		scrambleDistractors: ['أَذَلِكَ'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'Hamzah istifham أَ digabung dengan تِلْكَ menjadi أَتِلْكَ, diikuti idhāfah سَاعَةُ فَاطِمَةَ (فَاطِمَةَ majrūr dengan fathah karena mamnū\' min ash-sharf).'
+	},
+	{
+		id: 'q-l7-10',
+		lessonId: 'lesson-7',
+		lessonLabel: 'Pelajaran 7',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Ini seorang dokter laki-laki dan itu seorang dokter perempuan."',
+		audioAr: 'هَذَا طَبِيبٌ وَتِلْكَ طَبِيبَةٌ.',
+		scrambleWords: ['هَذَا', 'طَبِيبٌ', 'وَتِلْكَ', 'طَبِيبَةٌ.'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'هَذَا طَبِيبٌ (Ini dokter laki-laki) dipasangkan dengan وَتِلْكَ طَبِيبَةٌ (dan itu dokter perempuan).'
+	},
+
+	// ============================================================================
+	// PELAJARAN 8 — Interactive Questions (Tebak Harakat & Susun Kata)
+	// ============================================================================
+	{
+		id: 'q-l8-6',
+		lessonId: 'lesson-8',
+		lessonLabel: 'Pelajaran 8',
+		type: 'harakat',
+		prompt: 'Pilih harakat yang tepat untuk kata benda setelah zharaf خَلْفَ (di belakang): "Rumah imam berada di belakang masjid."',
+		arabicPrompt: 'بَيْتُ الْإِمَامِ خَلْفَ ___',
+		audioAr: 'بَيْتُ الْإِمَامِ خَلْفَ الْمَسْجِدِ',
+		options: [
+			{ text: 'الْمَسْجِدِ', isArabic: true },
+			{ text: 'الْمَسْجِدُ', isArabic: true },
+			{ text: 'الْمَسْجِدَ', isArabic: true },
+			{ text: 'مَسْجِدٌ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Kata setelah keterangan tempat أَمَامَ (di depan) dan خَلْفَ (di belakang) berstatus mudhāf ilaih sehingga wajib kasrah: خَلْفَ الْمَسْجِدِ.'
+	},
+	{
+		id: 'q-l8-7',
+		lessonId: 'lesson-8',
+		lessonLabel: 'Pelajaran 8',
+		type: 'harakat',
+		prompt: 'Pilih harakat badal yang tepat setelah huruf jar لِـ: "Rumah ini milik pedagang itu."',
+		arabicPrompt: 'هَذَا الْبَيْتُ لِذَلِكَ ___',
+		audioAr: 'هَذَا الْبَيْتُ لِذَلِكَ التَّاجِرِ',
+		options: [
+			{ text: 'التَّاجِرِ', isArabic: true },
+			{ text: 'التَّاجِرُ', isArabic: true },
+			{ text: 'تَاجِرٌ', isArabic: true },
+			{ text: 'التَّاجِرَ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Karena kata tunjuk ذَلِكَ didahului huruf jar لِـ (لِذَلِكَ), maka badal sesudahnya ikut berada dalam kedudukan majrūr (kasrah): التَّاجِرِ.'
+	},
+	{
+		id: 'q-l8-8',
+		lessonId: 'lesson-8',
+		lessonLabel: 'Pelajaran 8',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Pria ini seorang pedagang dan pria itu seorang dokter."',
+		audioAr: 'هَذَا الرَّجُلُ تَاجِرٌ وَذَلِكَ الرَّجُلُ طَبِيبٌ.',
+		scrambleWords: ['هَذَا', 'الرَّجُلُ', 'تَاجِرٌ', 'وَذَلِكَ', 'الرَّجُلُ', 'طَبِيبٌ.'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'هَذَا الرَّجُلُ (Pria ini — mubtada + badal) diikuti khabar تَاجِرٌ, lalu وَذَلِكَ الرَّجُلُ طَبِيبٌ.'
+	},
+	{
+		id: 'q-l8-9',
+		lessonId: 'lesson-8',
+		lessonLabel: 'Pelajaran 8',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Di mana guru duduk? Dia duduk di depan papan tulis."',
+		audioAr: 'أَيْنَ جَلَسَ الْمُدَرِّسُ؟ جَلَسَ أَمَامَ السَّبُّورَةِ.',
+		scrambleWords: ['أَيْنَ', 'جَلَسَ', 'الْمُدَرِّسُ؟', 'جَلَسَ', 'أَمَامَ', 'السَّبُّورَةِ.'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'أَيْنَ جَلَسَ الْمُدَرِّسُ؟ (Di mana guru duduk?) dijawab جَلَسَ أَمَامَ السَّبُّورَةِ (Dia duduk di depan papan tulis).'
+	},
+	{
+		id: 'q-l8-10',
+		lessonId: 'lesson-8',
+		lessonLabel: 'Pelajaran 8',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Anak laki-laki ini adalah putra dari guru itu."',
+		audioAr: 'هَذَا الْوَلَدُ ابْنُ الْمُدَرِّسِ.',
+		scrambleWords: ['هَذَا', 'الْوَلَدُ', 'ابْنُ', 'الْمُدَرِّسِ.'],
+		scrambleDistractors: ['وَلَدٌ'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'Frasa subjek هَذَا الْوَلَدُ (Anak laki-laki ini) diikuti predikat idhāfah ابْنُ الْمُدَرِّسِ (putra dari guru itu).'
+	},
+
+	// ============================================================================
+	// PELAJARAN 9 — Interactive Questions (Tebak Harakat & Susun Kata)
+	// ============================================================================
+	{
+		id: 'q-l9-6',
+		lessonId: 'lesson-9',
+		lessonLabel: 'Pelajaran 9',
+		type: 'harakat',
+		prompt: 'Pilih bentuk kata sifat (na\'at) yang tepat setelah kata benda majrūr: "Burung pipit itu berada di atas pohon yang tinggi."',
+		arabicPrompt: 'الْعُصْفُورُ عَلَى الشَّجَرَةِ ___',
+		audioAr: 'الْعُصْفُورُ عَلَى الشَّجَرَةِ الطَّوِيلَةِ',
+		options: [
+			{ text: 'الطَّوِيلَةِ', isArabic: true },
+			{ text: 'الطَّوِيلَةُ', isArabic: true },
+			{ text: 'طَوِيلَةٍ', isArabic: true },
+			{ text: 'الطَّوِيلِ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Na\'at wajib mengikuti man\'ūt (الشَّجَرَةِ) dalam 4 hal: ma\'rifah (ber-Al), muannats (ber-ta marbuthah), tunggal, dan majrūr (berharakat kasrah): الطَّوِيلَةِ.'
+	},
+	{
+		id: 'q-l9-7',
+		lessonId: 'lesson-9',
+		lessonLabel: 'Pelajaran 9',
+		type: 'harakat',
+		prompt: 'Pilih harakat akhir yang tepat untuk kata sifat berpola فَعْلَانُ: "Apakah kamu sedang haus?"',
+		arabicPrompt: 'أَأَنْتَ ___؟',
+		audioAr: 'أَأَنْتَ عَطْشَانُ؟',
+		options: [
+			{ text: 'عَطْشَانُ', isArabic: true },
+			{ text: 'عَطْشَانٌ', isArabic: true },
+			{ text: 'عَطْشَانِ', isArabic: true },
+			{ text: 'عَطْشَانٍ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Kata sifat berpola فَعْلَانُ (seperti عَطْشَانُ, جَوْعَانُ, كَسْلَانُ, غَضْبَانُ) tidak boleh menerima tanwīn (mamnū\' min ash-sharf).'
+	},
+	{
+		id: 'q-l9-8',
+		lessonId: 'lesson-9',
+		lessonLabel: 'Pelajaran 9',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Bahasa Arab adalah bahasa yang mudah."',
+		audioAr: 'اللُّغَةُ الْعَرَبِيَّةُ لُغَةٌ سَهْلَةٌ.',
+		scrambleWords: ['اللُّغَةُ', 'الْعَرَبِيَّةُ', 'لُغَةٌ', 'سَهْلَةٌ.'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'Subjek ma\'rifah اللُّغَةُ الْعَرَبِيَّةُ (Bahasa Arab) diikuti predikat nakirah لُغَةٌ سَهْلَةٌ (adalah bahasa yang mudah).'
+	},
+	{
+		id: 'q-l9-9',
+		lessonId: 'lesson-9',
+		lessonLabel: 'Pelajaran 9',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Abbas adalah seorang pedagang yang kaya."',
+		audioAr: 'عَبَّاسٌ تَاجِرٌ غَنِيٌّ.',
+		scrambleWords: ['عَبَّاسٌ', 'تَاجِرٌ', 'غَنِيٌّ.'],
+		scrambleDistractors: ['الْغَنِيُّ'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'عَبَّاسٌ (mubtada) diikuti تَاجِرٌ (khabar nakirah) dan غَنِيٌّ (na\'at nakirah yang mengikuti تَاجِرٌ).'
+	},
+	{
+		id: 'q-l9-10',
+		lessonId: 'lesson-9',
+		lessonLabel: 'Pelajaran 9',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Pena yang ada di atas meja itu milik guru."',
+		audioAr: 'الْقَلَمُ الَّذِي عَلَى الْمَكْتَبِ لِلْمُدَرِّسِ.',
+		scrambleWords: ['الْقَلَمُ', 'الَّذِي', 'عَلَى', 'الْمَكْتَبِ', 'لِلْمُدَرِّسِ.'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'الْقَلَمُ dijelaskan oleh klausa الَّذِي عَلَى الْمَكْتَبِ (yang ada di atas meja itu), lalu khabarnya adalah لِلْمُدَرِّسِ (milik guru).'
+	},
+
+	// ============================================================================
+	// PELAJARAN 10 — Interactive Questions (Tebak Harakat & Susun Kata)
+	// ============================================================================
+	{
+		id: 'q-l10-6',
+		lessonId: 'lesson-10',
+		lessonLabel: 'Pelajaran 10',
+		type: 'harakat',
+		prompt: 'Pilih bentuk kata "ayahnya" (Asmā\'ul Khamsah) yang tepat dalam kedudukan marfū\' (subjek): "Ayahnya adalah seorang menteri."',
+		arabicPrompt: '___ وَزِيرٌ.',
+		audioAr: 'أَبُوهُ وَزِيرٌ',
+		options: [
+			{ text: 'أَبُوهُ', isArabic: true },
+			{ text: 'أَبَاهُ', isArabic: true },
+			{ text: 'أَبِيهِ', isArabic: true },
+			{ text: 'أَبُهُ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Kata أَبٌ dan أَخٌ ketika disambung dengan dhamīr selain ـي dalam posisi marfū\' (sebagai mubtada) wajib menggunakan tambahan huruf wāwu: أَبُوهُ.'
+	},
+	{
+		id: 'q-l10-7',
+		lessonId: 'lesson-10',
+		lessonLabel: 'Pelajaran 10',
+		type: 'harakat',
+		prompt: 'Pilih harakat yang tepat untuk kata benda setelah zharaf مَعَ (bersama): "Siapa yang bersama kepala sekolah?"',
+		arabicPrompt: 'مَنْ مَعَ ___؟',
+		audioAr: 'مَنْ مَعَ الْمُدِيرِ؟',
+		options: [
+			{ text: 'الْمُدِيرِ', isArabic: true },
+			{ text: 'الْمُدِيرُ', isArabic: true },
+			{ text: 'الْمُدِيرَ', isArabic: true },
+			{ text: 'مُدِيرٌ', isArabic: true }
+		],
+		correctIndex: 0,
+		explanation:
+			'Kata مَعَ (bersama) berfungsi sebagai zharaf/mudhāf, sehingga isim setelahnya wajib majrūr dengan harakat kasrah: مَعَ الْمُدِيرِ.'
+	},
+	{
+		id: 'q-l10-8',
+		lessonId: 'lesson-10',
+		lessonLabel: 'Pelajaran 10',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Apakah kamu punya sebuah pena? Ya, saya punya sebuah pena."',
+		audioAr: 'أَعِنْدَكَ قَلَمٌ؟ نَعَمْ، عِنْدِي قَلَمٌ.',
+		scrambleWords: ['أَعِنْدَكَ', 'قَلَمٌ؟', 'نَعَمْ،', 'عِنْدِي', 'قَلَمٌ.'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'Untuk menanyakan kepemilikan benda fisik digunakan أَعِنْدَكَ قَلَمٌ؟ dan dijawab نَعَمْ، عِنْدِي قَلَمٌ.'
+	},
+	{
+		id: 'q-l10-9',
+		lessonId: 'lesson-10',
+		lessonLabel: 'Pelajaran 10',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Saya punya satu saudara laki-laki dan satu saudara perempuan."',
+		audioAr: 'لِي أَخٌ وَاحِدٌ وَأُخْتٌ وَاحِدَةٌ.',
+		scrambleWords: ['لِي', 'أَخٌ', 'وَاحِدٌ', 'وَأُخْتٌ', 'وَاحِدَةٌ.'],
+		scrambleDistractors: ['عِنْدِي'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'Hubungan kekeluargaan menggunakan لِي (bukan عِنْدِي), dan kata bilangan وَاحِدٌ / وَاحِدَةٌ mengikuti jenis kelamin kata bendanya.'
+	},
+	{
+		id: 'q-l10-10',
+		lessonId: 'lesson-10',
+		lessonLabel: 'Pelajaran 10',
+		type: 'scramble',
+		prompt: 'Susunlah kata-kata berikut menjadi kalimat: "Bahasa apa yang kamu miliki, wahai pemuda? Bahasa saya adalah bahasa Arab."',
+		audioAr: 'مَا لُغَتُكَ يَا فَتَى؟ لُغَتِيَ الْعَرَبِيَّةُ.',
+		scrambleWords: ['مَا', 'لُغَتُكَ', 'يَا', 'فَتَى؟', 'لُغَتِيَ', 'الْعَرَبِيَّةُ.'],
+		options: [],
+		correctIndex: 0,
+		explanation:
+			'لُغَتُكَ artinya "bahasamu (lk)", يَا فَتَى artinya "wahai pemuda", dan لُغَتِيَ الْعَرَبِيَّةُ artinya "bahasaku adalah bahasa Arab".'
 	}
 ];

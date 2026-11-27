@@ -54,7 +54,12 @@ function collectAllArabicTexts(): string[] {
 	}
 
 	for (const q of exercises) {
-		if (q.arabicPrompt?.trim()) set.add(q.arabicPrompt.trim());
+		if (q.arabicPrompt?.trim() && !q.arabicPrompt.includes('___')) {
+			set.add(q.arabicPrompt.trim());
+		}
+		if (q.audioAr?.trim()) {
+			set.add(q.audioAr.trim());
+		}
 	}
 
 	return Array.from(set).sort();

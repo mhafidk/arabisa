@@ -27,6 +27,7 @@ interface ProgressData {
 	completedLessons: string[];
 	theme?: Theme;
 	speechSpeed?: SpeechSpeed;
+	mistakeIds?: string[];
 }
 
 const KEY = 'progress-v1';
@@ -36,7 +37,8 @@ const EMPTY: ProgressData = {
 	lastStudyDay: null,
 	front: 'ar',
 	completedLessons: [],
-	speechSpeed: 1.0
+	speechSpeed: 1.0,
+	mistakeIds: []
 };
 
 const dayKey = (d = new Date()) =>
@@ -159,6 +161,28 @@ class Progress {
 			this.#data.completedLessons = [...list, lessonId];
 			this.#touchStreak();
 		}
+		this.#persist();
+	}
+
+	get mistakeIds(): string[] {
+		return this.#data.mistakeIds ?? [];
+	}
+
+	recordQuizAnswer(questionId: string, isCorrect: boolean) {
+		const current = this.#data.mistakeIds ?? [];
+		if (!isCorrect) {
+			if (!current.includes(questionId)) {
+				this.#data.mistakeIds = [...current, questionId];
+			}
+		} else if (current.includes(questionId)) {
+			this.#data.mistakeIds = current.filter((id) => id !== questionId);
+		}
+		this.#touchStreak();
+		this.#persist();
+	}
+
+	clearMistakes() {
+		this.#data.mistakeIds = [];
 		this.#persist();
 	}
 
