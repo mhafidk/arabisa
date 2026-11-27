@@ -1,4 +1,4 @@
-# Panduan Publikasi Google Play Store — Arabisa (`com.mhk.arabisa`)
+# Panduan Publikasi Google Play Store: Arabisa (`com.mhk.arabisa`)
 
 Dokumen ini berisi teks siap pakai untuk **Store Listing**, daftar **Aset Grafis**, panduan **Data Safety & Kebijakan**, serta perintah untuk membuat **Signed Android App Bundle (`.aab`)**.
 
@@ -18,12 +18,12 @@ Seluruh aset grafis di bawah ini sudah tersedia dan memenuhi syarat rasio serta 
 | **Android Adaptive & Legacy Icons**  | `android/app/src/main/res/mipmap-*`           | `mdpi` s/d `xxxhdpi` + XML vector                                 |
 | **Android Splash Screens**           | `android/app/src/main/res/drawable*`          | Portrait & Landscape `mdpi` s/d `xxxhdpi`                         |
 
-> **Catatan Pembaruan Screenshot:**  
-> Seluruh 18 tangkapan layar di atas telah digenerate otomatis berdasarkan versi aplikasi terkini menggunakan skrip `scripts/generate-screenshots.js` (dapat dijalankan ulang kapan saja dengan perintah `node scripts/generate-screenshots.js`).
+> **Catatan pembaruan screenshot:**  
+> Seluruh 18 tangkapan layar di atas dibuat otomatis dari aplikasi menggunakan skrip `scripts/generate-screenshots.js` (dapat dijalankan ulang dengan `node scripts/generate-screenshots.js`).
 
 ---
 
-## 2. Teks Store Listing (Bahasa Indonesia — `id`)
+## 2. Teks Store Listing (Bahasa Indonesia: `id`)
 
 ### Nama Aplikasi (Maks. 30 karakter)
 
@@ -44,29 +44,32 @@ _(77 karakter)_
 ### Deskripsi Lengkap / Full Description (Maks. 4.000 karakter)
 
 ```text
-Arabisa adalah aplikasi belajar bahasa Arab dasar yang dirancang secara bertahap, ringkas, dan mudah dipahami dalam bahasa Indonesia, langsung dari ponsel Anda tanpa gangguan iklan, tanpa perlu membuat akun, dan 100% dapat digunakan secara offline.
+Arabisa membantu kamu mempelajari dasar-dasar bahasa Arab secara bertahap dalam bahasa Indonesia langsung dari ponsel, tanpa iklan, tanpa perlu membuat akun, dan 100% dapat digunakan secara offline.
 
-Seluruh kurikulum dan materi pembelajaran di dalam Arabisa disusun serta diadaptasi dari buku pembelajaran bahasa Arab klasik yang telah teruji di seluruh dunia: "Madinah Arabic Book" (Durūs al-Lughah al-ʿArabiyyah li-Ghayr an-Nāṭiqīna bihā) karya Dr. V. Abdur Rahim.
+Materi pembelajaran di dalam Arabisa disusun dan diadaptasi dari buku pertama seri "Madinah Arabic Book" (Durūs al-Lughah al-ʿArabiyyah li-Ghayr an-Nāṭiqīna bihā) karya Dr. V. Abdur Rahim, mantan Profesor Bahasa Arab di Universitas Islam Madinah.
 
-FITUR UTAMA ARABISA:
+Fitur utama Arabisa:
 
-• Materi Kaidah & Percakapan Bertahap (Pelajaran 1–10)
-Pelajari struktur kalimat bahasa Arab dari dasar (Isim Isyarah, Ma'rifah & Nakirah, Huruf Jar, Idhafah, Mubtada' & Khabar, Na'at & Man'ut, Badal, hingga Dhamir Muttashil dan percakapan sehari-hari) dengan penjelasan bahasa Indonesia yang jernih dan teks Arab berharakat lengkap.
+• Materi kaidah & percakapan bertahap (Pelajaran 1 sampai 10)
+Pelajari struktur kalimat bahasa Arab dari dasar (Isim Isyarah, Ma'rifah & Nakirah, Huruf Jar, Idhafah, Mubtada' & Khabar, Na'at & Man'ut, Badal, hingga Dhamir Muttashil dan percakapan sehari-hari) dengan penjelasan bahasa Indonesia, teks Arab berharakat lengkap, dan transliterasi Latin.
 
-• Flashcard Pintar dengan Metode Leitner
-Hafalkan ratusan kosakata bahasa Arab secara efektif menggunakan sistem pengulangan berjarak (Leitner Box). Kartu yang belum dikuasai akan muncul lebih sering hingga Anda benar-benar menguasainya. Dilengkapi pilihan tampilan sisi depan (Arab atau Indonesia).
+• Audio pelafalan bahasa Arab offline
+Dengarkan pelafalan setiap kosakata, bentuk jamak, konsep utama, dan contoh kalimat dalam suara pria bahasa Arab dengan pilihan kecepatan 0.8x (lambat untuk pemula) atau 1.0x (normal) tanpa butuh koneksi internet.
 
-• Latihan Soal Interaktif dengan Pilihan Jawaban Acak
-Uji pemahaman kaidah dan kosakata Anda pada setiap pelajaran melalui puluhan soal latihan pilihan ganda disertai umpan balik langsung. Opsi pilihan jawaban diacak otomatis agar Anda benar-benar memahami materi tanpa menghafal posisi tombol.
+• Flashcard hafalan dengan metode Leitner
+Hafalkan kosakata bahasa Arab menggunakan sistem pengulangan berjarak (Leitner Box). Kartu yang belum kamu hafal muncul lebih sering hingga tercapai status Dikuasai. Kamu juga bisa menandai kata-kata sulit ke dalam dek khusus Kosakata Disimpan.
 
-• Kamus Kosakata Cepat
-Cari kosakata bahasa Arab, transliterasi Latin, arti bahasa Indonesia, bentuk jamak, maupun filter per pelajaran dengan cepat dan instan.
+• Latihan soal pilihan ganda, susun kata, dan tebak harakat
+Uji pemahamanmu lewat 100 soal latihan yang mencakup pilihan ganda, menyusun potongan kata bahasa Arab menjadi kalimat, dan memilih harakat akhir (i'rab) yang tepat. Soal yang pernah dijawab salah tersimpan otomatis agar bisa kamu latih ulang.
 
-• 100% Offline & Privasi Terjaga
-Seluruh materi, kosakata, latihan, dan font bahasa Arab tersimpan di dalam aplikasi. Tidak memerlukan koneksi internet, bebas iklan, dan tidak mengumpulkan data pribadi apa pun.
+• Kamus kosakata lengkap dengan bentuk jamak (Mufrad & Jamak)
+Cari kosakata berdasarkan kata Arab, bentuk jamak, transliterasi Latin, atau arti bahasa Indonesia, dilengkapi filter per pelajaran dan kategori kata.
 
-• Mode Terang & Gelap (Warm Paper & Dark Ink)
-Tampilan nyaman di mata menyerupai kertas manuskrip hangat di siang hari dan mode gelap yang teduh di malam hari.
+• 100% offline & privasi terjaga
+Seluruh materi, kosakata, rekaman audio pelafalan, latihan soal, dan font bahasa Arab sudah tersimpan di dalam aplikasi. Tidak memerlukan koneksi internet, bebas iklan, dan tidak mengumpulkan data pribadi apa pun.
+
+• Tema terang & gelap (Warm Paper & Dark Ink)
+Tampilan menyerupai kertas manuskrip hangat di siang hari dan mode gelap yang teduh untuk belajar di malam hari.
 ```
 
 ---
@@ -86,9 +89,9 @@ Tampilan nyaman di mata menyerupai kertas manuskrip hangat di siang hari dan mod
    - Kategori: _Reference, News, or Educational_.
    - Jawab _"No"_ untuk seluruh pertanyaan kekerasan, konten dewasa, perjudian, interaksi antar-pengguna, dan berbagi lokasi.
 5. **Target Audience & Content**:
-   - Pilih kelompok usia **13–15, 16–17, 18+** (dan pilih _"No"_ pada pertanyaan _"Could your store listing unintentionally appeal to children?"_ agar tidak terkena persyaratan tambahan program Families).
+   - Pilih kelompok usia **13-15, 16-17, 18+** (dan pilih _"No"_ pada pertanyaan _"Could your store listing unintentionally appeal to children?"_ agar tidak terkena persyaratan tambahan program Families).
 6. **Data Safety**:
-   - _Does your app collect or share any of the required user data types?_ → **No**.
+   - _Does your app collect or share any of the required user data types?_ -> **No**.
 
 ---
 

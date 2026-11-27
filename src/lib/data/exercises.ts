@@ -1912,7 +1912,7 @@ export const exercises: QuizQuestion[] = [
 		options: [],
 		correctIndex: 0,
 		explanation:
-			'هَذَا الرَّجُلُ (Pria ini — mubtada + badal) diikuti khabar تَاجِرٌ, lalu وَذَلِكَ الرَّجُلُ طَبِيبٌ.'
+			'هَذَا الرَّجُلُ (Pria ini: mubtada + badal) diikuti khabar تَاجِرٌ, lalu وَذَلِكَ الرَّجُلُ طَبِيبٌ.'
 	},
 	{
 		id: 'q-l8-9',

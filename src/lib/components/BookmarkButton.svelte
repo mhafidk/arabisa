@@ -17,8 +17,8 @@
 	const starred = $derived(progress.isWordStarred(ar));
 
 	const sizeClasses = {
-		sm: 'size-9 rounded-lg',
-		md: 'size-10 rounded-xl'
+		sm: 'size-10 rounded-xl',
+		md: 'size-11 rounded-xl'
 	};
 
 	const iconSizes = {
@@ -50,5 +50,10 @@
 		className
 	]}
 >
-	<Bookmark size={iconSizes[size]} strokeWidth={2.2} fill={starred ? 'currentColor' : 'none'} />
+	<Bookmark
+		size={iconSizes[size]}
+		strokeWidth={2.2}
+		fill={starred ? 'currentColor' : 'none'}
+		aria-hidden="true"
+	/>
 </button>

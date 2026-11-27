@@ -1,167 +1,166 @@
 # Arabisa (عَرَبِيْسَا)
 
-Aplikasi belajar kaidah tata bahasa Arab, kosakata, flashcard hafalan (metode Leitner), dan latihan kuis interaktif secara **100% offline**, berbasis kurikulum terstruktur _Madinah Arabic Reader Book 1_ (_Durūs al-Lughah al-ʿArabiyyah_) oleh Dr. V. Abdur Rahim.
+Aplikasi belajar kaidah tata bahasa Arab, kosakata, flashcard hafalan (metode Leitner), dan latihan soal interaktif secara **100% offline**, berbasis kurikulum _Madinah Arabic Book 1_ (_Durūs al-Lughah al-ʿArabiyyah_) karya Dr. V. Abdur Rahim.
 
-Dirancang khusus untuk pembelajar mandiri di Indonesia agar dapat memahami bahasa Arab dasar langkah demi langkah tanpa perlu guru pendamping, tanpa iklan, dan tanpa perlu membuat akun.
+Arabisa membantu pembelajar mandiri di Indonesia memahami bahasa Arab dasar langkah demi langkah tanpa perlu guru pendamping, tanpa iklan, dan tanpa perlu membuat akun.
 
 ---
 
-## 🌟 Fitur Utama
+## Fitur Utama
 
-- 📖 **Materi Kurikulum Lengkap (Pelajaran 1–10)**
-  - Pembahasan kaidah tata bahasa Arab dasar yang dijelaskan secara bertahap dalam bahasa Indonesia.
-  - Teks Arab berharakat lengkap dengan transliterasi dan terjemahan langsung.
-  - Contoh kalimat kontekstual dan dialog tanya-jawab sehari-hari.
+- **Materi kurikulum bertahap (Pelajaran 1 sampai 10)**
+  - Pembahasan kaidah tata bahasa Arab dasar yang dijelaskan dalam bahasa Indonesia.
+  - Teks Arab berharakat lengkap dengan transliterasi Latin dan terjemahan langsung.
+  - Contoh kalimat kontekstual dan dialog tanya-jawab pada setiap pelajaran.
 
-- 🗂️ **Flashcard Hafalan (Sistem Leitner)**
-  - Dek hafalan kosakata per pelajaran dan per kategori tematik (kata benda, anggota tubuh, profesi, dll.).
-  - Menggunakan algoritma _spaced repetition_ berbasis kotak Leitner (Box 1–5). Kosakata dinyatakan **Dikuasai** hanya setelah berhasil diingat berulang kali.
-  - Pilihan tampilan sisi depan (Bahasa Arab atau Bahasa Indonesia).
+- **Pelafalan audio bahasa Arab offline**
+  - Dilengkapi 696 rekaman suara pria bahasa Arab (_ar-SA-HamedNeural_) untuk setiap kosakata, bentuk jamak, konsep utama, dan contoh kalimat.
+  - Pilihan kecepatan bicara `0.8x` (lambat untuk pemula) dan `1.0x` (normal), berjalan 100% offline dengan fallback ke engine TTS bawaan perangkat.
 
-- ✍️ **Latihan Soal Interaktif**
-  - Kuis pilihan ganda untuk setiap pelajaran atau gabungan seluruh pelajaran.
-  - **Pilihan jawaban diacak dinamis (_randomized_)** pada setiap sesi kuis untuk mencegah hafalan posisi tombol.
-  - Evaluasi skor instan beserta pembahasan kaidah untuk setiap soal.
+- **Flashcard hafalan (sistem Leitner) & kosakata disimpan**
+  - Dek hafalan kosakata per pelajaran dan per kategori tematik.
+  - Menggunakan pengulangan berjarak berbasis kotak Leitner (Box 1 sampai 5). Kosakata dinyatakan **Dikuasai** setelah berhasil diingat berulang kali.
+  - Fitur markah (_bookmark_) untuk menyimpan kata-kata sulit ke dalam dek khusus **Kosakata Disimpan**.
 
-- 🔍 **Kamus Kosakata Terpadu**
-  - Pencarian cepat kosakata berdasarkan kata kunci bahasa Arab, transliterasi latin, maupun arti bahasa Indonesia.
-  - Dilengkapi bentuk jamak (_jam'_) dan status penguasaan flashcard.
+- **Latihan soal interaktif (pilihan ganda, susun kata, & tebak harakat)**
+  - 100 soal latihan (10 soal per pelajaran) yang mencakup pilihan ganda, menyusun potongan kata bahasa Arab menjadi kalimat (_Susun Kata_), dan memilih harakat akhir (_Tebak Harakat_).
+  - Pilihan jawaban dan susunan kata diacak otomatis pada setiap sesi.
+  - Fitur **Ulangi Kesalahan** yang menyimpan soal-soal yang pernah dijawab salah agar dapat dilatih kembali.
 
-- 🛡️ **Privasi Penuh & 100% Offline**
+- **Kamus kosakata dengan pasangan tunggal & jamak (_Mufrad & Jamak_)**
+  - Pencarian kosakata berdasarkan kata Arab tunggal, bentuk jamak, transliterasi Latin, maupun arti bahasa Indonesia.
+  - Filter berdasarkan pelajaran, kategori kata (_Benda_, _Orang_, _Hewan_, _Kata Sifat_, dll.), serta kata yang disimpan.
+
+- **Privasi penuh & 100% offline**
   - Tidak memerlukan koneksi internet, tidak ada iklan, dan tidak memerlukan pendaftaran akun.
-  - Seluruh data progres belajar, font, dan konten tersimpan secara lokal di perangkat pengguna.
+  - Seluruh data progres belajar, audio, font, dan konten tersimpan secara lokal di perangkatmu.
 
-- 🎨 **Desain "Warm Paper & Dark Ink"**
-  - Estetika manuskrip Arab klasik yang nyaman di mata untuk sesi belajar singkat maupun panjang.
-  - Dukungan tema Terang (_Warm Paper_) dan tema Gelap (_Dark Ink_).
-  - Tipografi Arab dioptimalkan dengan line-height proporsional agar harakat tidak bertumpuk atau terpotong.
+- **Desain "Warm Paper & Dark Ink"**
+  - Tampilan bergaya buku catatan manuskrip dengan dukungan tema terang (_Warm Paper_) dan tema gelap (_Dark Ink_).
+  - Tipografi Arab diatur dengan tinggi baris (`line-height: 1.7`) yang memberi ruang bagi harakat agar tidak terpotong.
 
 ---
 
-## 🛠️ Teknologi & Arsitektur
+## Teknologi & Arsitektur
 
 - **Framework:** [SvelteKit](https://kit.svelte.dev/) dengan mode statis (`@sveltejs/adapter-static`)
 - **Reaktivitas:** [Svelte 5](https://svelte.dev/) menggunakan _Runes_ (`$state`, `$derived`, `$props`)
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
-- **Mobile Engine:** [Capacitor 8](https://capacitorjs.com/) (target platform Android)
-- **Offline PWA:** Service Worker kustom untuk caching seluruh aset statis
+- **Mobile Engine:** [Capacitor 8](https://capacitorjs.com/) (target platform Android, ditambah plugin native `ArabicTtsPlugin`)
+- **Offline PWA:** Service Worker kustom untuk caching aset aplikasi
 - **Tipografi:** Noto Sans Arabic (teks Arab berharakat) & Figtree (antarmuka Latin)
 - **Ikon:** [Lucide Svelte](https://lucide.dev/)
 
 ---
 
-## 📂 Struktur Direktori Proyek
+## Struktur Direktori Proyek
 
 ```text
 learn-arabic-app/
-├── android/               # Konfigurasi native project Android (Capacitor)
-├── docs/                  # Dokumentasi kurikulum, playstore listing, privasi
-│   ├── Madina Arabic Reader 1.md
+├── android/               # Proyek native Android (Capacitor & ArabicTtsPlugin)
+├── docs/                  # Dokumentasi Play Store listing dan kebijakan privasi
 │   └── PRIVACY_POLICY.md
+├── scripts/
+│   └── generate-audio.ts  # Generator audio pelafalan bahasa Arab (ar-SA-HamedNeural)
 ├── src/
 │   ├── lib/
-│   │   ├── components/    # Komponen Svelte (BottomNav, Flashcard, DeckProgress, dll.)
-│   │   ├── data/          # Data statis kurikulum (lessons.ts, decks.ts, exercises.ts)
-│   │   ├── progress.svelte.ts # State manajemen progres & Leitner box lokal
+│   │   ├── components/    # Komponen Svelte (BottomNav, Flashcard, SpeakerButton, dll.)
+│   │   ├── data/          # Data statis kurikulum (lessons.ts, decks.ts, exercises.ts, audio-manifest.ts)
+│   │   ├── progress.svelte.ts # State progres, Leitner box, bookmark, & riwayat salah
+│   │   ├── tts.svelte.ts  # Pemutar audio offline & fallback TTS
 │   │   └── storage.ts     # Adapter localStorage
 │   ├── routes/
-│   │   ├── +page.svelte           # Halaman Beranda (Hero Belajar & Ringkasan Progres)
-│   │   ├── materi/                # Halaman Indeks Silabus & Kurikulum Lengkap
-│   │   ├── lesson/[id]/           # Detail Pelajaran, Kaidah, & Contoh Kalimat
-│   │   ├── decks/                 # Indeks Dek Flashcard
-│   │   ├── deck/[id]/             # Latihan Flashcard Interaktif
-│   │   ├── latihan/               # Kuis & Latihan Soal Interaktif
-│   │   ├── kosakata/              # Kamus Kosakata & Pencarian
-│   │   ├── tentang/               # Informasi Aplikasi, Alur Belajar & FAQ
+│   │   ├── +page.svelte           # Halaman Beranda
+│   │   ├── materi/                # Indeks silabus & kurikulum lengkap
+│   │   ├── lesson/[id]/           # Detail pelajaran, kaidah, & contoh kalimat
+│   │   ├── decks/                 # Indeks dek flashcard & dek Kosakata Disimpan
+│   │   ├── deck/[id]/             # Latihan flashcard interaktif
+│   │   ├── latihan/               # Latihan soal pilihan ganda, susun kata, & tebak harakat
+│   │   ├── kosakata/              # Kamus kosakata, bentuk jamak, & filter
+│   │   ├── tentang/               # Informasi aplikasi & FAQ
 │   │   └── privasi/               # Kebijakan Privasi
 │   ├── service-worker/    # Service worker offline cache
 │   └── app.html           # Template root HTML
-├── static/                # Aset publik (manifest, icon, service worker)
+├── static/
+│   └── audio/ar/          # 696 file MP3 pelafalan bahasa Arab terkompresi
 └── capacitor.config.ts    # Konfigurasi Capacitor Android
 ```
 
 ---
 
-## 🚀 Memulai Pengembangan (Local Development)
+## Memulai Pengembangan (Local Development)
 
 ### Prasyarat
 
-- [Node.js](https://nodejs.org/) versi 18 atau lebih baru.
-- npm atau bun.
+- [Node.js](https://nodejs.org/) versi 18 atau lebih baru (atau [Bun](https://bun.sh/)).
 
 ### 1. Instalasi Dependensi
 
 ```bash
-npm install
+bun install
 ```
 
 ### 2. Menjalankan Server Pengembangan
 
 ```bash
-npm run dev
+bun run dev
 ```
 
 Buka peramban di `http://localhost:5173`.
 
-### 3. Pemeriksaan Tipe & Linter
+### 3. Pemeriksaan Tipe, Linter, & Generator Audio
 
 ```bash
 # Validasi TypeScript & Svelte diagnostics
-npm run check
+bun run check
 
-# Pemeriksaan kode dengan Prettier
-npm run lint
+# Pemeriksaan format kode dengan Prettier
+bun run lint
 
-# Format kode otomatis
-npm run format
+# Generate file audio MP3 untuk teks Arab baru
+bun run audio:generate
 ```
 
 ### 4. Membangun Aplikasi Web (Static Build)
 
 ```bash
-npm run build
+bun run build
 ```
 
-Hasil build statis akan tersimpan di direktori `build/` dan siap diuji dengan `npm run preview`.
+Hasil build statis tersimpan di direktori `build/` dan siap diuji dengan `bun run preview`.
 
 ---
 
-## 📱 Build Android (Capacitor)
+## Build Android (Capacitor)
 
-Proyek ini telah dikonfigurasi dengan Capacitor untuk menghasilkan aplikasi native Android (`com.mhk.arabisa`).
+Proyek ini dikonfigurasi dengan Capacitor untuk menghasilkan aplikasi native Android (`com.mhk.arabisa`).
 
 ### Sinkronisasi Aset Web ke Native
 
 ```bash
-npm run cap:sync
+bun run cap:sync
 ```
 
-### Membuka Project di Android Studio
+### Membuka Proyek di Android Studio
 
 ```bash
-npm run android:open
-```
-
-### Menjalankan Langsung di Emulator / Device
-
-```bash
-npm run android:run
+bun run android:open
 ```
 
 ### Membangun File Release (APK / AAB)
 
 ```bash
 # Membangun file APK rilis
-npm run android:apk
+bun run android:apk
 
 # Membangun file Android App Bundle (.aab) untuk Google Play Store
-npm run android:bundle
+bun run android:bundle
 ```
 
-File output akan berada di `android/app/build/outputs/apk/release/` atau `android/app/build/outputs/bundle/release/`.
+File output berada di `android/app/build/outputs/apk/release/` atau `android/app/build/outputs/bundle/release/`.
 
 ---
 
-## 📄 Lisensi & Hak Cipta
+## Lisensi & Rujukan Kurikulum
 
-Proyek ini dikembangkan secara independen sebagai sarana pembelajaran terbuka. Teks panduan tata bahasa berpedoman pada silabus buku _Durūs al-Lughah al-ʿArabiyyah_ oleh Dr. V. Abdur Rahim.
+Proyek ini dikembangkan secara independen sebagai sarana belajar bahasa Arab. Materi tata bahasa dan kosakata disusun berdasarkan buku _Durūs al-Lughah al-ʿArabiyyah li-Ghayr an-Nāṭiqīna bihā_ (_Madinah Arabic Book 1_) karya Dr. V. Abdur Rahim.

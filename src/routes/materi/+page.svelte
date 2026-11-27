@@ -61,7 +61,7 @@
 	/>
 </svelte:head>
 
-<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
+<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
 	<!-- Header -->
 	<header class="flex items-center gap-3">
 		<a
@@ -108,8 +108,10 @@
 
 	<!-- Search Input (Same as Kosakata page, hardened touch targets) -->
 	<div class="relative mt-5">
+		<label for="lesson-search" class="sr-only">Cari materi pembelajaran</label>
 		<Search
 			size={18}
+			aria-hidden="true"
 			class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-ink-soft"
 		/>
 		<input
@@ -323,4 +325,4 @@
 			</ol>
 		{/if}
 	</section>
-</div>
+</main>

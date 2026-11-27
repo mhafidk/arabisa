@@ -177,7 +177,10 @@
 	function goToPage(page: number) {
 		if (page < 1 || page > totalPages) return;
 		currentPage = page;
-		window.scrollTo({ top: 0, behavior: 'smooth' });
+		const reduceMotion =
+			typeof window !== 'undefined' &&
+			window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+		window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
 	}
 </script>
 
@@ -189,7 +192,7 @@
 	/>
 </svelte:head>
 
-<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
+<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
 	<header class="flex items-center gap-3">
 		<a
 			id="back-to-home"
@@ -208,8 +211,10 @@
 
 	<!-- Search Input -->
 	<div class="relative mt-5">
+		<label for="vocab-search" class="sr-only">Cari kata dalam bahasa Indonesia atau Arab</label>
 		<Search
 			size={18}
+			aria-hidden="true"
 			class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-ink-faint"
 		/>
 		<input
@@ -228,7 +233,7 @@
 				aria-label="Hapus pencarian"
 				class="absolute top-1/2 right-1 grid size-11 -translate-y-1/2 place-items-center rounded-lg text-ink-faint transition-colors hover:bg-paper-sunk hover:text-ink active:scale-[0.92]"
 			>
-				<X size={16} />
+				<X size={16} aria-hidden="true" />
 			</button>
 		{/if}
 	</div>
@@ -236,6 +241,7 @@
 	<!-- Lesson Filter & Starred Bookmark Filter Row -->
 	<div class="mt-3 flex items-center gap-2">
 		<div class="relative min-w-0 flex-1">
+			<label for="vocab-lesson-filter" class="sr-only">Filter berdasarkan pelajaran</label>
 			<select
 				id="vocab-lesson-filter"
 				aria-label="Filter berdasarkan pelajaran"
@@ -249,6 +255,7 @@
 			</select>
 			<ChevronDown
 				size={16}
+				aria-hidden="true"
 				class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-ink-soft"
 			/>
 		</div>
@@ -264,26 +271,25 @@
 					: 'border border-line bg-paper-raised text-ink-soft hover:bg-paper-sunk hover:text-ink'
 			]}
 		>
-			<Bookmark size={15} strokeWidth={2.2} fill={onlyStarred ? 'currentColor' : 'none'} />
+			<Bookmark size={15} strokeWidth={2.2} fill={onlyStarred ? 'currentColor' : 'none'} aria-hidden="true" />
 			<span>Disimpan ({starredCount})</span>
 		</button>
 	</div>
 
 	<!-- Category Filter Chips -->
 	<div
-		class="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1"
-		role="tablist"
+		class="mt-2.5 flex items-center gap-2 overflow-x-auto pb-1"
+		role="group"
 		aria-label="Filter kategori kata"
 	>
 		{#each allCategories as cat (cat)}
 			{@const active = selectedCategory === cat}
 			<button
 				type="button"
-				role="tab"
-				aria-selected={active}
+				aria-pressed={active}
 				onclick={() => setCategoryFilter(cat)}
 				class={[
-					'min-h-[36px] shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all active:scale-[0.96]',
+					'min-h-[42px] shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all active:scale-[0.96]',
 					active
 						? 'bg-ink text-paper'
 						: 'bg-paper-sunk text-ink-soft hover:text-ink'
@@ -305,10 +311,10 @@
 			</span>
 			<a
 				href={resolve('/deck/[id]', { id: 'starred' })}
-				class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-ink px-2.5 py-1.5 font-semibold text-paper transition-transform active:scale-[0.96]"
+				class="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 font-semibold text-paper transition-transform active:scale-[0.96]"
 			>
 				<Layers size={13} />
-				<span>Latih Flashcard</span>
+				<span>Latih flashcard</span>
 			</a>
 		</div>
 	{/if}
@@ -342,7 +348,7 @@
 				<button
 					type="button"
 					onclick={resetAllFilters}
-					class="mt-4 inline-flex min-h-[40px] items-center justify-center rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-paper transition-all hover:bg-ink/90 active:scale-[0.97]"
+					class="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-paper transition-all hover:bg-ink/90 active:scale-[0.97]"
 				>
 					Atur ulang filter
 				</button>
@@ -442,20 +448,20 @@
 				disabled={safePage <= 1}
 				onclick={() => goToPage(safePage - 1)}
 				aria-label="Halaman sebelumnya"
-				class="flex h-9 items-center justify-center gap-1 rounded-lg bg-paper-raised px-2.5 text-xs font-semibold text-ink shadow-card transition-all hover:bg-paper-sunk active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40"
+				class="flex h-11 min-w-11 items-center justify-center gap-1 rounded-xl bg-paper-raised px-3 text-xs font-semibold text-ink shadow-card transition-all hover:bg-paper-sunk active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40"
 			>
 				<ChevronLeft size={16} />
 				<span class="hidden sm:inline">Sebelumnya</span>
 			</button>
 
-			<div class="flex items-center gap-1">
+			<div class="flex items-center gap-1.5">
 				{#each visiblePages as page (page)}
 					<button
 						type="button"
 						onclick={() => goToPage(page)}
 						aria-current={page === safePage ? 'page' : undefined}
 						class={[
-							'grid size-9 place-items-center rounded-lg text-xs font-semibold tabular-nums transition-all active:scale-[0.94]',
+							'grid size-11 place-items-center rounded-xl text-xs font-semibold tabular-nums transition-all active:scale-[0.94]',
 							page === safePage
 								? 'bg-ink text-paper'
 								: 'bg-paper-raised text-ink-soft shadow-card hover:bg-paper-sunk hover:text-ink'
@@ -471,11 +477,11 @@
 				disabled={safePage >= totalPages}
 				onclick={() => goToPage(safePage + 1)}
 				aria-label="Halaman selanjutnya"
-				class="flex h-9 items-center justify-center gap-1 rounded-lg bg-paper-raised px-2.5 text-xs font-semibold text-ink shadow-card transition-all hover:bg-paper-sunk active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40"
+				class="flex h-11 min-w-11 items-center justify-center gap-1 rounded-xl bg-paper-raised px-3 text-xs font-semibold text-ink shadow-card transition-all hover:bg-paper-sunk active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40"
 			>
 				<span class="hidden sm:inline">Selanjutnya</span>
 				<ChevronRight size={16} />
 			</button>
 		</nav>
 	{/if}
-</div>
+</main>

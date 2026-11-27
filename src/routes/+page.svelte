@@ -8,7 +8,6 @@
 	import Flame from '@lucide/svelte/icons/flame';
 	import Layers from '@lucide/svelte/icons/layers';
 	import Moon from '@lucide/svelte/icons/moon';
-	import Sparkles from '@lucide/svelte/icons/sparkles';
 	import Sun from '@lucide/svelte/icons/sun';
 	import StarMark from '#lib/components/StarMark.svelte';
 	import { decks } from '#lib/data/decks.ts';
@@ -45,7 +44,7 @@
 	/>
 </svelte:head>
 
-<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
+<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
 	<!-- App Header -->
 	<header class="flex items-center justify-between">
 		<div class="flex items-center gap-2.5 text-ink">
@@ -156,96 +155,38 @@
 		</div>
 	</section>
 
-	<!-- 2. Alur Belajar / Ringkasan Progres -->
+	<!-- 2. Ringkasan Progres Belajar -->
 	<section class="mt-5" aria-labelledby="guide-heading">
-		{#if completedCount === 0 && vocabStats.studied === 0}
-			<div class="rounded-2xl bg-paper-raised p-5 shadow-card sm:p-6">
-				<div class="flex items-start justify-between gap-3">
-					<h2 id="guide-heading" class="text-sm font-semibold tracking-wide text-ink uppercase">
-						Alur Belajar
-					</h2>
-				</div>
-				<p class="mt-1 text-xs leading-relaxed text-ink-soft">
-					Metode belajar mandiri yang terstruktur untuk pemula tanpa perlu guru pendamping:
+		<div class="mb-2.5 flex items-center justify-between gap-4">
+			<h2 id="guide-heading" class="text-xs font-semibold tracking-wide text-ink-soft uppercase">
+				Ringkasan Progres Belajar
+			</h2>
+		</div>
+
+		<div class="grid grid-cols-3 gap-2.5">
+			<div class="rounded-2xl bg-paper-raised p-3.5 shadow-card">
+				<p class="text-2xl font-bold text-ink tabular-nums">
+					{completedCount}<span class="text-sm font-medium text-ink-faint">/{lessons.length}</span>
 				</p>
-
-				<ol class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-					<li class="flex items-start gap-3 rounded-xl bg-paper-sunk/60 p-3">
-						<div
-							class="grid size-7 shrink-0 place-items-center rounded-lg bg-accent-wash text-xs font-semibold text-accent-ink"
-						>
-							1
-						</div>
-						<div class="min-w-0">
-							<p class="text-xs font-semibold text-ink">Baca Kaidah</p>
-							<p class="mt-0.5 text-[11px] leading-snug text-ink-soft">
-								Pahami penjelasan tata bahasa & contoh kalimat.
-							</p>
-						</div>
-					</li>
-
-					<li class="flex items-start gap-3 rounded-xl bg-paper-sunk/60 p-3">
-						<div
-							class="grid size-7 shrink-0 place-items-center rounded-lg bg-accent-wash text-xs font-semibold text-accent-ink"
-						>
-							2
-						</div>
-						<div class="min-w-0">
-							<p class="text-xs font-semibold text-ink">Hafal Kosakata</p>
-							<p class="mt-0.5 text-[11px] leading-snug text-ink-soft">
-								Latih daya ingat kata baru lewat kartu flashcard.
-							</p>
-						</div>
-					</li>
-
-					<li class="flex items-start gap-3 rounded-xl bg-paper-sunk/60 p-3">
-						<div
-							class="grid size-7 shrink-0 place-items-center rounded-lg bg-accent-wash text-xs font-semibold text-accent-ink"
-						>
-							3
-						</div>
-						<div class="min-w-0">
-							<p class="text-xs font-semibold text-ink">Uji Soal</p>
-							<p class="mt-0.5 text-[11px] leading-snug text-ink-soft">
-								Kerjakan soal pilihan ganda untuk menguji pemahamanmu.
-							</p>
-						</div>
-					</li>
-				</ol>
-			</div>
-		{:else}
-			<div class="mb-2.5 flex items-center justify-between gap-4">
-				<h2 id="guide-heading" class="text-xs font-semibold tracking-wide text-ink-soft uppercase">
-					Ringkasan Progres Belajar
-				</h2>
+				<p class="mt-1 text-xs font-medium text-ink-soft">Topik Selesai</p>
 			</div>
 
-			<div class="grid grid-cols-3 gap-2.5">
-				<div class="rounded-2xl bg-paper-raised p-3.5 shadow-card">
-					<p class="text-2xl font-bold text-ink tabular-nums">
-						{completedCount}<span class="text-sm font-medium text-ink-faint">/{lessons.length}</span
-						>
-					</p>
-					<p class="mt-1 text-xs font-medium text-ink-soft">Topik Selesai</p>
-				</div>
-
-				<div class="rounded-2xl bg-paper-raised p-3.5 shadow-card">
-					<p class="text-2xl font-bold text-good tabular-nums">
-						{vocabStats.mastered}<span class="text-sm font-medium text-ink-faint"
-							>/{vocabStats.total}</span
-						>
-					</p>
-					<p class="mt-1 text-xs font-medium text-ink-soft">Kata Dikuasai</p>
-				</div>
-
-				<div class="rounded-2xl bg-paper-raised p-3.5 shadow-card">
-					<p class="text-2xl font-bold text-accent-ink tabular-nums">
-						{vocabStats.studied}
-					</p>
-					<p class="mt-1 text-xs font-medium text-ink-soft">Kata Dipelajari</p>
-				</div>
+			<div class="rounded-2xl bg-paper-raised p-3.5 shadow-card">
+				<p class="text-2xl font-bold text-good tabular-nums">
+					{vocabStats.mastered}<span class="text-sm font-medium text-ink-faint"
+						>/{vocabStats.total}</span
+					>
+				</p>
+				<p class="mt-1 text-xs font-medium text-ink-soft">Kata Dikuasai</p>
 			</div>
-		{/if}
+
+			<div class="rounded-2xl bg-paper-raised p-3.5 shadow-card">
+				<p class="text-2xl font-bold text-accent-ink tabular-nums">
+					{vocabStats.studied}
+				</p>
+				<p class="mt-1 text-xs font-medium text-ink-soft">Kata Dipelajari</p>
+			</div>
+		</div>
 	</section>
 
 	<!-- 3. Materi Pembelajaran (Materi Selanjutnya) -->
@@ -360,4 +301,4 @@
 			</a>
 		</div>
 	</section>
-</div>
+</main>

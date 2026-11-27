@@ -9,13 +9,13 @@ colors:
   ink: "#23272a"
   ink-soft: "#23272a"
   ink-faint: "#23272a"
-  latin: "#5c7a89"
+  latin: "#46616f"
   accent: "#d2691e"
-  accent-ink: "#d2691e"
+  accent-ink: "#9a460c"
   accent-wash: "#faeee4"
   good: "#1f5c6e"
   good-wash: "#e2eff2"
-  again: "#c2492a"
+  again: "#a8381b"
   again-wash: "#fbeee9"
   shadow-ink: "rgba(35, 39, 42, 0.08)"
   dark-paper: "oklch(19% 0.02 260)"
@@ -109,6 +109,23 @@ This document is the authoritative UI/UX and code-level style guideline for deve
    - In **Light Mode**, `--ink`, `--ink-soft`, and `--ink-faint` intentionally share the same deep charcoal value (`#23272a`) to maximize reading contrast on warm paper. Hierarchy in light mode is achieved through font size, weight, uppercase tracking, or subtle opacity (`opacity-75`) rather than washed-out gray text.
    - In **Dark Mode ("Dark Ink")**, the paper turns deep indigo night (`oklch(19% 0.02 260)`) and ink splits into three warm parchment tones (`94%`, `80%`, `66%` lightness) for comfortable study after Isya.
 
+### Liveliness Dials (`antislop` Part 3)
+
+| Dial | Value | Rationale |
+| :--- | :--- | :--- |
+| **ENERGY** | **1 (Calm)** | A self-study companion for *Madinah Book 1* must stay quiet, book-like, and unhurried so vowelled Arabic script (*harakat*) owns the learner's focus. |
+| **RHYTHM** | **2 (Balanced)** | Consistent single-column study rhythm broken deliberately by 3-column stat summaries, recessed Arabic callout wells (`bg-paper-sunk`), and the full-viewport immersive flashcard session (`/deck/[id]`). |
+| **MOTION** | **2 (Purposeful Transitions)** | Tactile `:active` press-scales (`0.94..0.99`), `--ease-out-expo` progress bar fills, and a 3D Y-axis flashcard flip (`650ms`) with a `prefers-reduced-motion` cross-fade fallback. No endless decorative loops. |
+
+### Key Design Decisions Ledger (`R-31`)
+
+- **Why this color palette?** Warm manuscript paper (`#f8f3ea`) and deep charcoal/indigo ink (`#23272a`) reduce eye strain during reading, while a single saffron mark (`#d2691e` / `#9a460c`) directs attention to active study state without competing with teal (`#1f5c6e` mastered) or terracotta (`#a8381b` repeat).
+- **Why this layout?** A single centered `36rem` (`max-w-xl`) column keeps eye movement between right-to-left Arabic script and left-to-right Indonesian translations short across phone, tablet, and desktop screens.
+- **Why this typography?** `Noto Sans Arabic Variable` at `1.5rem–4.5rem` with `line-height: 1.7` prevents *harakat* diacritics from clipping, while `Figtree Variable` provides an unobtrusive geometric-humanist sans for Indonesian explanations and italic slate-blue (`#46616f`) Latin transliterations.
+- **Why this spacing?** Compact `10px–14px` card gaps and `20px–32px` section spacing keep chrome dense so Arabic words and sentences get generous breathing room inside cards and wells.
+- **Why use cards and wells?** Tonal layering (`bg-paper-raised` cards over `bg-paper` ground, with `bg-paper-sunk` recessed wells for Arabic highlights and plural strips) separates grammar rules, dialogue turns, and vocabulary items without heavy borders.
+- **Why use these icons?** The custom calligraphic `بِسَ` (`StarMark.svelte`) anchors brand identity, while functional icons (`Volume2` for audio, `Bookmark` for saved vocabulary, `BookOpen` for lessons, `Layers` for flashcards, `ClipboardCheck` for quizzes) label real interactive actions.
+
 ---
 
 ## 2. Color System & Tokens
@@ -131,13 +148,13 @@ All colors are defined as CSS variables in [`src/routes/layout.css`](src/routes/
 
 | Tailwind Utility | CSS Variable | Light Mode | Dark Mode | Usage |
 | :--- | :--- | :--- | :--- | :--- |
-| `latin` | `--latin` | `#5c7a89` (Slate Blue) | `oklch(78% 0.06 200)` | **Exclusively** for Latin transliteration text (`text-latin italic`) so reading aids stand apart from Indonesian translations and Arabic script |
-| `accent` | `--accent` | `#d2691e` (Saffron) | `oklch(74% 0.14 60)` | `StarMark` brand icon, active bottom-nav tab, focus ring, "learning" progress bar fill |
-| `accent-ink` | `--accent-ink` | `#d2691e` | `oklch(80% 0.12 65)` | Text/icons on `bg-accent-wash`, inline links, active topic numbers, Arabic celebration headings (`مُمْتَازٌ`, `أَحْسَنْتَ`) |
+| `latin` | `--latin` | `#46616f` (Slate Blue) | `oklch(78% 0.06 200)` | **Exclusively** for Latin transliteration text (`text-latin italic`) so reading aids stand apart from Indonesian translations and Arabic script |
+| `accent` | `--accent` | `#d2691e` (Saffron) | `oklch(74% 0.14 60)` | `StarMark` brand icon, focus ring, "learning" progress bar fill |
+| `accent-ink` | `--accent-ink` | `#9a460c` (Deep Saffron Ink) | `oklch(80% 0.12 65)` | Text/icons on `bg-accent-wash`, active bottom-nav label/icon, inline links, active topic numbers, Arabic celebration headings (`مُمْتَازٌ`, `أَحْسَنْتَ`) |
 | `accent-wash` | `--accent-wash` | `#faeee4` | `oklch(30% 0.05 60)` | Tinted backdrop for active nav pill, "Baru" / status badges, active streak pill, flashcard icon tiles, `::selection` |
 | `good` | `--good` | `#1f5c6e` (Deep Teal) | `oklch(76% 0.11 170)` | Mastered word count, completed lesson checkmarks, correct quiz border/text, "Sudah hafal" button text, mastered progress bar |
 | `good-wash` | `--good-wash` | `#e2eff2` | `oklch(28% 0.04 170)` | Background for correct quiz options, "Sudah hafal" button, completed lesson badges (`Selesai`), practice icon tiles |
-| `again` | `--again` | `#c2492a` (Terracotta) | `oklch(74% 0.13 30)` | Wrong quiz option border/text, "Ulangi" flashcard button text, destructive reset hover (`hover:text-again`) |
+| `again` | `--again` | `#a8381b` (Terracotta) | `oklch(74% 0.13 30)` | Wrong quiz option border/text, "Ulangi" flashcard button text, destructive reset hover (`hover:text-again`) |
 | `again-wash` | `--again-wash` | `#fbeee9` | `oklch(29% 0.05 30)` | Background for wrong quiz options and "Ulangi" flashcard button |
 
 > **The Paired Theme Rule:** When adding any new color variable to [`src/routes/layout.css`](src/routes/layout.css), you **must** define it in `:root, :root[data-theme='light']`, `:root[data-theme='dark']`, and expose it in `@theme inline`. Also keep `<meta name="theme-color">` and Capacitor `SystemBars` in sync in [`src/routes/+layout.svelte`](src/routes/+layout.svelte) (`#f8f3ea` light / `#161b26` dark).

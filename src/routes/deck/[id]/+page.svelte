@@ -99,7 +99,7 @@
 	<meta name="description" content="Latih kosakata {deck.title.toLowerCase()} dalam bahasa Arab." />
 </svelte:head>
 
-<div class="fixed inset-0 z-10 flex justify-center overflow-hidden bg-paper">
+<main class="fixed inset-0 z-10 flex justify-center overflow-hidden bg-paper">
 	<div
 		class="flex h-full w-full max-w-xl flex-col justify-between px-4 pt-[max(0.75rem,var(--safe-area-inset-top,env(safe-area-inset-top,0px)))] pb-[max(1rem,var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))] sm:px-5 sm:pt-5 sm:pb-8"
 	>
@@ -107,7 +107,7 @@
 			<a
 				id="back-to-decks"
 				href={resolve('/decks')}
-				class="-ml-2 grid size-10 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
+				class="-ml-2 grid size-11 place-items-center rounded-xl text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
 				aria-label="Kembali ke daftar dek"
 			>
 				<ArrowLeft size={22} />
@@ -148,7 +148,7 @@
 					href={resolve('/kosakata')}
 					class="mt-6 flex h-12 items-center justify-center rounded-xl bg-ink px-6 text-sm font-semibold text-paper transition-transform active:scale-[0.98]"
 				>
-					Buka Daftar Kosakata
+					Buka daftar kosakata
 				</a>
 			</section>
 		{:else if finished}
@@ -250,7 +250,7 @@
 			</div>
 		{/if}
 	</div>
-</div>
+</main>
 
 <style>
 	@media (prefers-reduced-motion: no-preference) {

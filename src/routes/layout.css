@@ -14,13 +14,13 @@
 	--ink: #23272a;
 	--ink-soft: #23272a;
 	--ink-faint: #23272a;
-	--latin: #5c7a89;
+	--latin: #46616f;
 	--accent: #d2691e;
-	--accent-ink: #d2691e;
+	--accent-ink: #9a460c;
 	--accent-wash: #faeee4;
 	--good: #1f5c6e;
 	--good-wash: #e2eff2;
-	--again: #c2492a;
+	--again: #a8381b;
 	--again-wash: #fbeee9;
 	--shadow-ink: rgba(35, 39, 42, 0.08);
 
@@ -118,9 +118,16 @@
 	summary,
 	select,
 	label[for],
+	label:has(> input[type='checkbox'], > input[type='radio']),
 	[role='button'],
+	[role='link'],
 	[role='radio'],
-	[role='tab'] {
+	[role='tab'],
+	[role='menuitem'],
+	[role='option'],
+	[role='switch'],
+	input[type='checkbox'],
+	input[type='radio'] {
 		cursor: pointer;
 	}
 

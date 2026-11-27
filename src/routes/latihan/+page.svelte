@@ -270,7 +270,18 @@
 		if (q.type === 'harakat') return 'Tebak Harakat';
 		return null;
 	}
+
+	function onkeydown(e: KeyboardEvent) {
+		if (e.key === 'Escape' && dropdownOpen) {
+			e.preventDefault();
+			dropdownOpen = false;
+			const trigger = document.getElementById('topic-dropdown-button');
+			trigger?.focus();
+		}
+	}
 </script>
+
+<svelte:window {onkeydown} />
 
 <svelte:head>
 	<title>Latihan Soal · Arabisa</title>
@@ -280,7 +291,7 @@
 	/>
 </svelte:head>
 
-<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
+<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
 	<header class="flex items-center gap-3">
 		<a
 			id="back-to-home"
@@ -315,7 +326,7 @@
 			<button
 				type="button"
 				onclick={() => resetQuiz('mistakes')}
-				class="shrink-0 rounded-lg bg-again px-2.5 py-1.5 font-semibold text-paper transition-transform active:scale-[0.96]"
+				class="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-again px-3 py-1.5 font-semibold text-paper transition-transform active:scale-[0.96]"
 			>
 				Latih ulang
 			</button>
@@ -455,7 +466,7 @@
 				onclick={() => resetQuiz('all')}
 				class="mt-6 flex h-12 items-center justify-center rounded-xl bg-ink px-6 text-sm font-semibold text-paper transition-transform active:scale-[0.98]"
 			>
-				Latihan Semua Topik
+				Latihan semua topik
 			</button>
 		</section>
 	{:else if finished}
@@ -477,7 +488,7 @@
 						onclick={() => resetQuiz('mistakes')}
 						class="flex h-12 items-center justify-center gap-2 rounded-xl bg-again-wash font-semibold text-again ring-1 ring-again/30 transition-transform active:scale-[0.98]"
 					>
-						<RotateCcw size={18} /> Ulangi {progress.mistakeIds.length} Soal yang Salah
+						<RotateCcw size={18} /> Ulangi {progress.mistakeIds.length} soal yang salah
 					</button>
 				{/if}
 
@@ -728,4 +739,4 @@
 			{/if}
 		</section>
 	{/if}
-</div>
+</main>

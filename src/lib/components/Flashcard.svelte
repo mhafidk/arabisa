@@ -87,7 +87,7 @@
 
 		<!-- Back -->
 		<div
-			class="card-face face-back absolute inset-0 flex flex-col items-center justify-center gap-1.5 sm:gap-2 rounded-3xl bg-paper-raised p-6 sm:p-8 shadow-card"
+			class="card-face face-back absolute inset-0 flex flex-col items-center justify-center gap-1.5 overflow-y-auto rounded-3xl bg-paper-raised px-5 pt-14 pb-5 shadow-card sm:gap-2 sm:p-8 sm:pt-16"
 			aria-hidden={!flipped}
 			aria-live="polite"
 		>
@@ -106,18 +106,18 @@
 					{card.en}
 				</p>
 				<p class="pointer-events-none relative z-10 text-sm sm:text-base text-latin italic">{card.tr}</p>
-				<div class="pointer-events-none relative z-10 mt-2 sm:mt-3 w-12 border-t border-line"></div>
-				<div class="pointer-events-none relative z-10 mt-1.5 sm:mt-2">{@render arabic('md')}</div>
+				<div class="pointer-events-none relative z-10 mt-1.5 sm:mt-3 w-12 border-t border-line"></div>
+				<div class="pointer-events-none relative z-10 mt-1 sm:mt-2">{@render arabic('md')}</div>
 			{:else}
 				<div class="pointer-events-none relative z-10">{@render arabic('lg')}</div>
 				<p class="pointer-events-none relative z-10 mt-1 text-sm sm:text-base text-latin italic">{card.tr}</p>
-				<div class="pointer-events-none relative z-10 mt-2 sm:mt-3 w-12 border-t border-line"></div>
-				<p class="pointer-events-none relative z-10 mt-1.5 text-lg sm:text-xl text-ink">{card.en}</p>
+				<div class="pointer-events-none relative z-10 mt-1.5 sm:mt-3 w-12 border-t border-line"></div>
+				<p class="pointer-events-none relative z-10 mt-1 sm:mt-1.5 text-lg sm:text-xl text-ink">{card.en}</p>
 			{/if}
 
 			{#if card.pluralAr}
 				<div
-					class="relative z-10 mt-2 inline-flex items-center gap-2 rounded-xl bg-paper-sunk px-3 py-1.5"
+					class="relative z-10 mt-1.5 inline-flex items-center gap-2 rounded-xl bg-paper-sunk px-3 py-1 sm:mt-2 sm:py-1.5"
 				>
 					<span class="text-[11px] font-semibold text-ink-faint uppercase">Jamak:</span>
 					<span lang="ar" dir="rtl" class="text-xl font-semibold text-ink">{card.pluralAr}</span>

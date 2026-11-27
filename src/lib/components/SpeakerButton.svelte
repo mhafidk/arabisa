@@ -17,14 +17,14 @@
 	const active = $derived(tts.isSpeaking(text));
 
 	const sizeClasses = {
-		xs: 'size-6 rounded-md',
-		sm: 'size-9 rounded-lg',
-		md: 'size-10 rounded-xl',
+		xs: 'size-9 rounded-lg',
+		sm: 'size-10 rounded-xl',
+		md: 'size-11 rounded-xl',
 		lg: 'size-11 rounded-xl'
 	};
 
 	const iconSizes = {
-		xs: 13,
+		xs: 15,
 		sm: 16,
 		md: 18,
 		lg: 20
@@ -52,5 +52,10 @@
 		className
 	]}
 >
-	<Volume2 size={iconSizes[size]} strokeWidth={active ? 2.4 : 2} class={active ? 'animate-pulse' : ''} />
+	<Volume2
+		size={iconSizes[size]}
+		strokeWidth={active ? 2.4 : 2}
+		aria-hidden="true"
+		class={active ? 'motion-safe:animate-pulse' : ''}
+	/>
 </button>

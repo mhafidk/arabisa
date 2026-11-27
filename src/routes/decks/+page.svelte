@@ -71,7 +71,7 @@
 	</ul>
 {/snippet}
 
-<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
+<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
 	<header class="flex items-center gap-3">
 		<a
 			id="back-to-home"
@@ -102,7 +102,7 @@
 			<div
 				role="radiogroup"
 				aria-labelledby="front-label"
-				class="flex rounded-lg bg-paper-sunk p-0.5"
+				class="flex rounded-xl bg-paper-sunk p-1"
 			>
 				{#each sides as side (side.value)}
 					<button
@@ -112,7 +112,7 @@
 						aria-checked={progress.front === side.value}
 						onclick={() => (progress.front = side.value)}
 						class={[
-							'min-h-[36px] rounded-md px-3 py-1.5 font-medium transition-all active:scale-[0.96]',
+							'min-h-[40px] rounded-lg px-3.5 py-1.5 font-medium transition-all active:scale-[0.96]',
 							progress.front === side.value
 								? 'bg-paper-raised text-ink shadow-sm'
 								: 'text-ink/70 hover:text-ink'
@@ -192,4 +192,4 @@
 		</h2>
 		{@render deckList(topicDecks)}
 	</section>
-</div>
+</main>

@@ -12,7 +12,7 @@
 	/>
 </svelte:head>
 
-<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
+<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
 	<header class="flex items-center gap-3">
 		<a
 			id="back-to-tentang"
@@ -54,8 +54,9 @@
 			<h2 class="text-base font-semibold text-ink">2. Penyimpanan Data Lokal di Perangkat</h2>
 			<p>
 				Seluruh catatan progres belajarmu, meliputi topik pelajaran yang selesai, progres hafalan
-				<em>flashcard</em> (Leitner box), runtutan hari belajar (<em>streak</em>), serta pilihan tema
-				tampilan terang atau gelap, disimpan secara lokal di penyimpanan internal perangkatmu (<code
+				<em>flashcard</em> (Leitner box), kosakata yang disimpan, daftar soal latihan yang perlu
+				diulang, runtutan hari belajar (<em>streak</em>), kecepatan audio pelafalan, serta pilihan
+				tema tampilan terang atau gelap, disimpan secara lokal di penyimpanan internal perangkatmu (<code
 					>localStorage</code
 				>).
 			</p>
@@ -71,8 +72,8 @@
 			<h2 class="text-base font-semibold text-ink">3. Layanan Pihak Ketiga, Analitik & Iklan</h2>
 			<p>
 				Arabisa tidak menggunakan layanan analitik pihak ketiga, perangkat pelacak (<em>tracker</em
-				>), maupun jaringan periklanan. Seluruh materi pelajaran, kosakata, latihan soal, dan huruf
-				bahasa Arab telah dikemas langsung di dalam aplikasi.
+				>), maupun jaringan periklanan. Seluruh materi pelajaran, kosakata, audio pelafalan, latihan
+				soal, dan huruf bahasa Arab telah dikemas langsung di dalam aplikasi.
 			</p>
 		</section>
 
@@ -105,4 +106,4 @@
 			</p>
 		</section>
 	</article>
-</div>
+</main>

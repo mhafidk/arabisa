@@ -14,7 +14,7 @@
 	<div
 		role="radiogroup"
 		aria-labelledby="speech-speed-label"
-		class="inline-flex rounded-lg bg-paper-sunk p-0.5 tabular-nums"
+		class="inline-flex rounded-xl bg-paper-sunk p-1 tabular-nums"
 	>
 		{#each speeds as s (s.value)}
 			{@const active = progress.speechSpeed === s.value}
@@ -25,7 +25,7 @@
 				title={s.title}
 				onclick={() => (progress.speechSpeed = s.value)}
 				class={[
-					'min-h-[32px] rounded-md px-2.5 py-1 text-xs font-semibold transition-all active:scale-[0.95]',
+					'min-h-[36px] min-w-[44px] rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all active:scale-[0.95]',
 					active
 						? 'bg-paper-raised text-accent-ink shadow-sm'
 						: 'text-ink-soft hover:text-ink'

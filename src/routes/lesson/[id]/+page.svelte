@@ -7,7 +7,6 @@
 	import ClipboardCheck from '@lucide/svelte/icons/clipboard-check';
 	import Layers from '@lucide/svelte/icons/layers';
 	import MessageSquareText from '@lucide/svelte/icons/message-square-text';
-	import Sparkles from '@lucide/svelte/icons/sparkles';
 	import BookmarkButton from '#lib/components/BookmarkButton.svelte';
 	import SpeakerButton from '#lib/components/SpeakerButton.svelte';
 	import SpeechSpeedToggle from '#lib/components/SpeechSpeedToggle.svelte';
@@ -48,7 +47,7 @@
 	<meta name="description" content={lesson.summary} />
 </svelte:head>
 
-<div class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
+<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
 	<!-- Top Navigation Header -->
 	<header class="flex items-center gap-3">
 		<a
@@ -69,22 +68,16 @@
 	<!-- Core Concept Hero Card -->
 	<section class="mt-5 rounded-2xl bg-paper-raised p-5 shadow-card sm:p-6">
 		<div class="border-b border-line pb-5">
-			<div>
-				<span
-					class="inline-flex items-center gap-1.5 rounded-md bg-accent-wash px-2.5 py-0.5 text-xs font-semibold text-accent"
-				>
-					Konsep Utama
-				</span>
-				<h2 class="mt-2 text-xl font-semibold text-ink">{lesson.coreConcept.heading}</h2>
-			</div>
-
-			<div class="relative mt-4 w-full rounded-xl bg-paper-sunk px-12 py-3.5 text-center">
+			<div class="flex items-center justify-between gap-3">
+				<h2 class="text-xl font-semibold text-ink">{lesson.coreConcept.heading}</h2>
 				<SpeakerButton
 					text={lesson.coreConcept.highlightAr}
 					size="sm"
 					label="Dengarkan konsep utama"
-					class="absolute top-2.5 right-2.5 bg-paper-raised/80"
 				/>
+			</div>
+
+			<div class="mt-4 w-full rounded-xl bg-paper-sunk px-4 py-3.5 text-center">
 				<p lang="ar" dir="rtl" class="text-4xl font-medium text-ink">
 					{lesson.coreConcept.highlightAr}
 				</p>
@@ -118,24 +111,26 @@
 					<p class="mt-1.5 text-sm leading-relaxed text-ink">{note.body}</p>
 
 					{#if note.examples?.length}
-						<div class="mt-3.5 divide-y divide-line/60 rounded-xl bg-paper-sunk/75 px-4 py-1">
+						<div class="mt-3.5 divide-y divide-line/60 rounded-xl bg-paper-sunk/75 px-3.5 py-1">
 							{#each note.examples as ex (ex.ar)}
-								<div class="relative flex flex-col items-center justify-center gap-2 px-10 py-3.5 text-center">
+								<div class="flex items-center justify-between gap-3 py-3.5">
+									<div class="min-w-0 flex-1 text-center">
+										<p lang="ar" dir="rtl" class="text-2xl font-medium text-ink">
+											{ex.ar}
+										</p>
+										<div class="mt-1 flex flex-col items-center gap-0.5">
+											<p class="text-sm text-ink">{ex.id}</p>
+											{#if ex.tr}
+												<p class="text-xs text-latin italic">{ex.tr}</p>
+											{/if}
+										</div>
+									</div>
 									<SpeakerButton
 										text={ex.ar}
 										size="sm"
 										label="Dengarkan contoh"
-										class="absolute top-1/2 right-1 -translate-y-1/2 bg-paper-raised/80"
+										class="bg-paper-raised/90"
 									/>
-									<p lang="ar" dir="rtl" class="text-2xl font-medium text-ink">
-										{ex.ar}
-									</p>
-									<div class="flex flex-col items-center gap-0.5">
-										<p class="text-sm text-ink">{ex.id}</p>
-										{#if ex.tr}
-											<p class="text-xs text-latin italic">{ex.tr}</p>
-										{/if}
-									</div>
 								</div>
 							{/each}
 						</div>
@@ -163,7 +158,7 @@
 				onclick={() => (showTransliteration = !showTransliteration)}
 				aria-pressed={showTransliteration}
 				class={[
-					'min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors active:scale-[0.97]',
+					'min-h-[42px] rounded-xl px-3.5 py-2 text-xs font-medium transition-colors active:scale-[0.97]',
 					showTransliteration
 						? 'bg-accent-wash text-accent-ink'
 						: 'bg-paper-sunk text-ink-faint hover:text-ink-soft'
@@ -189,42 +184,44 @@
 
 					<ul class="divide-y divide-line">
 						{#each group.items as item, idx (idx)}
-							<li class="relative flex flex-col items-center justify-center gap-2 px-12 py-5 text-center">
+							<li class="flex items-center justify-between gap-3 px-4 py-4 sm:px-5">
+								<div class="min-w-0 flex-1 text-center">
+									<p
+										lang="ar"
+										dir="rtl"
+										class="text-2xl font-medium text-ink sm:text-3xl"
+									>
+										{item.ar}
+									</p>
+
+									<div class="mt-2 flex flex-col items-center">
+										<div class="flex items-center justify-center gap-2">
+											{#if item.speaker === 'Q'}
+												<span
+													class="rounded-md bg-accent-wash px-1.5 py-0.5 text-[11px] font-semibold text-accent-ink"
+												>
+													Tanya
+												</span>
+											{:else if item.speaker === 'A'}
+												<span
+													class="rounded-md bg-good-wash px-1.5 py-0.5 text-[11px] font-semibold text-good"
+												>
+													Jawab
+												</span>
+											{/if}
+											<p class="text-sm font-medium text-ink">{item.id}</p>
+										</div>
+										{#if showTransliteration}
+											<p class="mt-1 text-xs text-latin italic">{item.tr}</p>
+										{/if}
+									</div>
+								</div>
+
 								<SpeakerButton
 									text={item.ar}
 									size="sm"
 									label="Dengarkan kalimat"
-									class="absolute top-3.5 right-3.5"
 								/>
-								<p
-									lang="ar"
-									dir="rtl"
-									class="text-2xl font-medium text-ink sm:text-3xl"
-								>
-									{item.ar}
-								</p>
-
-								<div class="flex flex-col items-center">
-									<div class="flex items-center justify-center gap-2">
-										{#if item.speaker === 'Q'}
-											<span
-												class="rounded-md bg-accent-wash px-1.5 py-0.5 text-[11px] font-semibold text-accent"
-											>
-												Tanya
-											</span>
-										{:else if item.speaker === 'A'}
-											<span
-												class="rounded-md bg-good-wash px-1.5 py-0.5 text-[11px] font-semibold text-good"
-											>
-												Jawab
-											</span>
-										{/if}
-										<p class="text-sm font-medium text-ink">{item.id}</p>
-									</div>
-									{#if showTransliteration}
-										<p class="mt-1 text-xs text-latin italic">{item.tr}</p>
-									{/if}
-								</div>
 							</li>
 						{/each}
 					</ul>
@@ -249,15 +246,14 @@
 			</div>
 
 			{#if categories.length > 2}
-				<div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori kosakata">
+				<div class="flex flex-wrap gap-2" role="group" aria-label="Filter kategori kosakata">
 					{#each categories as cat (cat)}
 						<button
 							type="button"
-							role="tab"
-							aria-selected={selectedCategory === cat}
+							aria-pressed={selectedCategory === cat}
 							onclick={() => (selectedCategory = cat)}
 							class={[
-								'min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors active:scale-[0.97]',
+								'min-h-[42px] rounded-xl px-3.5 py-2 text-xs font-medium transition-colors active:scale-[0.97]',
 								selectedCategory === cat
 									? 'bg-ink text-paper'
 									: 'bg-paper-sunk text-ink-soft hover:text-ink'
@@ -270,7 +266,7 @@
 			{/if}
 		</div>
 
-		<ul class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+		<ul class="grid grid-cols-1 gap-2.5">
 			{#each filteredVocab as item (item.ar)}
 				{@const plural = PLURAL_MAP[item.ar.trim()]}
 				<li
@@ -410,4 +406,4 @@
 			{/if}
 		</div>
 	</footer>
-</div>
+</main>
