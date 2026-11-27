@@ -5,6 +5,8 @@
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import Search from '@lucide/svelte/icons/search';
 	import X from '@lucide/svelte/icons/x';
+	import SpeakerButton from '#lib/components/SpeakerButton.svelte';
+	import SpeechSpeedToggle from '#lib/components/SpeechSpeedToggle.svelte';
 	import { decks, type Card } from '#lib/data/decks.ts';
 	import { MASTERED_BOX, progress } from '#lib/progress.svelte.ts';
 
@@ -101,6 +103,7 @@
 			<h1 class="truncate text-lg leading-tight font-semibold text-ink">Daftar Kosakata</h1>
 			<p class="text-xs text-ink-faint tabular-nums">{allWords.length} kosakata dalam flashcard</p>
 		</div>
+		<SpeechSpeedToggle />
 	</header>
 
 	<!-- Search Input -->
@@ -184,9 +187,12 @@
 						<p class="text-xs text-latin italic">{card.tr}</p>
 					</div>
 
-					<span lang="ar" dir="rtl" class="shrink-0 text-3xl font-medium text-ink">
-						{card.ar}
-					</span>
+					<div class="flex shrink-0 items-center gap-3">
+						<span lang="ar" dir="rtl" class="text-3xl font-medium text-ink">
+							{card.ar}
+						</span>
+						<SpeakerButton text={card.ar} size="sm" label="Dengarkan {card.en}" />
+					</div>
 				</li>
 			{/each}
 		</ul>

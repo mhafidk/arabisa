@@ -31,7 +31,14 @@ if (import.meta.env.DEV) {
 	 */
 	const CACHE = `learn-arabic-${version}`;
 	const SHELL = resolve('/');
-	const PRECACHE = [SHELL, ...immutable.map((f) => f.path), ...assets.map((f) => f.path)];
+	// Precache the app shell, JS/CSS/fonts, and core static assets.
+	// Audio clips (/audio/ar/*.mp3) are cached on-demand by the fetch handler on Web PWA
+	// (and already bundled locally inside the APK on Android).
+	const PRECACHE = [
+		SHELL,
+		...immutable.map((f) => f.path),
+		...assets.map((f) => f.path).filter((p) => !p.includes('/audio/ar/'))
+	];
 
 	self.addEventListener('install', (event) => {
 		event.waitUntil(

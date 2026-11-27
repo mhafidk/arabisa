@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SpeakerButton from '#lib/components/SpeakerButton.svelte';
 	import type { Card } from '#lib/data/decks.ts';
 	import type { FrontSide } from '#lib/progress.svelte.ts';
 
@@ -30,13 +31,19 @@
 	</p>
 {/snippet}
 
-<button
+{#snippet flipTrigger(label: string)}
+	<button
+		type="button"
+		aria-label={label}
+		aria-pressed={flipped}
+		onclick={onflip}
+		class="absolute inset-0 z-0 cursor-pointer rounded-3xl focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+	></button>
+{/snippet}
+
+<div
 	id="flashcard"
-	type="button"
-	class="card-scene group flex h-full w-full max-h-[min(26rem,58dvh)] flex-col items-center justify-center cursor-pointer text-center"
-	aria-label={flipped ? 'Sembunyikan jawaban' : 'Tampilkan jawaban'}
-	aria-pressed={flipped}
-	onclick={onflip}
+	class="card-scene group flex h-full w-full max-h-[min(26rem,58dvh)] flex-col items-center justify-center text-center"
 >
 	<div class="card-inner relative h-full w-full min-h-[11rem] sm:min-h-[13rem]" class:flipped>
 		<!-- Front -->
@@ -44,22 +51,31 @@
 			class="card-face face-front absolute inset-0 flex flex-col items-center justify-center rounded-3xl bg-paper-raised p-6 sm:p-8 shadow-card"
 			aria-hidden={flipped}
 		>
+			{@render flipTrigger('Tampilkan jawaban')}
+
 			{#if isNew}
 				<span
-					class="absolute top-4 left-4 sm:top-5 sm:left-5 rounded-md bg-accent-wash px-2.5 py-0.5 text-xs font-semibold text-accent-ink"
+					class="pointer-events-none absolute top-4 left-4 z-10 sm:top-5 sm:left-5 rounded-md bg-accent-wash px-2.5 py-0.5 text-xs font-semibold text-accent-ink"
 				>
 					Baru
 				</span>
 			{/if}
 
 			{#if front === 'ar'}
-				{@render arabic('lg')}
+				<div class="absolute top-3.5 right-3.5 z-10 sm:top-4 sm:right-4">
+					<SpeakerButton text={card.ar} size="md" label="Dengarkan pelafalan kartu" />
+				</div>
+				<div class="pointer-events-none relative z-10">
+					{@render arabic('lg')}
+				</div>
 			{:else}
-				<p class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-ink">{card.en}</p>
+				<p class="pointer-events-none relative z-10 text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-ink">
+					{card.en}
+				</p>
 			{/if}
 
 			<span
-				class="absolute bottom-4 sm:bottom-6 text-xs sm:text-sm text-ink-faint transition-colors group-hover:text-ink-soft"
+				class="pointer-events-none absolute bottom-4 z-10 sm:bottom-6 text-xs sm:text-sm text-ink-faint transition-colors group-hover:text-ink-soft"
 			>
 				Ketuk untuk membuka
 			</span>
@@ -71,20 +87,28 @@
 			aria-hidden={!flipped}
 			aria-live="polite"
 		>
+			{@render flipTrigger('Sembunyikan jawaban')}
+
+			<div class="absolute top-3.5 right-3.5 z-10 sm:top-4 sm:right-4">
+				<SpeakerButton text={card.ar} size="md" label="Dengarkan pelafalan kartu" />
+			</div>
+
 			{#if front === 'ar'}
-				<p class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-ink">{card.en}</p>
-				<p class="text-base sm:text-lg text-latin italic">{card.tr}</p>
-				<div class="mt-3 sm:mt-5 w-12 border-t border-line"></div>
-				<div class="mt-2 sm:mt-3">{@render arabic('md')}</div>
+				<p class="pointer-events-none relative z-10 text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-ink">
+					{card.en}
+				</p>
+				<p class="pointer-events-none relative z-10 text-base sm:text-lg text-latin italic">{card.tr}</p>
+				<div class="pointer-events-none relative z-10 mt-3 sm:mt-5 w-12 border-t border-line"></div>
+				<div class="pointer-events-none relative z-10 mt-2 sm:mt-3">{@render arabic('md')}</div>
 			{:else}
-				{@render arabic('lg')}
-				<p class="mt-1 sm:mt-2 text-base sm:text-lg text-latin italic">{card.tr}</p>
-				<div class="mt-3 sm:mt-5 w-12 border-t border-line"></div>
-				<p class="mt-2 sm:mt-3 text-lg sm:text-xl text-ink">{card.en}</p>
+				<div class="pointer-events-none relative z-10">{@render arabic('lg')}</div>
+				<p class="pointer-events-none relative z-10 mt-1 sm:mt-2 text-base sm:text-lg text-latin italic">{card.tr}</p>
+				<div class="pointer-events-none relative z-10 mt-3 sm:mt-5 w-12 border-t border-line"></div>
+				<p class="pointer-events-none relative z-10 mt-2 sm:mt-3 text-lg sm:text-xl text-ink">{card.en}</p>
 			{/if}
 		</div>
 	</div>
-</button>
+</div>
 
 <style>
 	/* Default (incl. reduced motion): faces cross-fade in place. */

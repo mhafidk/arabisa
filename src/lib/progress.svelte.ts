@@ -11,6 +11,7 @@ export const MASTERED_BOX = 3;
 
 export type FrontSide = 'ar' | 'id';
 export type Theme = 'light' | 'dark';
+export type SpeechSpeed = 0.8 | 1.0;
 
 interface CardProgress {
 	box: number;
@@ -25,6 +26,7 @@ interface ProgressData {
 	front: FrontSide;
 	completedLessons: string[];
 	theme?: Theme;
+	speechSpeed?: SpeechSpeed;
 }
 
 const KEY = 'progress-v1';
@@ -33,7 +35,8 @@ const EMPTY: ProgressData = {
 	streak: 0,
 	lastStudyDay: null,
 	front: 'ar',
-	completedLessons: []
+	completedLessons: [],
+	speechSpeed: 1.0
 };
 
 const dayKey = (d = new Date()) =>
@@ -64,6 +67,19 @@ class Progress {
 
 	toggleTheme() {
 		this.theme = this.theme === 'dark' ? 'light' : 'dark';
+	}
+
+	get speechSpeed(): SpeechSpeed {
+		return this.#data.speechSpeed === 0.8 ? 0.8 : 1.0;
+	}
+
+	set speechSpeed(value: SpeechSpeed) {
+		this.#data.speechSpeed = value;
+		this.#persist();
+	}
+
+	toggleSpeechSpeed() {
+		this.speechSpeed = this.speechSpeed === 1.0 ? 0.8 : 1.0;
 	}
 
 	/** Current streak, or 0 if the last study day was before yesterday. */

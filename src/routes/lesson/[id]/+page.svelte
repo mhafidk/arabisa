@@ -8,6 +8,8 @@
 	import Layers from '@lucide/svelte/icons/layers';
 	import MessageSquareText from '@lucide/svelte/icons/message-square-text';
 	import Sparkles from '@lucide/svelte/icons/sparkles';
+	import SpeakerButton from '#lib/components/SpeakerButton.svelte';
+	import SpeechSpeedToggle from '#lib/components/SpeechSpeedToggle.svelte';
 	import type { VocabCategory } from '#lib/data/lessons.ts';
 	import { progress } from '#lib/progress.svelte.ts';
 	import type { PageProps } from './$types';
@@ -59,6 +61,7 @@
 			<p class="text-xs font-semibold tracking-wide text-ink uppercase">{lesson.label}</p>
 			<h1 class="text-base sm:text-lg leading-snug font-semibold text-ink line-clamp-2">{lesson.title}</h1>
 		</div>
+		<SpeechSpeedToggle />
 	</header>
 
 	<!-- Core Concept Hero Card -->
@@ -73,7 +76,13 @@
 				<h2 class="mt-2 text-xl font-semibold text-ink">{lesson.coreConcept.heading}</h2>
 			</div>
 
-			<div class="mt-4 w-full rounded-xl bg-paper-sunk px-5 py-3.5 text-center">
+			<div class="relative mt-4 w-full rounded-xl bg-paper-sunk px-12 py-3.5 text-center">
+				<SpeakerButton
+					text={lesson.coreConcept.highlightAr}
+					size="sm"
+					label="Dengarkan konsep utama"
+					class="absolute top-2.5 right-2.5 bg-paper-raised/80"
+				/>
 				<p lang="ar" dir="rtl" class="text-4xl font-medium text-ink">
 					{lesson.coreConcept.highlightAr}
 				</p>
@@ -109,7 +118,13 @@
 					{#if note.examples?.length}
 						<div class="mt-3.5 divide-y divide-line/60 rounded-xl bg-paper-sunk/75 px-4 py-1">
 							{#each note.examples as ex (ex.ar)}
-								<div class="flex flex-col items-center justify-center gap-2 py-3.5 text-center">
+								<div class="relative flex flex-col items-center justify-center gap-2 px-10 py-3.5 text-center">
+									<SpeakerButton
+										text={ex.ar}
+										size="sm"
+										label="Dengarkan contoh"
+										class="absolute top-1/2 right-1 -translate-y-1/2 bg-paper-raised/80"
+									/>
 									<p lang="ar" dir="rtl" class="text-2xl font-medium text-ink">
 										{ex.ar}
 									</p>
@@ -172,7 +187,13 @@
 
 					<ul class="divide-y divide-line">
 						{#each group.items as item, idx (idx)}
-							<li class="flex flex-col items-center justify-center gap-2 px-5 py-5 text-center">
+							<li class="relative flex flex-col items-center justify-center gap-2 px-12 py-5 text-center">
+								<SpeakerButton
+									text={item.ar}
+									size="sm"
+									label="Dengarkan kalimat"
+									class="absolute top-3.5 right-3.5"
+								/>
 								<p
 									lang="ar"
 									dir="rtl"
@@ -261,9 +282,12 @@
 						<p class="mt-1 font-semibold text-ink">{item.id}</p>
 						<p class="text-xs text-latin italic">{item.tr}</p>
 					</div>
-					<span lang="ar" dir="rtl" class="shrink-0 text-3xl font-medium text-ink">
-						{item.ar}
-					</span>
+					<div class="flex shrink-0 items-center gap-2.5">
+						<span lang="ar" dir="rtl" class="text-3xl font-medium text-ink">
+							{item.ar}
+						</span>
+						<SpeakerButton text={item.ar} size="sm" label="Dengarkan {item.id}" />
+					</div>
 				</li>
 			{/each}
 		</ul>

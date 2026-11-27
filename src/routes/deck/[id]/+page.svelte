@@ -8,8 +8,10 @@
 	import X from '@lucide/svelte/icons/x';
 	import Flashcard from '#lib/components/Flashcard.svelte';
 	import DeckProgress from '#lib/components/DeckProgress.svelte';
+	import SpeechSpeedToggle from '#lib/components/SpeechSpeedToggle.svelte';
 	import type { Card, Deck } from '#lib/data/decks.ts';
 	import { progress } from '#lib/progress.svelte.ts';
+	import { tts } from '#lib/tts.svelte.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -69,6 +71,9 @@
 			grade(false);
 		} else if (e.key === 'ArrowRight' || e.key === '2') {
 			grade(true);
+		} else if ((e.key === 'v' || e.key === 'V') && current) {
+			e.preventDefault();
+			tts.speak(current.ar);
 		}
 	}
 
@@ -101,6 +106,9 @@
 					{#if finished}Selesai{:else}{Math.min(cleared + 1, total)} dari {total}{/if}
 				</p>
 			</div>
+			{#if !finished && current}
+				<SpeechSpeedToggle />
+			{/if}
 		</header>
 
 		<div
