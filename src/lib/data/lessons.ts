@@ -17,9 +17,18 @@ export interface VocabItem {
 	category: VocabCategory;
 }
 
+export interface GrammarListItem {
+	/** Key term shown in bold before the text, e.g. an Arabic word with its reading. */
+	label?: string;
+	text: string;
+}
+
 export interface GrammarPoint {
 	title: string;
 	body: string;
+	/** Renders `points` as a numbered (`ordered`) or bulleted list under the body. */
+	listType?: 'ordered' | 'unordered';
+	points?: GrammarListItem[];
 	examples?: { ar: string; tr?: string; id: string }[];
 }
 
@@ -93,7 +102,16 @@ export const lessons: Lesson[] = [
 			},
 			{
 				title: 'Membentuk Kalimat Tanya (مَا, مَنْ, dan أَ)',
-				body: 'Ada tiga pola kalimat tanya utama dalam pelajaran ini: gunakan مَا (Apa) untuk benda/hewan yang tidak berakal, مَنْ (Siapa) untuk manusia/berakal, dan partikel أَ (Apakah) di awal kalimat untuk pertanyaan Ya (نَعَمْ) atau Tidak (لَا).',
+				body: 'Ada tiga pola kalimat tanya utama dalam pelajaran ini:',
+				listType: 'unordered',
+				points: [
+					{ label: 'مَا (mā)', text: 'artinya "apa", untuk benda atau hewan (tidak berakal).' },
+					{ label: 'مَنْ (man)', text: 'artinya "siapa", untuk manusia (berakal).' },
+					{
+						label: 'أَ (a)',
+						text: 'artinya "apakah", diletakkan di awal kalimat untuk pertanyaan yang dijawab Ya (نَعَمْ) atau Tidak (لَا).'
+					}
+				],
 				examples: [
 					{ ar: 'مَا هَذَا؟', tr: 'mā hādhā?', id: 'Apa ini? (untuk benda/hewan)' },
 					{ ar: 'مَنْ هَذَا؟', tr: 'man hādhā?', id: 'Siapa ini? (untuk orang)' },
@@ -393,7 +411,15 @@ export const lessons: Lesson[] = [
 		grammarNotes: [
 			{
 				title: 'Kata Sandang ال dan Gugurnya Tanwīn',
-				body: 'Dalam bahasa Arab, sebuah kata benda tidak boleh memiliki awalan ال (al-) dan tanda tanwīn (-un) secara bersamaan. Ketika ال ditambahkan di awal kata benda, harakat ganda (tanwīn) di akhir kata berubah menjadi harakat tunggal (-u).',
+				body: 'Sebuah kata benda tidak boleh memiliki awalan ال (al-) dan tanwīn (-un) secara bersamaan. Ketika ال ditambahkan:',
+				listType: 'ordered',
+				points: [
+					{ label: 'Tanwīn gugur', text: 'harakat ganda di akhir kata (-un) hilang.' },
+					{
+						label: 'Harakat menjadi tunggal',
+						text: 'akhir kata cukup berharakat dhammah tunggal (-u).'
+					}
+				],
 				examples: [
 					{ ar: 'بَيْتٌ ← الْبَيْتُ', tr: 'baitun → al-baitu', id: 'sebuah rumah → rumah itu' },
 					{ ar: 'قَلَمٌ ← الْقَلَمُ', tr: 'qalamun → al-qalamu', id: 'sebuah pena → pena itu' }
@@ -422,7 +448,18 @@ export const lessons: Lesson[] = [
 			},
 			{
 				title: 'Kalimat Nominal Sederhana (Subjek + Kata Sifat)',
-				body: 'Untuk mengatakan "Pena itu patah/rusak", subjek ("Pena itu") menggunakan ال (ma\'rifah: الْقَلَمُ), sedangkan predikatnya ("patah/rusak") tetap tanpa ال dan berakhiran tanwīn (nakirah: مَكْسُورٌ).',
+				body: 'Untuk mengatakan "Pena itu patah/rusak", kalimat disusun dari dua bagian:',
+				listType: 'ordered',
+				points: [
+					{
+						label: "Subjek (mubtada')",
+						text: "menggunakan ال (ma'rifah), contoh: الْقَلَمُ (pena itu)."
+					},
+					{
+						label: 'Predikat (khabar)',
+						text: 'tanpa ال dan berakhiran tanwīn (nakirah), contoh: مَكْسُورٌ (patah/rusak).'
+					}
+				],
 				examples: [
 					{ ar: 'الْقَلَمُ مَكْسُورٌ.', tr: 'al-qalamu maksūrun.', id: 'Pena itu patah/rusak.' }
 				]
@@ -574,7 +611,7 @@ export const lessons: Lesson[] = [
 		coreConcept: {
 			heading: 'Huruf Jar & Keadaan Majrūr',
 			highlightAr: 'فِي الْبَيْتِ  •  عَلَى الْمَكْتَبِ',
-			highlightTr: 'fī l-baiti  •  \'alā l-maktabi',
+			highlightTr: "fī l-baiti  •  'alā l-maktabi",
 			highlightId: 'di dalam rumah  •  di atas meja',
 			description:
 				'Ketika kata benda diawali huruf jar (kata depan), harakat akhirnya berubah dari dhammah (-u/-un) menjadi kasrah (-i/-in), yang disebut keadaan majrūr. Kata ganti هُوَ (dia mudzakkar) dan هِيَ (dia muannats) digunakan untuk menggantikan kata benda maupun orang.'
@@ -582,7 +619,14 @@ export const lessons: Lesson[] = [
 		grammarNotes: [
 			{
 				title: 'Huruf Jar dan Keadaan Majrūr (الْمَجْرُورُ)',
-				body: 'Harakat dasar kata benda adalah dhammah (-u atau -un). Ketika didahului oleh huruf jar (seperti فِي = di dalam, عَلَى = di atas, مِنْ = dari, إِلَى = ke/kepada), harakat akhir kata benda berubah menjadi kasrah (-i atau -in). Keadaan ini disebut majrūr.',
+				body: 'Harakat dasar kata benda adalah dhammah (-u atau -un). Ketika didahului huruf jar, harakat akhirnya berubah menjadi kasrah (-i atau -in). Keadaan ini disebut majrūr. Huruf jar dalam pelajaran ini:',
+				listType: 'unordered',
+				points: [
+					{ label: 'فِي (fī)', text: 'di dalam' },
+					{ label: "عَلَى ('alā)", text: 'di atas' },
+					{ label: 'مِنْ (min)', text: 'dari' },
+					{ label: 'إِلَى (ilā)', text: 'ke / kepada' }
+				],
 				examples: [
 					{
 						ar: 'الْبَيْتُ ← فِي الْبَيْتِ',
@@ -591,7 +635,7 @@ export const lessons: Lesson[] = [
 					},
 					{
 						ar: 'الْمَكْتَبُ ← عَلَى الْمَكْتَبِ',
-						tr: 'al-maktabu → \'alā l-maktabi',
+						tr: "al-maktabu → 'alā l-maktabi",
 						id: 'meja itu → di atas meja'
 					},
 					{
@@ -608,7 +652,18 @@ export const lessons: Lesson[] = [
 			},
 			{
 				title: 'Kata Ganti Orang Ketiga (هُوَ dan هِيَ)',
-				body: 'Bahasa Arab membagi kata ganti berdasarkan gender: هُوَ (huwa = dia/itu) untuk kata benda mudzakkar (laki-laki/tanpa ta marbuthah), dan هِيَ (hiya = dia/itu) untuk kata benda muannats (perempuan/berakhiran ta marbuthah). Kata ganti ini berlaku untuk manusia, hewan, maupun benda mati.',
+				body: 'Bahasa Arab membagi kata ganti "dia/itu" berdasarkan gender. Keduanya berlaku untuk manusia, hewan, maupun benda mati.',
+				listType: 'unordered',
+				points: [
+					{
+						label: 'هُوَ (huwa)',
+						text: 'untuk kata benda mudzakkar (laki-laki atau tanpa ta marbuthah).'
+					},
+					{
+						label: 'هِيَ (hiya)',
+						text: 'untuk kata benda muannats (perempuan atau berakhiran ta marbuthah).'
+					}
+				],
 				examples: [
 					{
 						ar: 'أَيْنَ مُحَمَّدٌ؟ هُوَ فِي الْغُرْفَةِ.',
@@ -622,13 +677,13 @@ export const lessons: Lesson[] = [
 					},
 					{
 						ar: 'أَيْنَ السَّاعَةُ؟ هِيَ عَلَى السَّرِيرِ.',
-						tr: 'Ayna as-sā\'atu? Hiya \'alā s-sarīri.',
+						tr: "Ayna as-sā'atu? Hiya 'alā s-sarīri.",
 						id: 'Di mana jam tangan itu? Jam itu di atas tempat tidur.'
 					}
 				]
 			},
 			{
-				title: 'Nama Perempuan Tanpa Tanwin (Mamnu\' minash Sharf)',
+				title: "Nama Perempuan Tanpa Tanwin (Mamnu' minash Sharf)",
 				body: 'Berbeda dari nama laki-laki yang biasanya bertanwin (seperti مُحَمَّدٌ, حَامِدٌ), nama diri perempuan dalam bahasa Arab tidak boleh bertanwin dan hanya berakhiran satu harakat dhammah (-u).',
 				examples: [
 					{
@@ -639,8 +694,13 @@ export const lessons: Lesson[] = [
 				]
 			},
 			{
-				title: 'Kata Kerja Lampau Dasar (Fi\'il Madhi)',
-				body: 'Pelajaran ini mengenalkan kata kerja lampau bentuk tunggal laki-laki (orang ketiga): ذَهَبَ (dia telah pergi) dan خَرَجَ (dia telah keluar).',
+				title: "Kata Kerja Lampau Dasar (Fi'il Madhi)",
+				body: 'Pelajaran ini mengenalkan kata kerja lampau bentuk tunggal laki-laki (orang ketiga):',
+				listType: 'unordered',
+				points: [
+					{ label: 'ذَهَبَ (dhahaba)', text: 'dia telah pergi.' },
+					{ label: 'خَرَجَ (kharaja)', text: 'dia telah keluar.' }
+				],
 				examples: [
 					{
 						ar: 'ذَهَبَ حَامِدٌ إِلَى الْمُدِيرِ.',
@@ -660,19 +720,49 @@ export const lessons: Lesson[] = [
 				title: 'Tanya Jawab Lokasi (فِي dan عَلَى)',
 				subtitleAr: 'أَيْنَ؟ فِي وَعَلَى',
 				items: [
-					{ speaker: 'Q', ar: 'أَيْنَ مُحَمَّدٌ؟', tr: 'Ayna Muḥammadun?', id: 'Di mana Muhammad?' },
-					{ speaker: 'A', ar: 'هُوَ فِي الْغُرْفَةِ.', tr: 'Huwa fī l-ghurfati.', id: 'Dia di dalam kamar.' },
+					{
+						speaker: 'Q',
+						ar: 'أَيْنَ مُحَمَّدٌ؟',
+						tr: 'Ayna Muḥammadun?',
+						id: 'Di mana Muhammad?'
+					},
+					{
+						speaker: 'A',
+						ar: 'هُوَ فِي الْغُرْفَةِ.',
+						tr: 'Huwa fī l-ghurfati.',
+						id: 'Dia di dalam kamar.'
+					},
 					{ speaker: 'Q', ar: 'أَيْنَ يَاسِرٌ؟', tr: 'Ayna Yāsirun?', id: 'Di mana Yasir?' },
-					{ speaker: 'A', ar: 'هُوَ فِي الْحَمَّامِ.', tr: 'Huwa fī l-ḥammāmi.', id: 'Dia di kamar mandi.' },
+					{
+						speaker: 'A',
+						ar: 'هُوَ فِي الْحَمَّامِ.',
+						tr: 'Huwa fī l-ḥammāmi.',
+						id: 'Dia di kamar mandi.'
+					},
 					{ speaker: 'Q', ar: 'أَيْنَ آمِنَةُ؟', tr: 'Ayna Āminatu?', id: 'Di mana Aminah?' },
-					{ speaker: 'A', ar: 'هِيَ فِي الْمَطْبَخِ.', tr: 'Hiya fī l-maṭbakhi.', id: 'Dia di dapur.' },
+					{
+						speaker: 'A',
+						ar: 'هِيَ فِي الْمَطْبَخِ.',
+						tr: 'Hiya fī l-maṭbakhi.',
+						id: 'Dia di dapur.'
+					},
 					{ speaker: 'Q', ar: 'أَيْنَ الْكِتَابُ؟', tr: 'Ayna l-kitābu?', id: 'Di mana buku itu?' },
-					{ speaker: 'A', ar: 'هُوَ عَلَى الْمَكْتَبِ.', tr: 'Huwa \'alā l-maktabi.', id: 'Buku itu di atas meja.' },
-					{ speaker: 'Q', ar: 'أَيْنَ السَّاعَةُ؟', tr: 'Ayna as-sā\'atu?', id: 'Di mana jam tangan itu?' },
+					{
+						speaker: 'A',
+						ar: 'هُوَ عَلَى الْمَكْتَبِ.',
+						tr: "Huwa 'alā l-maktabi.",
+						id: 'Buku itu di atas meja.'
+					},
+					{
+						speaker: 'Q',
+						ar: 'أَيْنَ السَّاعَةُ؟',
+						tr: "Ayna as-sā'atu?",
+						id: 'Di mana jam tangan itu?'
+					},
 					{
 						speaker: 'A',
 						ar: 'هِيَ عَلَى السَّرِيرِ.',
-						tr: 'Hiya \'alā s-sarīri.',
+						tr: "Hiya 'alā s-sarīri.",
 						id: 'Jam tangan itu di atas tempat tidur.'
 					}
 				]
@@ -681,15 +771,30 @@ export const lessons: Lesson[] = [
 				title: 'Asal Daerah & Tujuan (مِنْ dan إِلَى)',
 				subtitleAr: 'مِنْ وَإِلَى',
 				items: [
-					{ speaker: 'Q', ar: 'مِنْ أَيْنَ أَنْتَ؟', tr: 'Min ayna anta?', id: 'Dari mana asalmu?' },
-					{ speaker: 'A', ar: 'أَنَا مِنَ الْيَابَانِ.', tr: 'Anā mina l-yābāni.', id: 'Saya dari Jepang.' },
+					{
+						speaker: 'Q',
+						ar: 'مِنْ أَيْنَ أَنْتَ؟',
+						tr: 'Min ayna anta?',
+						id: 'Dari mana asalmu?'
+					},
+					{
+						speaker: 'A',
+						ar: 'أَنَا مِنَ الْيَابَانِ.',
+						tr: 'Anā mina l-yābāni.',
+						id: 'Saya dari Jepang.'
+					},
 					{
 						speaker: 'Q',
 						ar: 'وَمِنْ أَيْنَ عَمَّارٌ؟',
-						tr: 'Wa min ayna \'Ammārun?',
+						tr: "Wa min ayna 'Ammārun?",
 						id: 'Dan dari mana Ammar?'
 					},
-					{ speaker: 'A', ar: 'هُوَ مِنَ الصِّينِ.', tr: 'Huwa mina ṣ-ṣīni.', id: 'Dia dari Cina.' },
+					{
+						speaker: 'A',
+						ar: 'هُوَ مِنَ الصِّينِ.',
+						tr: 'Huwa mina ṣ-ṣīni.',
+						id: 'Dia dari Cina.'
+					},
 					{
 						speaker: 'Q',
 						ar: 'أَيْنَ ذَهَبَ حَامِدٌ؟',
@@ -705,7 +810,7 @@ export const lessons: Lesson[] = [
 					{
 						speaker: 'Q',
 						ar: 'وَأَيْنَ ذَهَبَ عَلِيٌّ؟',
-						tr: 'Wa ayna dhahaba \'Aliyyun?',
+						tr: "Wa ayna dhahaba 'Aliyyun?",
 						id: 'Dan ke mana Ali pergi?'
 					},
 					{
@@ -719,7 +824,7 @@ export const lessons: Lesson[] = [
 		],
 		vocabulary: [
 			{ ar: 'فِي', tr: 'fī', id: 'di dalam', category: 'Partikel' },
-			{ ar: 'عَلَى', tr: '\'alā', id: 'di atas', category: 'Partikel' },
+			{ ar: 'عَلَى', tr: "'alā", id: 'di atas', category: 'Partikel' },
 			{ ar: 'مِنْ', tr: 'min', id: 'dari', category: 'Partikel' },
 			{ ar: 'إِلَى', tr: 'ilā', id: 'ke / kepada', category: 'Partikel' },
 			{ ar: 'أَيْنَ', tr: 'ayna', id: 'di mana / ke mana', category: 'Partikel' },
@@ -745,7 +850,12 @@ export const lessons: Lesson[] = [
 				id: 'dapur / dapur itu',
 				category: 'Benda'
 			},
-			{ ar: 'فَصْلٌ / الْفَصْلُ', tr: 'faṣlu-n / al-faṣlu', id: 'kelas / ruang kelas', category: 'Benda' },
+			{
+				ar: 'فَصْلٌ / الْفَصْلُ',
+				tr: 'faṣlu-n / al-faṣlu',
+				id: 'kelas / ruang kelas',
+				category: 'Benda'
+			},
 			{
 				ar: 'مِرْحَاضٌ / الْمِرْحَاضُ',
 				tr: 'mirḥāḍu-n / al-mirḥāḍu',
@@ -760,13 +870,23 @@ export const lessons: Lesson[] = [
 			},
 			{
 				ar: 'جَامِعَةٌ / الْجَامِعَةُ',
-				tr: 'jāmi\'atu-n / al-jāmi\'atu',
+				tr: "jāmi'atu-n / al-jāmi'atu",
 				id: 'universitas / perguruan tinggi',
 				category: 'Benda'
 			},
-			{ ar: 'سُوقٌ / السُّوقُ', tr: 'sūqu-n / as-sūqu', id: 'pasar / pasar itu', category: 'Benda' },
-			{ ar: 'سَمَاءٌ / السَّمَاءُ', tr: 'samā\'u-n / as-samā\'u', id: 'langit', category: 'Benda' },
-			{ ar: 'سَاعَةٌ / السَّاعَةُ', tr: 'sā\'atu-n / as-sā\'atu', id: 'jam / jam tangan', category: 'Benda' },
+			{
+				ar: 'سُوقٌ / السُّوقُ',
+				tr: 'sūqu-n / as-sūqu',
+				id: 'pasar / pasar itu',
+				category: 'Benda'
+			},
+			{ ar: 'سَمَاءٌ / السَّمَاءُ', tr: "samā'u-n / as-samā'u", id: 'langit', category: 'Benda' },
+			{
+				ar: 'سَاعَةٌ / السَّاعَةُ',
+				tr: "sā'atu-n / as-sā'atu",
+				id: 'jam / jam tangan',
+				category: 'Benda'
+			},
 			{ ar: 'الْيَابَانُ', tr: 'al-yābānu', id: 'Jepang', category: 'Benda' },
 			{ ar: 'الصِّينُ', tr: 'aṣ-ṣīnu', id: 'Cina', category: 'Benda' },
 			{ ar: 'الْهِنْدُ', tr: 'al-hindu', id: 'India', category: 'Benda' },
@@ -802,7 +922,18 @@ export const lessons: Lesson[] = [
 		grammarNotes: [
 			{
 				title: 'Struktur Idhafah (مُضَافٌ dan مُضَافٌ إِلَيْهِ)',
-				body: 'Idhafah terdiri dari dua bagian: 1) Mudhaf (kata yang dimiliki), berada di posisi pertama, tidak boleh berawalan ال dan tidak boleh bertanwin (harakatnya tunggal -u). 2) Mudhaf Ilaih (pemilik), berada di posisi kedua dan selalu dalam keadaan majrūr (berharakat kasrah -i atau -in).',
+				body: 'Idhafah terdiri dari dua bagian:',
+				listType: 'ordered',
+				points: [
+					{
+						label: 'Mudhāf (kata yang dimiliki)',
+						text: 'berada di posisi pertama, tidak boleh berawalan ال dan tidak boleh bertanwīn (harakatnya tunggal -u).'
+					},
+					{
+						label: 'Mudhāf ilaih (pemilik)',
+						text: 'berada di posisi kedua dan selalu dalam keadaan majrūr (berharakat kasrah -i atau -in).'
+					}
+				],
 				examples: [
 					{ ar: 'كِتَابُ بِلَالٍ', tr: 'kitābu Bilālin', id: 'buku Bilal' },
 					{ ar: 'بَيْتُ الْمُدَرِّسِ', tr: 'baitu l-mudarrisi', id: 'rumah guru' },
@@ -820,7 +951,7 @@ export const lessons: Lesson[] = [
 					},
 					{
 						ar: 'قَلَمُ مَنْ هَذَا يَا عَلِيُّ؟',
-						tr: 'Qalamu man hādhā yā \'Aliyyu?',
+						tr: "Qalamu man hādhā yā 'Aliyyu?",
 						id: 'Pena milik siapa ini, wahai Ali?'
 					}
 				]
@@ -836,9 +967,7 @@ export const lessons: Lesson[] = [
 			{
 				title: 'Keterangan Tempat تَحْتَ (Di Bawah)',
 				body: 'Kata تَحْتَ (taḥta = di bawah) berposisi seperti mudhāf, sehingga kata benda yang mengikutinya berharakat kasrah (majrūr).',
-				examples: [
-					{ ar: 'تَحْتَ الْمَكْتَبِ', tr: 'taḥta l-maktabi', id: 'di bawah meja' }
-				]
+				examples: [{ ar: 'تَحْتَ الْمَكْتَبِ', tr: 'taḥta l-maktabi', id: 'di bawah meja' }]
 			},
 			{
 				title: 'Hamzah Washal pada اِسْمٌ dan اِبْنٌ',
@@ -883,13 +1012,13 @@ export const lessons: Lesson[] = [
 					{
 						speaker: 'A',
 						ar: 'هُوَ عَلَى الْمَكْتَبِ هُنَاكَ.',
-						tr: 'Huwa \'alā l-maktabi hunāka.',
+						tr: "Huwa 'alā l-maktabi hunāka.",
 						id: 'Buku itu di atas meja di sana.'
 					},
 					{
 						speaker: 'Q',
 						ar: 'قَلَمُ مَنْ هَذَا يَا عَلِيُّ؟',
-						tr: 'Qalamu man hādhā yā \'Aliyyu?',
+						tr: "Qalamu man hādhā yā 'Aliyyu?",
 						id: 'Pena siapa ini, wahai Ali?'
 					},
 					{
@@ -913,7 +1042,7 @@ export const lessons: Lesson[] = [
 					{
 						ar: 'بَيْتُ اللَّهِ فِي مَكَّةَ.',
 						tr: 'Baitu Llāhi fī Makkata.',
-						id: 'Rumah Allah (Ka\'bah) berada di Makkah.'
+						id: "Rumah Allah (Ka'bah) berada di Makkah."
 					},
 					{
 						ar: 'مُحَمَّدٌ رَسُولُ اللَّهِ.',
@@ -932,7 +1061,7 @@ export const lessons: Lesson[] = [
 			},
 			{
 				ar: 'عَمٌّ / الْعَمُّ',
-				tr: '\'ammu-n / al-\'ammu',
+				tr: "'ammu-n / al-'ammu",
 				id: 'paman (dari pihak ayah)',
 				category: 'Orang'
 			},
@@ -943,7 +1072,12 @@ export const lessons: Lesson[] = [
 				category: 'Orang'
 			},
 			{ ar: 'اِبْنٌ / الِابْنُ', tr: 'ibnu-n / al-ibnu', id: 'anak laki-laki', category: 'Orang' },
-			{ ar: 'بِنْتٌ / الْبِنْتُ', tr: 'bintu-n / al-bintu', id: 'anak perempuan', category: 'Orang' },
+			{
+				ar: 'بِنْتٌ / الْبِنْتُ',
+				tr: 'bintu-n / al-bintu',
+				id: 'anak perempuan',
+				category: 'Orang'
+			},
 			{ ar: 'اِسْمٌ / الِاسْمُ', tr: 'ismu-n / al-ismu', id: 'nama', category: 'Benda' },
 			{
 				ar: 'حَقِيبَةٌ / الْحَقِيبَةُ',
@@ -959,11 +1093,11 @@ export const lessons: Lesson[] = [
 			},
 			{
 				ar: 'شَارِعٌ / الشَّارِعُ',
-				tr: 'syāri\'u-n / asy-syāri\'u',
+				tr: "syāri'u-n / asy-syāri'u",
 				id: 'jalan raya',
 				category: 'Benda'
 			},
-			{ ar: 'الْكَعْبَةُ', tr: 'al-ka\'batu', id: 'Ka\'bah', category: 'Benda' },
+			{ ar: 'الْكَعْبَةُ', tr: "al-ka'batu", id: "Ka'bah", category: 'Benda' },
 			{ ar: 'تَحْتَ', tr: 'taḥta', id: 'di bawah', category: 'Partikel' },
 			{ ar: 'هُنَا', tr: 'hunā', id: 'di sini', category: 'Partikel' },
 			{ ar: 'هُنَاكَ', tr: 'hunāka', id: 'di sana', category: 'Partikel' },
@@ -1022,14 +1156,22 @@ export const lessons: Lesson[] = [
 					},
 					{
 						ar: 'سَيَّارَةٌ، دَرَّاجَةٌ، مِلْعَقَةٌ',
-						tr: 'sayyāratun, darrājatun, mil\'aqatun',
+						tr: "sayyāratun, darrājatun, mil'aqatun",
 						id: 'mobil, sepeda, sendok (semua muannats)'
 					}
 				]
 			},
 			{
 				title: 'Anggota Tubuh dan Gender (Mudzakkar vs Muannats)',
-				body: 'Dalam kaidah bahasa Arab, anggota tubuh yang berpasangan (seperti tangan, kaki, mata, telinga) dihukumi muannats (ditunjuk dengan هَذِهِ). Sedangkan anggota tubuh yang tunggal (seperti hidung, mulut) dihukumi mudzakkar (ditunjuk dengan هَذَا).',
+				body: 'Gender anggota tubuh ditentukan oleh jumlahnya pada tubuh:',
+				listType: 'unordered',
+				points: [
+					{
+						label: 'Berpasangan',
+						text: 'tangan, kaki, mata, telinga dihukumi muannats (ditunjuk dengan هَذِهِ).'
+					},
+					{ label: 'Tunggal', text: 'hidung, mulut dihukumi mudzakkar (ditunjuk dengan هَذَا).' }
+				],
 				examples: [
 					{
 						ar: 'هَذَا أَنْفٌ وَهَذَا فَمٌ.',
@@ -1038,7 +1180,7 @@ export const lessons: Lesson[] = [
 					},
 					{
 						ar: 'هَذِهِ عَيْنٌ وَهَذِهِ أُذُنٌ.',
-						tr: 'Hādhihi \'aynun wa hādhihi udhunun.',
+						tr: "Hādhihi 'aynun wa hādhihi udhunun.",
 						id: 'Ini mata (muannats) dan ini telinga (muannats).'
 					},
 					{
@@ -1128,12 +1270,12 @@ export const lessons: Lesson[] = [
 					},
 					{
 						ar: 'هَذِهِ سَاعَةُ عَلِيٍّ، هِيَ جَمِيلَةٌ جِدًّا.',
-						tr: 'Hādhihi sā\'atu \'Aliyyin, hiya jamīlatun jiddan.',
+						tr: "Hādhihi sā'atu 'Aliyyin, hiya jamīlatun jiddan.",
 						id: 'Ini jam tangan Ali, jam itu sangat indah.'
 					},
 					{
 						ar: 'هَذِهِ دَرَّاجَةُ ابْنِ الْمُؤَذِّنِ، هِيَ سَرِيعَةٌ.',
-						tr: 'Hādhihi darrājatu bni l-mu\'adhdhini, hiya sarī\'atun.',
+						tr: "Hādhihi darrājatu bni l-mu'adhdhini, hiya sarī'atun.",
 						id: 'Ini sepeda anak muadzin, sepeda itu cepat.'
 					}
 				]
@@ -1149,7 +1291,7 @@ export const lessons: Lesson[] = [
 					},
 					{
 						ar: 'هَذِهِ أُذُنٌ وَهَذِهِ عَيْنٌ.',
-						tr: 'Hādhihi udhunun wa hādhihi \'aynun.',
+						tr: "Hādhihi udhunun wa hādhihi 'aynun.",
 						id: 'Ini telinga dan ini mata (berpasangan / muannats).'
 					},
 					{
@@ -1159,7 +1301,7 @@ export const lessons: Lesson[] = [
 					},
 					{
 						ar: 'هَذِهِ قِدْرٌ، وَهَذِهِ مِلْعَقَةٌ.',
-						tr: 'Hādhihi qidrun, wa hādhihi mil\'aqatun.',
+						tr: "Hādhihi qidrun, wa hādhihi mil'aqatun.",
 						id: 'Ini kuali/panci dan ini sendok (keduanya muannats).'
 					}
 				]
@@ -1168,9 +1310,24 @@ export const lessons: Lesson[] = [
 		vocabulary: [
 			{ ar: 'هَذِهِ', tr: 'hādhihi', id: 'ini (tunggal muannats)', category: 'Kata Ganti' },
 			{ ar: 'أُمٌّ / الْأُمُّ', tr: 'ummu-n / al-ummu', id: 'ibu', category: 'Orang' },
-			{ ar: 'فَلَّاحٌ / الْفَلَّاحُ', tr: 'fallāḥu-n / al-fallāḥu', id: 'petani', category: 'Orang' },
-			{ ar: 'بَقَرَةٌ / الْبَقَرَةُ', tr: 'baqaratu-n / al-baqaratu', id: 'sapi betina', category: 'Hewan' },
-			{ ar: 'دَجَاجَةٌ / الدَّجَاجَةُ', tr: 'dajājatu-n / ad-dajājatu', id: 'ayam betina', category: 'Hewan' },
+			{
+				ar: 'فَلَّاحٌ / الْفَلَّاحُ',
+				tr: 'fallāḥu-n / al-fallāḥu',
+				id: 'petani',
+				category: 'Orang'
+			},
+			{
+				ar: 'بَقَرَةٌ / الْبَقَرَةُ',
+				tr: 'baqaratu-n / al-baqaratu',
+				id: 'sapi betina',
+				category: 'Hewan'
+			},
+			{
+				ar: 'دَجَاجَةٌ / الدَّجَاجَةُ',
+				tr: 'dajājatu-n / ad-dajājatu',
+				id: 'ayam betina',
+				category: 'Hewan'
+			},
 			{
 				ar: 'قِدْرٌ / الْقِدْرُ',
 				tr: 'qidru-n / al-qidru',
@@ -1179,7 +1336,7 @@ export const lessons: Lesson[] = [
 			},
 			{
 				ar: 'مِلْعَقَةٌ / الْمِلْعَقَةُ',
-				tr: 'mil\'aqatu-n / al-mil\'aqatu',
+				tr: "mil'aqatu-n / al-mil'aqatu",
 				id: 'sendok',
 				category: 'Benda'
 			},
@@ -1208,8 +1365,18 @@ export const lessons: Lesson[] = [
 				category: 'Benda'
 			},
 			{ ar: 'شَايٌ / الشَّايُ', tr: 'syāyu-n / asy-syāyu', id: 'teh', category: 'Makanan' },
-			{ ar: 'قَهْوَةٌ / الْقَهْوَةُ', tr: 'qahwatu-n / al-qahwatu', id: 'kopi', category: 'Makanan' },
-			{ ar: 'فَمٌ / الْفَمُ', tr: 'famu-n / al-famu', id: 'mulut (mudzakkar)', category: 'Bagian Tubuh' },
+			{
+				ar: 'قَهْوَةٌ / الْقَهْوَةُ',
+				tr: 'qahwatu-n / al-qahwatu',
+				id: 'kopi',
+				category: 'Makanan'
+			},
+			{
+				ar: 'فَمٌ / الْفَمُ',
+				tr: 'famu-n / al-famu',
+				id: 'mulut (mudzakkar)',
+				category: 'Bagian Tubuh'
+			},
 			{
 				ar: 'أَنْفٌ / الْأَنْفُ',
 				tr: 'anfu-n / al-anfu',
@@ -1218,7 +1385,7 @@ export const lessons: Lesson[] = [
 			},
 			{
 				ar: 'عَيْنٌ / الْعَيْنُ',
-				tr: '\'aynu-n / al-\'aynu',
+				tr: "'aynu-n / al-'aynu",
 				id: 'mata (muannats)',
 				category: 'Bagian Tubuh'
 			},
@@ -1240,7 +1407,7 @@ export const lessons: Lesson[] = [
 				id: 'kaki (muannats)',
 				category: 'Bagian Tubuh'
 			},
-			{ ar: 'سَرِيعٌ', tr: 'sarī\'u-n', id: 'cepat', category: 'Kata Sifat' },
+			{ ar: 'سَرِيعٌ', tr: "sarī'u-n", id: 'cepat', category: 'Kata Sifat' },
 			{
 				ar: 'جَمِيلَةٌ',
 				tr: 'jamīlatu-n',
@@ -1273,7 +1440,12 @@ export const lessons: Lesson[] = [
 		grammarNotes: [
 			{
 				title: 'Pasangan Isim Isyarah Jauh (ذَلِكَ & تِلْكَ)',
-				body: 'Untuk menunjuk sesuatu yang jauh, bahasa Arab membedakan antara jenis maskulin dan feminin: ذَلِكَ digunakan untuk mudzakkar (laki-laki/benda maskulin), sedangkan تِلْكَ digunakan untuk muannats (perempuan/benda feminin).',
+				body: 'Untuk menunjuk sesuatu yang jauh, bahasa Arab membedakan jenis maskulin dan feminin:',
+				listType: 'unordered',
+				points: [
+					{ label: 'ذَلِكَ (dhālika)', text: 'untuk mudzakkar (laki-laki atau benda maskulin).' },
+					{ label: 'تِلْكَ (tilka)', text: 'untuk muannats (perempuan atau benda feminin).' }
+				],
 				examples: [
 					{ ar: 'ذَلِكَ دِيكٌ', tr: 'dhālika dīkun', id: 'Itu adalah ayam jantan.' },
 					{ ar: 'تِلْكَ دَجَاجَةٌ', tr: 'tilka dajājatun', id: 'Itu adalah ayam betina.' }
@@ -1281,7 +1453,20 @@ export const lessons: Lesson[] = [
 			},
 			{
 				title: 'Matriks 4 Isim Isyarah Dasar',
-				body: 'Dalam 7 pelajaran pertama, kita telah mempelajari 4 kata tunjuk tunggal:\n1. هَذَا (hādhā): Dekat + Mudzakkar ("Ini" pria/benda maskulin)\n2. هَذِهِ (hādhihi): Dekat + Muannats ("Ini" wanita/benda feminin)\n3. ذَلِكَ (dhālika): Jauh + Mudzakkar ("Itu" pria/benda maskulin)\n4. تِلْكَ (tilka): Jauh + Muannats ("Itu" wanita/benda feminin)'
+				body: 'Dalam 7 pelajaran pertama, kita telah mempelajari 4 kata tunjuk tunggal:',
+				listType: 'ordered',
+				points: [
+					{ label: 'هَذَا (hādhā)', text: 'dekat + mudzakkar ("ini" untuk pria/benda maskulin).' },
+					{
+						label: 'هَذِهِ (hādhihi)',
+						text: 'dekat + muannats ("ini" untuk wanita/benda feminin).'
+					},
+					{
+						label: 'ذَلِكَ (dhālika)',
+						text: 'jauh + mudzakkar ("itu" untuk pria/benda maskulin).'
+					},
+					{ label: 'تِلْكَ (tilka)', text: 'jauh + muannats ("itu" untuk wanita/benda feminin).' }
+				]
 			}
 		],
 		exampleGroups: [
@@ -1289,7 +1474,12 @@ export const lessons: Lesson[] = [
 				title: 'Menunjuk Orang & Profesi Perempuan',
 				subtitleAr: 'مَنْ تِلْكَ؟',
 				items: [
-					{ speaker: 'Q', ar: 'مَنْ هَذِهِ وَمَنْ تِلْكَ؟', tr: 'Man hādhihi wa-man tilka?', id: 'Siapa ini dan siapa itu?' },
+					{
+						speaker: 'Q',
+						ar: 'مَنْ هَذِهِ وَمَنْ تِلْكَ؟',
+						tr: 'Man hādhihi wa-man tilka?',
+						id: 'Siapa ini dan siapa itu?'
+					},
 					{
 						speaker: 'A',
 						ar: 'هَذِهِ طَبِيبَةٌ وَتِلْكَ مُمَرِّضَةٌ.',
@@ -1307,7 +1497,12 @@ export const lessons: Lesson[] = [
 						id: 'Yang ini tinggi dan yang itu pendek.'
 					},
 					{ speaker: 'Q', ar: 'وَمَنْ تِلْكَ؟', tr: 'Wa-man tilka?', id: 'Dan siapakah itu?' },
-					{ speaker: 'A', ar: 'تِلْكَ فَاطِمَةُ.', tr: 'Tilka Fāṭimatu.', id: 'Itu adalah Fatimah.' }
+					{
+						speaker: 'A',
+						ar: 'تِلْكَ فَاطِمَةُ.',
+						tr: 'Tilka Fāṭimatu.',
+						id: 'Itu adalah Fatimah.'
+					}
 				]
 			},
 			{
@@ -1315,7 +1510,12 @@ export const lessons: Lesson[] = [
 				subtitleAr: 'مَا تِلْكَ؟',
 				items: [
 					{ speaker: 'Q', ar: 'مَا تِلْكَ؟', tr: 'Mā tilka?', id: 'Apakah itu?' },
-					{ speaker: 'A', ar: 'تِلْكَ بَيْضَةٌ.', tr: 'Tilka bayḍatun.', id: 'Itu adalah sebutir telur.' },
+					{
+						speaker: 'A',
+						ar: 'تِلْكَ بَيْضَةٌ.',
+						tr: 'Tilka bayḍatun.',
+						id: 'Itu adalah sebutir telur.'
+					},
 					{
 						speaker: 'Q',
 						ar: 'أَتِلْكَ دَجَاجَةٌ؟',
@@ -1404,7 +1604,11 @@ export const lessons: Lesson[] = [
 				title: 'Frasa Isyarah (Kata Benda Ber-ال Setelah Isim Isyarah)',
 				body: 'Kata benda tertentu yang terletak tepat setelah kata tunjuk disebut badal (pengganti/penjelas). Gabungan ini tidak membentuk kalimat lengkap melainkan satu kesatuan frasa: "pria ini", "buku itu".',
 				examples: [
-					{ ar: 'هَذَا رَجُلٌ', tr: 'hādhā rajulun', id: 'Ini adalah seorang pria (kalimat lengkap).' },
+					{
+						ar: 'هَذَا رَجُلٌ',
+						tr: 'hādhā rajulun',
+						id: 'Ini adalah seorang pria (kalimat lengkap).'
+					},
 					{
 						ar: 'هَذَا الرَّجُلُ تَاجِرٌ',
 						tr: 'hādha r-rajulu tājirun',
@@ -1422,7 +1626,12 @@ export const lessons: Lesson[] = [
 			},
 			{
 				title: 'Keterangan Tempat (أَمَامَ dan خَلْفَ)',
-				body: 'Kata keterangan posisi أَمَامَ (amāma = di depan) dan خَلْفَ (khalfa = di belakang) berlaku seperti mudhāf. Kata benda yang mengikutinya selalu berada dalam keadaan majrūr (berharakat kasrah).',
+				body: 'Kedua kata keterangan posisi ini berlaku seperti mudhāf, sehingga kata benda setelahnya selalu majrūr (berharakat kasrah):',
+				listType: 'unordered',
+				points: [
+					{ label: 'أَمَامَ (amāma)', text: 'di depan' },
+					{ label: 'خَلْفَ (khalfa)', text: 'di belakang' }
+				],
 				examples: [
 					{ ar: 'أَمَامَ الْمَسْجِدِ', tr: 'amāma l-masjidi', id: 'di depan masjid' },
 					{ ar: 'خَلْفَ الْمَدْرَسَةِ', tr: 'khalfa l-madrasati', id: 'di belakang sekolah' }
@@ -1442,7 +1651,7 @@ export const lessons: Lesson[] = [
 					{
 						ar: 'اسْمُ التَّاجِرِ مَحْمُودٌ وَاسْمُ الطَّبِيبِ سَعِيدٌ.',
 						tr: 'Ismu t-tājiri Maḥmūdun was-mu ṭ-ṭabībi Saʿīdun.',
-						id: 'Nama pedagang itu Mahmud dan nama dokter itu Sa\'id.'
+						id: "Nama pedagang itu Mahmud dan nama dokter itu Sa'id."
 					},
 					{
 						ar: 'هَذَا الْبَيْتُ لِلتَّاجِرِ وَذَلِكَ الْبَيْتُ لِلطَّبِيبِ.',
@@ -1526,21 +1735,37 @@ export const lessons: Lesson[] = [
 		titleAr: 'الدَّرْسُ التَّاسِعُ',
 		title: 'Kata Sifat (النَّعْتُ) & Kata Sambung (الَّذِي)',
 		summary:
-			'Kaidah na\'at dan man\'ut (kata sifat yang mengikuti kata benda dalam gender, kejelasan alif-lam, dan harakat), sifat berpola af\'al/fa\'lan tanpa tanwin, kata sambung الَّذِي (yang), serta preposisi عِنْدَ.',
+			"Kaidah na'at dan man'ut (kata sifat yang mengikuti kata benda dalam gender, kejelasan alif-lam, dan harakat), sifat berpola af'al/fa'lan tanpa tanwin, kata sambung الَّذِي (yang), serta preposisi عِنْدَ.",
 		coreConcept: {
 			heading: 'Kesesuaian Sifat (النَّعْتُ وَالْمَنْعُوتُ)',
 			highlightAr: 'تَاجِرٌ غَنِيٌّ  •  الْمُدَرِّسُ الْجَدِيدُ',
 			highlightTr: 'tājirun ghaniyyun  •  al-mudarrisu l-jadīdu',
-			highlightId: 'pedagang kaya (nakirah)  •  guru baru itu (ma\'rifah)',
+			highlightId: "pedagang kaya (nakirah)  •  guru baru itu (ma'rifah)",
 			description:
-				'Dalam bahasa Arab, kata sifat (na\'at) selalu diletakkan setelah kata benda yang disifati (man\'ut). Kata sifat wajib menyamai kata bendanya dalam tiga hal: jenis kelamin (mudzakkar/muannats), status ketertentuan (pakai ال atau tanwin), dan harakat akhir.'
+				"Dalam bahasa Arab, kata sifat (na'at) selalu diletakkan setelah kata benda yang disifati (man'ut). Kata sifat wajib menyamai kata bendanya dalam tiga hal: jenis kelamin (mudzakkar/muannats), status ketertentuan (pakai ال atau tanwin), dan harakat akhir."
 		},
 		grammarNotes: [
 			{
-				title: 'Kaidah Kesesuaian Na\'at (Kata Sifat)',
-				body: 'Kata sifat (نَعْتٌ) selalu diletakkan setelah kata benda yang disifati (مَنْعُوتٌ) dan harus cocok dengannya dalam:\n1. Gender: وَلَدٌ صَغِيرٌ (anak laki-laki kecil) vs بِنْتٌ صَغِيرَةٌ (anak perempuan kecil).\n2. Kejelasan (Alif-Lam): بَيْتٌ جَدِيدٌ (sebuah rumah baru) vs الْبَيْتُ الْجَدِيدُ (rumah baru itu).\n3. Harakat: فِي بَيْتٍ جَدِيدٍ (di dalam rumah baru, keduanya kasrah).',
+				title: "Kaidah Kesesuaian Na'at (Kata Sifat)",
+				body: 'Kata sifat (نَعْتٌ) selalu diletakkan setelah kata benda yang disifati (مَنْعُوتٌ) dan harus cocok dengannya dalam tiga hal:',
+				listType: 'ordered',
+				points: [
+					{
+						label: 'Gender',
+						text: 'وَلَدٌ صَغِيرٌ (anak laki-laki kecil) vs بِنْتٌ صَغِيرَةٌ (anak perempuan kecil).'
+					},
+					{
+						label: 'Kejelasan (alif-lam)',
+						text: 'بَيْتٌ جَدِيدٌ (sebuah rumah baru) vs الْبَيْتُ الْجَدِيدُ (rumah baru itu).'
+					},
+					{ label: 'Harakat', text: 'فِي بَيْتٍ جَدِيدٍ (di dalam rumah baru, keduanya kasrah).' }
+				],
 				examples: [
-					{ ar: 'عَبَّاسٌ تَاجِرٌ غَنِيٌّ', tr: 'ʿAbbāsun tājirun ghaniyyun', id: 'Abbas adalah pedagang yang kaya.' },
+					{
+						ar: 'عَبَّاسٌ تَاجِرٌ غَنِيٌّ',
+						tr: 'ʿAbbāsun tājirun ghaniyyun',
+						id: 'Abbas adalah pedagang yang kaya.'
+					},
 					{
 						ar: 'الْعَرَبِيَّةُ لُغَةٌ سَهْلَةٌ',
 						tr: 'al-ʿarabiyyatu lughatun sahlatun',
@@ -1550,9 +1775,17 @@ export const lessons: Lesson[] = [
 			},
 			{
 				title: 'Kata Sifat Berakhiran -ān (Tanpa Tanwin)',
-				body: 'Kata sifat yang menyatakan kondisi fisiologis atau psikologis sementara berpola fa\'lānu (فَعْلَانُ) tidak boleh bertanwin (mamnū\' min ash-sharf): جَوْعَانُ (lapar), عَطْشَانُ (haus), غَضْبَانُ (marah), كَسْلَانُ (malas), مَلْآنُ (penuh).',
+				body: "Kata sifat yang menyatakan kondisi fisik atau perasaan sementara berpola fa'lānu (فَعْلَانُ) tidak boleh bertanwīn (mamnū' min ash-sharf):",
+				listType: 'unordered',
+				points: [
+					{ label: "جَوْعَانُ (jau'ānu)", text: 'lapar' },
+					{ label: "عَطْشَانُ ('aṭshānu)", text: 'haus' },
+					{ label: 'غَضْبَانُ (ghaḍbānu)', text: 'marah' },
+					{ label: 'كَسْلَانُ (kaslānu)', text: 'malas' },
+					{ label: "مَلْآنُ (mal'ānu)", text: 'penuh' }
+				],
 				examples: [
-					{ ar: 'أَنَا جَوْعَانُ', tr: 'anā jawʿānu', id: 'Saya lapar (bukan jaw\'ānun).' },
+					{ ar: 'أَنَا جَوْعَانُ', tr: 'anā jawʿānu', id: "Saya lapar (bukan jaw'ānun)." },
 					{ ar: 'الْكُوبُ مَلْآنُ', tr: 'al-kūbu malʾānu', id: 'Gelas itu penuh.' }
 				]
 			},
@@ -1570,12 +1803,18 @@ export const lessons: Lesson[] = [
 			{
 				title: 'Preposisi Posisi عِنْدَ (Di Sisi / Pada)',
 				body: 'Kata عِنْدَ (ʿinda) bermakna "di sisi / bersama / di kediaman seseorang". Kata benda yang mengikutinya berharakat kasrah (majrūr): عِنْدَ الْمُدِيرِ (di sisi kepala sekolah).',
-				examples: [{ ar: 'هُوَ عِنْدَ الْمُدِيرِ', tr: 'huwa ʿinda l-mudīri', id: 'Dia sedang berada di sisi kepala sekolah.' }]
+				examples: [
+					{
+						ar: 'هُوَ عِنْدَ الْمُدِيرِ',
+						tr: 'huwa ʿinda l-mudīri',
+						id: 'Dia sedang berada di sisi kepala sekolah.'
+					}
+				]
 			}
 		],
 		exampleGroups: [
 			{
-				title: 'Penerapan Na\'at dan Man\'ut',
+				title: "Penerapan Na'at dan Man'ut",
 				subtitleAr: 'النَّعْتُ وَالْمَنْعُوتُ',
 				items: [
 					{
@@ -1753,7 +1992,7 @@ export const lessons: Lesson[] = [
 			{ ar: 'مَلْآنُ', tr: 'malʾānu', id: 'penuh', category: 'Kata Sifat' }
 		],
 		vocabNote:
-			'Kata sifat berpola فَعْلَانُ (seperti جَوْعَانُ dan عَطْشَانُ) tidak boleh bertanwin. Dalam susunan na\'at man\'ut, kata sifat selalu diletakkan setelah kata bendanya.'
+			"Kata sifat berpola فَعْلَانُ (seperti جَوْعَانُ dan عَطْشَانُ) tidak boleh bertanwin. Dalam susunan na'at man'ut, kata sifat selalu diletakkan setelah kata bendanya."
 	},
 	{
 		id: 'lesson-10',
@@ -1774,25 +2013,83 @@ export const lessons: Lesson[] = [
 		grammarNotes: [
 			{
 				title: 'Akhiran Kata Ganti Kepemilikan (Dhomir Muttashil)',
-				body: 'Kata ganti kepemilikan ditempel langsung pada akhir kata benda:\n• ـِي (-ī): milikku (huruf sebelum ya sukun wajib berharakat kasrah, contoh: كِتَابِي / kitābī).\n• ـكَ (-ka): milikmu (pria tunggal, contoh: كِتَابُكَ / kitābuka).\n• ـهُ (-hu): miliknya (pria tunggal, contoh: كِتَابُهُ / kitābuhu).\n• ـهَا (-hā): miliknya (wanita tunggal, contoh: كِتَابُهَا / kitābuhā).',
+				body: 'Kata ganti kepemilikan ditempel langsung pada akhir kata benda:',
+				listType: 'unordered',
+				points: [
+					{
+						label: 'ـِي (-ī)',
+						text: 'milikku. Huruf sebelum ya wajib berharakat kasrah, contoh: كِتَابِي (kitābī).'
+					},
+					{
+						label: 'ـكَ (-ka)',
+						text: 'milikmu, untuk pria tunggal, contoh: كِتَابُكَ (kitābuka).'
+					},
+					{
+						label: 'ـهُ (-hu)',
+						text: 'miliknya, untuk pria tunggal, contoh: كِتَابُهُ (kitābuhu).'
+					},
+					{
+						label: 'ـهَا (-hā)',
+						text: 'miliknya, untuk wanita tunggal, contoh: كِتَابُهَا (kitābuhā).'
+					}
+				],
 				examples: [
-					{ ar: 'مَا اسْمُكَ؟ اسْمِي مُحَمَّدٌ.', tr: 'Mas-muka? Ismī Muḥammadun.', id: 'Siapa namamu? Namaku Muhammad.' },
+					{
+						ar: 'مَا اسْمُكَ؟ اسْمِي مُحَمَّدٌ.',
+						tr: 'Mas-muka? Ismī Muḥammadun.',
+						id: 'Siapa namamu? Namaku Muhammad.'
+					},
 					{ ar: 'كِتَابُهَا جَدِيدٌ.', tr: 'Kitābuhā jadīdun.', id: 'Bukunya (wanita itu) baru.' }
 				]
 			},
 			{
 				title: 'Bentuk Khusus أَبٌ (Ayah) dan أَخٌ (Saudara)',
-				body: 'Kata أَبٌ (ayah) dan أَخٌ (saudara laki-laki) memiliki bentuk khusus jika bersambung dengan dhomir (selain "ku"): disisipkan huruf wau (و) panjang di antaranya: أَبُوكَ (ayahmu), أَبُوهُ (ayahnya), أَخُوكَ (saudaramu), أَخُوهُ (saudaranya). Namun untuk "ku", tetap tanpa wau: أَبِي (ayahku) dan أَخِي (saudaraku).',
+				body: 'Kata أَبٌ (ayah) dan أَخٌ (saudara laki-laki) memiliki bentuk khusus ketika bersambung dengan dhomir:',
+				listType: 'unordered',
+				points: [
+					{
+						label: 'Selain "ku"',
+						text: 'disisipkan wau (و) panjang: أَبُوكَ (ayahmu), أَبُوهُ (ayahnya), أَخُوكَ (saudaramu), أَخُوهُ (saudaranya).'
+					},
+					{ label: 'Untuk "ku"', text: 'tetap tanpa wau: أَبِي (ayahku) dan أَخِي (saudaraku).' }
+				],
 				examples: [
-					{ ar: 'أَيْنَ أَبُوكَ؟ أَبِي فِي الْبَيْتِ.', tr: 'Ayna abūka? Abī fī l-baiti.', id: 'Di mana ayahmu? Ayahku ada di rumah.' },
-					{ ar: 'أَخُوهُ فِي الْفَصْلِ.', tr: 'Akhūhu fī l-faṣli.', id: 'Saudara laki-lakinya ada di dalam kelas.' }
+					{
+						ar: 'أَيْنَ أَبُوكَ؟ أَبِي فِي الْبَيْتِ.',
+						tr: 'Ayna abūka? Abī fī l-baiti.',
+						id: 'Di mana ayahmu? Ayahku ada di rumah.'
+					},
+					{
+						ar: 'أَخُوهُ فِي الْفَصْلِ.',
+						tr: 'Akhūhu fī l-faṣli.',
+						id: 'Saudara laki-lakinya ada di dalam kelas.'
+					}
 				]
 			},
 			{
 				title: 'Kepemilikan: Hubungan (لِـ) vs Benda Fisik (عِنْدَ)',
-				body: 'Untuk menyatakan kepemilikan hubungan kekeluargaan atau hal yang tak terpisahkan, bahasa Arab menggunakan لِـ: لِي أَخٌ (aku punya saudara). Sedangkan untuk kepemilikan benda fisik yang dapat dipindah, digunakan عِنْدَ: عِنْدِي سَيَّارَةٌ (aku punya mobil). Untuk menafikannya digunakan partikel مَا: مَا عِنْدِي سَيَّارَةٌ (aku tidak punya mobil).',
+				body: 'Bahasa Arab membedakan jenis kepemilikan:',
+				listType: 'unordered',
+				points: [
+					{
+						label: 'لِـ (li-)',
+						text: 'untuk hubungan kekeluargaan atau hal yang tak terpisahkan, contoh: لِي أَخٌ (aku punya saudara).'
+					},
+					{
+						label: "عِنْدَ ('inda)",
+						text: 'untuk benda fisik yang dapat dipindah, contoh: عِنْدِي سَيَّارَةٌ (aku punya mobil).'
+					},
+					{
+						label: 'مَا (mā)',
+						text: 'untuk menafikan kepemilikan, contoh: مَا عِنْدِي سَيَّارَةٌ (aku tidak punya mobil).'
+					}
+				],
 				examples: [
-					{ ar: 'لِي أَخٌ وَاحِدٌ', tr: 'lī akhun wāḥidun', id: 'Saya punya satu saudara laki-laki.' },
+					{
+						ar: 'لِي أَخٌ وَاحِدٌ',
+						tr: 'lī akhun wāḥidun',
+						id: 'Saya punya satu saudara laki-laki.'
+					},
 					{ ar: 'مَا عِنْدِي سَيَّارَةٌ', tr: 'mā ʿindī sayyāratun', id: 'Saya tidak punya mobil.' }
 				]
 			},
@@ -1803,16 +2100,28 @@ export const lessons: Lesson[] = [
 			},
 			{
 				title: 'Subjek Kata Kerja Lampau (Aku & Kamu)',
-				body: 'Perubahan akhiran kata kerja lampau (fi\'il madhi):\n• ذَهَبَ (dhahaba): dia (laki-laki) telah pergi.\n• ذَهَبْتَ (dhahabta): kamu (laki-laki) telah pergi.\n• ذَهَبْتُ (dhahabtu): aku telah pergi.',
+				body: "Akhiran kata kerja lampau (fi'il madhi) berubah sesuai pelakunya:",
+				listType: 'unordered',
+				points: [
+					{ label: 'ذَهَبَ (dhahaba)', text: 'dia (laki-laki) telah pergi.' },
+					{ label: 'ذَهَبْتَ (dhahabta)', text: 'kamu (laki-laki) telah pergi.' },
+					{ label: 'ذَهَبْتُ (dhahabtu)', text: 'aku telah pergi.' }
+				],
 				examples: [
-					{ ar: 'أَذَهَبْتَ إِلَى الْمَدْرَسَةِ؟', tr: 'A-dhahabta ila l-madrasati?', id: 'Apakah kamu telah pergi ke sekolah?' },
+					{
+						ar: 'أَذَهَبْتَ إِلَى الْمَدْرَسَةِ؟',
+						tr: 'A-dhahabta ila l-madrasati?',
+						id: 'Apakah kamu telah pergi ke sekolah?'
+					},
 					{ ar: 'نَعَمْ، ذَهَبْتُ.', tr: 'Naʿam, dhahabtu.', id: 'Ya, aku telah pergi.' }
 				]
 			},
 			{
 				title: 'Nama Laki-laki Berakhiran Ta Marbuthah',
-				body: 'Nama laki-laki yang berakhiran huruf ta marbuthah (seperti حَمْزَةُ, أُسَامَةُ, مُعَاوِيَةُ, طَلْحَةُ) tidak boleh bertanwin (mamnū\' min ash-sharf).',
-				examples: [{ ar: 'هَذَا حَمْزَةُ', tr: 'hādhā Ḥamzatu', id: 'Ini adalah Hamzah (bukan Hamzatun).' }]
+				body: "Nama laki-laki yang berakhiran huruf ta marbuthah (seperti حَمْزَةُ, أُسَامَةُ, مُعَاوِيَةُ, طَلْحَةُ) tidak boleh bertanwin (mamnū' min ash-sharf).",
+				examples: [
+					{ ar: 'هَذَا حَمْزَةُ', tr: 'hādhā Ḥamzatu', id: 'Ini adalah Hamzah (bukan Hamzatun).' }
+				]
 			}
 		],
 		exampleGroups: [
@@ -1821,7 +2130,12 @@ export const lessons: Lesson[] = [
 				subtitleAr: 'مَا اسْمُكَ؟',
 				items: [
 					{ speaker: 'Q', ar: 'مَا اسْمُكَ؟', tr: 'Mas-muka?', id: 'Siapa namamu?' },
-					{ speaker: 'A', ar: 'اسْمِي مُحَمَّدٌ.', tr: 'Ismī Muḥammadun.', id: 'Namaku adalah Muhammad.' },
+					{
+						speaker: 'A',
+						ar: 'اسْمِي مُحَمَّدٌ.',
+						tr: 'Ismī Muḥammadun.',
+						id: 'Namaku adalah Muhammad.'
+					},
 					{
 						speaker: 'Q',
 						ar: 'وَحَمْزَةُ، مَا لُغَتُهُ؟',

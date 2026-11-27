@@ -10,6 +10,7 @@
 	import BookmarkButton from '#lib/components/BookmarkButton.svelte';
 	import SpeakerButton from '#lib/components/SpeakerButton.svelte';
 	import SpeechSpeedToggle from '#lib/components/SpeechSpeedToggle.svelte';
+	import { ltr } from '#lib/bidi.ts';
 	import { PLURAL_MAP } from '#lib/data/decks.ts';
 	import type { VocabCategory } from '#lib/data/lessons.ts';
 	import { progress } from '#lib/progress.svelte.ts';
@@ -47,7 +48,7 @@
 	<meta name="description" content={lesson.summary} />
 </svelte:head>
 
-<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
+<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:px-5 sm:pb-24">
 	<!-- Top Navigation Header -->
 	<header class="flex items-center gap-3">
 		<a
@@ -60,7 +61,9 @@
 		</a>
 		<div class="min-w-0 flex-1">
 			<p class="text-xs font-semibold tracking-wide text-ink uppercase">{lesson.label}</p>
-			<h1 class="text-base sm:text-lg leading-snug font-semibold text-ink line-clamp-2">{lesson.title}</h1>
+			<h1 class="line-clamp-2 text-base leading-snug font-semibold text-ink sm:text-lg">
+				{ltr(lesson.title)}
+			</h1>
 		</div>
 		<SpeechSpeedToggle />
 	</header>
@@ -69,7 +72,7 @@
 	<section class="mt-5 rounded-2xl bg-paper-raised p-5 shadow-card sm:p-6">
 		<div class="border-b border-line pb-5">
 			<div class="flex items-center justify-between gap-3">
-				<h2 class="text-xl font-semibold text-ink">{lesson.coreConcept.heading}</h2>
+				<h2 class="text-xl font-semibold text-ink">{ltr(lesson.coreConcept.heading)}</h2>
 				<SpeakerButton
 					text={lesson.coreConcept.highlightAr}
 					size="sm"
@@ -82,13 +85,13 @@
 					{lesson.coreConcept.highlightAr}
 				</p>
 				<p class="mt-1 text-xs text-ink">
-					<span class="italic text-latin">{lesson.coreConcept.highlightTr}</span>: {lesson.coreConcept
-						.highlightId}
+					<span class="text-latin italic">{lesson.coreConcept.highlightTr}</span>: {lesson
+						.coreConcept.highlightId}
 				</p>
 			</div>
 		</div>
 		<p class="mt-4 leading-relaxed text-ink">
-			{lesson.coreConcept.description}
+			{ltr(lesson.coreConcept.description)}
 		</p>
 	</section>
 
@@ -107,8 +110,38 @@
 		<div class="space-y-3.5">
 			{#each lesson.grammarNotes as note (note.title)}
 				<div class="rounded-2xl bg-paper-raised p-5 shadow-card">
-					<h3 class="font-semibold text-ink">{note.title}</h3>
-					<p class="mt-1.5 text-sm leading-relaxed text-ink">{note.body}</p>
+					<h3 class="font-semibold text-ink">{ltr(note.title)}</h3>
+					<p class="mt-1.5 text-sm leading-relaxed text-ink">{ltr(note.body)}</p>
+
+					{#if note.points?.length}
+						{@const ordered = note.listType === 'ordered'}
+						<svelte:element
+							this={ordered ? 'ol' : 'ul'}
+							class="mt-3 space-y-2.5 text-sm leading-relaxed text-ink"
+						>
+							{#each note.points as pt, i (i)}
+								<li class="flex gap-2.5">
+									{#if ordered}
+										<span
+											aria-hidden="true"
+											class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md bg-accent-wash text-xs font-semibold text-accent-ink tabular-nums"
+										>
+											{i + 1}
+										</span>
+									{:else}
+										<span
+											aria-hidden="true"
+											class="mt-2 size-1.5 shrink-0 rounded-full bg-accent-ink"
+										></span>
+									{/if}
+									<p class="min-w-0 flex-1">
+										{#if pt.label}<strong class="font-semibold">{ltr(pt.label)}</strong>:
+										{/if}{ltr(pt.text)}
+									</p>
+								</li>
+							{/each}
+						</svelte:element>
+					{/if}
 
 					{#if note.examples?.length}
 						<div class="mt-3.5 divide-y divide-line/60 rounded-xl bg-paper-sunk/75 px-3.5 py-1">
@@ -174,7 +207,7 @@
 					<div
 						class="flex items-baseline justify-between border-b border-line bg-paper-sunk/40 px-5 py-3"
 					>
-						<h3 class="text-sm font-semibold text-ink">{group.title}</h3>
+						<h3 class="text-sm font-semibold text-ink">{ltr(group.title)}</h3>
 						{#if group.subtitleAr}
 							<span lang="ar" dir="rtl" class="text-lg font-medium text-ink">
 								{group.subtitleAr}
@@ -186,11 +219,7 @@
 						{#each group.items as item, idx (idx)}
 							<li class="flex items-center justify-between gap-3 px-4 py-4 sm:px-5">
 								<div class="min-w-0 flex-1 text-center">
-									<p
-										lang="ar"
-										dir="rtl"
-										class="text-2xl font-medium text-ink sm:text-3xl"
-									>
+									<p lang="ar" dir="rtl" class="text-2xl font-medium text-ink sm:text-3xl">
 										{item.ar}
 									</p>
 
@@ -217,11 +246,7 @@
 									</div>
 								</div>
 
-								<SpeakerButton
-									text={item.ar}
-									size="sm"
-									label="Dengarkan kalimat"
-								/>
+								<SpeakerButton text={item.ar} size="sm" label="Dengarkan kalimat" />
 							</li>
 						{/each}
 					</ul>
@@ -287,7 +312,7 @@
 						</div>
 
 						<!-- Main word row: Indonesian meaning (Left) + Arabic word (Right) -->
-						<div class="mt-1.5 flex items-baseline justify-between gap-3">
+						<div class="mt-1.5 flex items-center justify-between gap-3 h-20">
 							<div class="min-w-0 flex-1">
 								<p class="leading-snug font-semibold text-ink">{item.id}</p>
 								<p class="mt-0.5 text-xs text-latin italic">{item.tr}</p>
@@ -300,8 +325,10 @@
 
 					<!-- Optional Plural (Jamak) footer strip -->
 					{#if plural}
-						<div class="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-paper-sunk/75 px-3 py-1.5">
-							<div class="flex items-center gap-1.5 min-w-0">
+						<div
+							class="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-paper-sunk/75 px-3 py-1.5"
+						>
+							<div class="flex min-w-0 items-center gap-1.5">
 								<span class="text-[10px] font-semibold tracking-wide text-ink-faint uppercase">
 									Jamak
 								</span>
@@ -382,7 +409,7 @@
 					<div class="min-w-0">
 						<p class="text-xs text-ink-faint">Materi sebelumnya</p>
 						<p class="truncate text-sm font-semibold text-ink">
-							{prevLesson.label}: {prevLesson.title}
+							{prevLesson.label}: {ltr(prevLesson.title)}
 						</p>
 					</div>
 				</a>
@@ -398,7 +425,7 @@
 					<div class="min-w-0 flex-1">
 						<p class="text-xs text-ink-faint">Materi selanjutnya</p>
 						<p class="truncate text-sm font-semibold text-ink">
-							{nextLesson.label}: {nextLesson.title}
+							{nextLesson.label}: {ltr(nextLesson.title)}
 						</p>
 					</div>
 					<ArrowRight size={18} class="shrink-0 text-ink-faint" />
