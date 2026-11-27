@@ -42,7 +42,7 @@
 	aria-pressed={starred}
 	title={starred ? 'Tersimpan di Kosakata Disimpan' : 'Tandai kata sulit / favorit'}
 	class={[
-		'grid shrink-0 place-items-center transition-all active:scale-[0.92]',
+		'grid shrink-0 place-items-center transition-colors active:scale-[0.92]',
 		sizeClasses[size],
 		starred
 			? 'bg-accent-wash text-accent-ink ring-1 ring-accent/40'

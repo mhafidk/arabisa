@@ -44,7 +44,7 @@
 	aria-pressed={active}
 	title={active ? 'Hentikan audio' : 'Dengarkan pelafalan'}
 	class={[
-		'grid shrink-0 place-items-center transition-all active:scale-[0.94]',
+		'grid shrink-0 place-items-center transition-colors active:scale-[0.94]',
 		sizeClasses[size],
 		active
 			? 'bg-accent-wash text-accent-ink ring-1 ring-accent/40'

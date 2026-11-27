@@ -88,7 +88,7 @@
 
 		<!-- Back -->
 		<div
-			class="card-face face-back absolute inset-0 flex flex-col items-center justify-center gap-1.5 overflow-y-auto rounded-3xl bg-paper-raised px-5 pt-14 pb-5 shadow-card sm:gap-2 sm:p-8 sm:pt-16"
+			class="card-face face-back absolute inset-0 flex flex-col rounded-3xl bg-paper-raised shadow-card"
 			aria-hidden={!flipped}
 			inert={!flipped}
 			aria-live="polite"
@@ -103,42 +103,56 @@
 				<SpeakerButton text={card.ar} size="md" label="Dengarkan pelafalan kartu" />
 			</div>
 
-			{#if front === 'ar'}
-				<p class="pointer-events-none relative z-10 text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-ink">
-					{card.en}
-				</p>
-				<p class="pointer-events-none relative z-10 text-sm sm:text-base text-latin italic">{card.tr}</p>
-				<div class="pointer-events-none relative z-10 mt-1.5 sm:mt-3 w-12 border-t border-line"></div>
-				<div class="pointer-events-none relative z-10 mt-1 sm:mt-2">{@render arabic('md')}</div>
-			{:else}
-				<div class="pointer-events-none relative z-10">{@render arabic('lg')}</div>
-				<p class="pointer-events-none relative z-10 mt-1 text-sm sm:text-base text-latin italic">{card.tr}</p>
-				<div class="pointer-events-none relative z-10 mt-1.5 sm:mt-3 w-12 border-t border-line"></div>
-				<p class="pointer-events-none relative z-10 mt-1 sm:mt-1.5 text-lg sm:text-xl text-ink">{card.en}</p>
-			{/if}
+			<div
+				class="pointer-events-none relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 overflow-y-auto px-5 pt-14 pb-5 sm:gap-2 sm:p-8 sm:pt-16"
+			>
+				{#if front === 'ar'}
+					<p class="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-ink">
+						{card.en}
+					</p>
+					<p class="text-sm sm:text-base text-latin italic">{card.tr}</p>
+					<div class="mt-1.5 sm:mt-3 w-12 border-t border-line"></div>
+					<div class="mt-1 sm:mt-2">{@render arabic('md')}</div>
+				{:else}
+					<div>{@render arabic('lg')}</div>
+					<p class="mt-1 text-sm sm:text-base text-latin italic">{card.tr}</p>
+					<div class="mt-1.5 sm:mt-3 w-12 border-t border-line"></div>
+					<p class="mt-1 sm:mt-1.5 text-lg sm:text-xl text-ink">{card.en}</p>
+				{/if}
 
-			{#if card.pluralAr}
-				<div
-					class="relative z-10 mt-1.5 inline-flex items-center gap-2 rounded-xl bg-paper-sunk px-3 py-1 sm:mt-2 sm:py-1.5"
-				>
-					<span class="text-[11px] font-semibold text-ink-faint uppercase">Jamak:</span>
-					<span lang="ar" dir="rtl" class="text-xl font-semibold text-ink">{card.pluralAr}</span>
-					{#if card.pluralTr}
-						<span class="text-xs text-latin italic">({card.pluralTr})</span>
-					{/if}
-					<SpeakerButton
-						text={card.pluralAr}
-						size="xs"
-						label="Dengarkan bentuk jamak {card.pluralAr}"
-						class="bg-paper-raised"
-					/>
-				</div>
-			{/if}
+				{#if card.pluralAr}
+					<div
+						class="pointer-events-auto mt-1.5 inline-flex items-center gap-2 rounded-xl bg-paper-sunk px-3 py-1 sm:mt-2 sm:py-1.5"
+					>
+						<span class="text-[11px] font-semibold text-ink-faint uppercase">Jamak:</span>
+						<span lang="ar" dir="rtl" class="text-xl font-semibold text-ink">{card.pluralAr}</span>
+						{#if card.pluralTr}
+							<span class="text-xs text-latin italic">({card.pluralTr})</span>
+						{/if}
+						<SpeakerButton
+							text={card.pluralAr}
+							size="xs"
+							label="Dengarkan bentuk jamak {card.pluralAr}"
+							class="bg-paper-raised"
+						/>
+					</div>
+				{/if}
+			</div>
 		</div>
 	</div>
 </div>
 
 <style>
+	/* Avoid transform/opacity animations on buttons inside 3D-rotated faces so
+	   Chromium/WebView doesn't re-rasterize the card text on click. */
+	.card-face :global(button:active) {
+		scale: 1 !important;
+		transform: none !important;
+	}
+	.card-face :global(svg) {
+		animation: none !important;
+	}
+
 	/* Default (incl. reduced motion): faces cross-fade in place. */
 	.card-face {
 		transition: opacity 220ms ease-out;
@@ -160,18 +174,41 @@
 		}
 		.card-inner {
 			transform-style: preserve-3d;
-			transition: rotate 650ms var(--ease-out-expo);
+			transition: transform 650ms var(--ease-out-expo);
 		}
 		.card-inner.flipped {
-			rotate: y 180deg;
+			transform: rotateY(180deg);
 		}
 		.card-face {
+			-webkit-backface-visibility: hidden;
 			backface-visibility: hidden;
 			opacity: 1 !important;
-			transition: box-shadow 300ms ease-out;
+		}
+		.face-front {
+			transform: rotateY(0deg) translateZ(1px);
+			visibility: visible;
+			transition:
+				visibility 0s linear 0s,
+				box-shadow 300ms ease-out;
 		}
 		.face-back {
-			rotate: y 180deg;
+			transform: rotateY(180deg) translateZ(1px);
+			visibility: hidden;
+			transition:
+				visibility 0s linear 200ms,
+				box-shadow 300ms ease-out;
+		}
+		.flipped .face-front {
+			visibility: hidden;
+			transition:
+				visibility 0s linear 200ms,
+				box-shadow 300ms ease-out;
+		}
+		.flipped .face-back {
+			visibility: visible;
+			transition:
+				visibility 0s linear 0s,
+				box-shadow 300ms ease-out;
 		}
 		.card-scene:hover .card-face {
 			box-shadow: var(--shadow-lift);
