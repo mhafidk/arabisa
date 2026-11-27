@@ -24,3 +24,7 @@ vite.config.ts.timestamp-*
 
 .gemini
 .impeccable/*.local.json
+
+# Internal docs
+/docs/APP_IMPROVEMENTS.md
+/docs/Madina Arabic Reader 1.md
