@@ -30,6 +30,7 @@ function collectAllArabicTexts(): string[] {
 	for (const d of decks) {
 		for (const c of d.cards) {
 			if (c.ar?.trim()) set.add(c.ar.trim());
+			if (c.pluralAr?.trim()) set.add(c.pluralAr.trim());
 		}
 	}
 

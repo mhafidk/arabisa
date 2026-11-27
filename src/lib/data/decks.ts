@@ -7,7 +7,160 @@ export interface Card {
 	tr: string;
 	/** Indonesian meaning */
 	en: string;
+	/** Optional plural form (Jamak / الجمع) in Arabic with harakat */
+	pluralAr?: string;
+	/** Optional Latin transliteration of the plural form */
+	pluralTr?: string;
 }
+
+/**
+ * Dictionary of plural forms (Jam' Taksir & Jam' Salim) for Arabic nouns & adjectives
+ * across Madinah Arabic Book 1 and topic decks.
+ */
+export const PLURAL_MAP: Record<string, { ar: string; tr: string }> = {
+	// Lesson 1 — Objects, People, Animals
+	'بَيْتٌ': { ar: 'بُيُوتٌ', tr: 'buyūtu-n' },
+	'مَسْجِدٌ': { ar: 'مَسَاجِدُ', tr: 'masājidu' },
+	'بَابٌ': { ar: 'أَبْوَابٌ', tr: 'abwābu-n' },
+	'كِتَابٌ': { ar: 'كُتُبٌ', tr: 'kutubu-n' },
+	'قَلَمٌ': { ar: 'أَقْلَامٌ', tr: 'aqlāmu-n' },
+	'مِفْتَاحٌ': { ar: 'مَفَاتِيحُ', tr: 'mafātīḥu' },
+	'مَكْتَبٌ': { ar: 'مَكَاتِبُ', tr: 'makātibu' },
+	'سَرِيرٌ': { ar: 'سُرُرٌ', tr: 'sururu-n' },
+	'كُرْسِيٌّ': { ar: 'كَرَاسِيُّ', tr: 'karāsiyyu' },
+	'قَمِيصٌ': { ar: 'قُمْصَانٌ', tr: 'qumṣānu-n' },
+	'نَجْمٌ': { ar: 'نُجُومٌ', tr: 'nujūmu-n' },
+	'مِنْدِيلٌ': { ar: 'مَنَادِيلُ', tr: 'manādīlu' },
+	'طَبِيبٌ': { ar: 'أَطِبَّاءُ', tr: 'aṭibbāʾu' },
+	'وَلَدٌ': { ar: 'أَوْلَادٌ', tr: 'awlādu-n' },
+	'طَالِبٌ': { ar: 'طُلَّابٌ', tr: 'ṭullābu-n' },
+	'رَجُلٌ': { ar: 'رِجَالٌ', tr: 'rijālu-n' },
+	'تَاجِرٌ': { ar: 'تُجَّارٌ', tr: 'tujjāru-n' },
+	'مُدَرِّسٌ': { ar: 'مُدَرِّسُونَ', tr: 'mudarrisūna' },
+	'كَلْبٌ': { ar: 'كِلَابٌ', tr: 'kilābu-n' },
+	'قِطٌّ': { ar: 'قِطَطٌ', tr: 'qiṭaṭu-n' },
+	'حِمَارٌ': { ar: 'حَمِيرٌ', tr: 'ḥamīru-n' },
+	'حِصَانٌ': { ar: 'أَحْصِنَةٌ', tr: 'aḥṣinatu-n' },
+	'جَمَلٌ': { ar: 'جِمَالٌ', tr: 'jimālu-n' },
+	'دِيكٌ': { ar: 'دُيُوكٌ', tr: 'duyūku-n' },
+
+	// Lesson 2
+	'إِمَامٌ': { ar: 'أَئِمَّةٌ', tr: 'aʾimmatu-n' },
+	'حَجَرٌ': { ar: 'أَحْجَارٌ', tr: 'aḥjāru-n' },
+
+	// Lesson 3 — Nouns & Adjectives
+	'الْوَرَقُ': { ar: 'الْأَوْرَاقُ', tr: 'al-awrāqu' },
+	'وَرَقٌ': { ar: 'أَوْرَاقٌ', tr: 'awrāqu-n' },
+	'الدُّكَّانُ': { ar: 'الدَّكَاكِينُ', tr: 'ad-dakākīnu' },
+	'دُكَّانٌ': { ar: 'دَكَاكِينُ', tr: 'dakākīnu' },
+	'جَدِيدٌ': { ar: 'جُدُدٌ', tr: 'jududu-n' },
+	'قَدِيمٌ': { ar: 'قُدَمَاءُ', tr: 'qudamāʾu' },
+	'صَغِيرٌ': { ar: 'صِغَارٌ', tr: 'ṣighāru-n' },
+	'كَبِيرٌ': { ar: 'كِبَارٌ', tr: 'kibāru-n' },
+	'نَظِيفٌ': { ar: 'نِظَافٌ', tr: 'niẓāfu-n' },
+	'ثَقِيلٌ': { ar: 'ثِقَالٌ', tr: 'thiqālu-n' },
+	'خَفِيفٌ': { ar: 'خِفَافٌ', tr: 'khifāfu-n' },
+	'قَرِيبٌ': { ar: 'أَقْرِبَاءُ', tr: 'aqribāʾu' },
+	'بَعِيدٌ': { ar: 'بِعَادٌ', tr: 'biʿādu-n' },
+	'مَرِيضٌ': { ar: 'مَرْضَى', tr: 'marḍā' },
+	'غَنِيٌّ': { ar: 'أَغْنِيَاءُ', tr: 'aghniyāʾu' },
+	'فَقِيرٌ': { ar: 'فُقَرَاءُ', tr: 'fuqarāʾu' },
+	'طَوِيلٌ': { ar: 'طِوَالٌ', tr: 'ṭiwālu-n' },
+	'قَصِيرٌ': { ar: 'قِصَارٌ', tr: 'qiṣāru-n' },
+	'الْقَمَرُ': { ar: 'الْأَقْمَارُ', tr: 'al-aqmāru' },
+	'قَمَرٌ': { ar: 'أَقْمَارٌ', tr: 'aqmāru-n' },
+
+	// Lesson 4
+	'غُرْفَةٌ': { ar: 'غُرَفٌ', tr: 'ghurafu-n' },
+	'حَمَّامٌ': { ar: 'حَمَّامَاتٌ', tr: 'ḥammāmātu-n' },
+	'مَطْبَخٌ': { ar: 'مَطَابِخُ', tr: 'maṭābikhu' },
+	'فَصْلٌ': { ar: 'فُصُولٌ', tr: 'fuṣūlu-n' },
+	'مِرْحَاضٌ': { ar: 'مَرَاحِيضُ', tr: 'marāḥīḍu' },
+	'مَدْرَسَةٌ': { ar: 'مَدَارِسُ', tr: 'madārisu' },
+	'جَامِعَةٌ': { ar: 'جَامِعَاتٌ', tr: 'jāmiʿātu-n' },
+	'سُوقٌ': { ar: 'أَسْوَاقٌ', tr: 'aswāqu-n' },
+	'سَمَاءٌ': { ar: 'سَمَاوَاتٌ', tr: 'samāwātu-n' },
+	'سَاعَةٌ': { ar: 'سَاعَاتٌ', tr: 'sāʿātu-n' },
+	'مُدِيرٌ': { ar: 'مُدِيرُونَ', tr: 'mudīrūna' },
+
+	// Lesson 5
+	'رَسُولٌ': { ar: 'رُسُلٌ', tr: 'rusulu-n' },
+	'عَمٌّ': { ar: 'أَعْمَامٌ', tr: 'aʿmāmu-n' },
+	'خَالٌ': { ar: 'أَخْوَالٌ', tr: 'akhwālu-n' },
+	'اِبْنٌ': { ar: 'أَبْنَاءٌ', tr: 'abnāʾu-n' },
+	'اِبْن': { ar: 'أَبْنَاءٌ', tr: 'abnāʾu-n' },
+	'بِنْتٌ': { ar: 'بَنَاتٌ', tr: 'banātu-n' },
+	'بِنْت': { ar: 'بَنَاتٌ', tr: 'banātu-n' },
+	'اِسْمٌ': { ar: 'أَسْمَاءٌ', tr: 'asmāʾu-n' },
+	'حَقِيبَةٌ': { ar: 'حَقَائِبُ', tr: 'ḥaqāʾibu' },
+	'سَيَّارَةٌ': { ar: 'سَيَّارَاتٌ', tr: 'sayyārātu-n' },
+	'شَارِعٌ': { ar: 'شَوَارِعُ', tr: 'syawāriʿu' },
+	'مُهَنْدِسٌ': { ar: 'مُهَنْدِسُونَ', tr: 'muhandisūna' },
+
+	// Lesson 6
+	'أُمٌّ': { ar: 'أُمَّهَاتٌ', tr: 'ummahātu-n' },
+	'أُمّ': { ar: 'أُمَّهَاتٌ', tr: 'ummahātu-n' },
+	'فَلَّاحٌ': { ar: 'فَلَّاحُونَ', tr: 'fallāḥūna' },
+	'بَقَرَةٌ': { ar: 'بَقَرَاتٌ', tr: 'baqarātu-n' },
+	'دَجَاجَةٌ': { ar: 'دَجَاجَاتٌ', tr: 'dajājātu-n' },
+	'قِدْرٌ': { ar: 'قُدُورٌ', tr: 'qudūru-n' },
+	'مِلْعَقَةٌ': { ar: 'مَلَاعِقُ', tr: 'malāʿiqu' },
+	'دَرَّاجَةٌ': { ar: 'دَرَّاجَاتٌ', tr: 'darrājātu-n' },
+	'ثَلَّاجَةٌ': { ar: 'ثَلَّاجَاتٌ', tr: 'thallājātu-n' },
+	'نَافِذَةٌ': { ar: 'نَوَافِذُ', tr: 'nawāfidhu' },
+	'فَمٌ': { ar: 'أَفْوَاهٌ', tr: 'afwāhu-n' },
+	'أَنْفٌ': { ar: 'أُنُوفٌ', tr: 'unūfu-n' },
+	'عَيْنٌ': { ar: 'عُيُونٌ', tr: 'ʿuyūnu-n' },
+	'أُذُنٌ': { ar: 'آذَانٌ', tr: 'ādhānu-n' },
+	'يَدٌ': { ar: 'أَيْدٍ', tr: 'aydi-n' },
+	'رِجْلٌ': { ar: 'أَرْجُلٌ', tr: 'arjulu-n' },
+	'أُخْتٌ': { ar: 'أَخَوَاتٌ', tr: 'akhawātu-n' },
+	'أُخْت': { ar: 'أَخَوَاتٌ', tr: 'akhawātu-n' },
+
+	// Lesson 7
+	'مُمَرِّضَةٌ': { ar: 'مُمَرِّضَاتٌ', tr: 'mumarriḍātu-n' },
+	'مُؤَذِّنٌ': { ar: 'مُؤَذِّنُونَ', tr: 'muʾadhdhinūna' },
+	'بَطَّةٌ': { ar: 'بَطَّاتٌ', tr: 'baṭṭātu-n' },
+	'نَاقَةٌ': { ar: 'نُوقٌ', tr: 'nūqu-n' },
+	'بَيْضَةٌ': { ar: 'بَيْضٌ', tr: 'bayḍu-n' },
+	'حَدِيقَةٌ': { ar: 'حَدَائِقُ', tr: 'ḥadāʾiqu' },
+	'طَبِيبَةٌ': { ar: 'طَبِيبَاتٌ', tr: 'ṭabībātu-n' },
+
+	// Lesson 8
+	'مُسْتَشْفَى': { ar: 'مُسْتَشْفَيَاتٌ', tr: 'mustasyfayātu-n' },
+	'سِكِّينٌ': { ar: 'سَكَاكِينُ', tr: 'sakākīnu' },
+	'سَبُّورَةٌ': { ar: 'سَبُّورَاتٌ', tr: 'sabbūrātu-n' },
+
+	// Lesson 9
+	'فَاكِهَةٌ': { ar: 'فَوَاكِهُ', tr: 'fawākihu' },
+	'عُصْفُورٌ': { ar: 'عَصَافِيرُ', tr: 'ʿaṣāfīru' },
+	'طَائِرٌ': { ar: 'طُيُورٌ', tr: 'ṭuyūru-n' },
+	'لُغَةٌ': { ar: 'لُغَاتٌ', tr: 'lughātu-n' },
+	'مَدِينَةٌ': { ar: 'مُدُنٌ', tr: 'mudunu-n' },
+	'كُوبٌ': { ar: 'أَكْوَابٌ', tr: 'akwābu-n' },
+	'مَكْتَبَةٌ': { ar: 'مَكْتَبَاتٌ', tr: 'maktabātu-n' },
+	'مُسْتَوْصَفٌ': { ar: 'مُسْتَوْصَفَاتٌ', tr: 'mustawṣafātu-n' },
+	'مَرْوَحَةٌ': { ar: 'مَرَاوِحُ', tr: 'marāwiḥu' },
+	'شَجَرَةٌ': { ar: 'أَشْجَارٌ', tr: 'asyjāru-n' },
+	'مُجْتَهِدٌ': { ar: 'مُجْتَهِدُونَ', tr: 'mujtahidūna' },
+	'كَسْلَانُ': { ar: 'كَسَالَى', tr: 'kasālā' },
+	'جَوْعَانُ': { ar: 'جِيَاعٌ', tr: 'jiyāʿu-n' },
+	'عَطْشَانُ': { ar: 'عِطَاشٌ', tr: 'ʿiṭāsyu-n' },
+
+	// Lesson 10 & Family Topic
+	'زَمِيلٌ': { ar: 'زُمَلَاءُ', tr: 'zumalāʾu' },
+	'زَوْجٌ': { ar: 'أَزْوَاجٌ', tr: 'azwāju-n' },
+	'زَوْج': { ar: 'أَزْوَاجٌ', tr: 'azwāju-n' },
+	'زَوْجَة': { ar: 'زَوْجَاتٌ', tr: 'zawjātu-n' },
+	'طِفْلٌ': { ar: 'أَطْفَالٌ', tr: 'aṭfālu-n' },
+	'فَتًى': { ar: 'فِتْيَةٌ', tr: 'fityatu-n' },
+	'أَبٌ': { ar: 'آبَاءٌ', tr: 'ābāʾu-n' },
+	'أَب': { ar: 'آبَاءٌ', tr: 'ābāʾu-n' },
+	'أَخٌ': { ar: 'إِخْوَةٌ', tr: 'ikhwatu-n' },
+	'أَخ': { ar: 'إِخْوَةٌ', tr: 'ikhwatu-n' },
+	'جَدّ': { ar: 'أَجْدَادٌ', tr: 'ajdādu-n' },
+	'جَدَّة': { ar: 'جَدَّاتٌ', tr: 'jaddātu-n' }
+};
 
 export type DeckGroup = 'lesson' | 'topic';
 
@@ -33,7 +186,16 @@ const deck = (
 	title,
 	titleAr,
 	description,
-	cards: cards.map(([ar, tr, en], i) => ({ id: `${id}-${i + 1}`, ar, tr, en }))
+	cards: cards.map(([ar, tr, en], i) => {
+		const plural = PLURAL_MAP[ar.trim()];
+		return {
+			id: `${id}-${i + 1}`,
+			ar,
+			tr,
+			en,
+			...(plural ? { pluralAr: plural.ar, pluralTr: plural.tr } : {})
+		};
+	})
 });
 
 export const decks: Deck[] = [
@@ -491,3 +653,18 @@ export const decks: Deck[] = [
 ];
 
 export const getDeck = (id: string) => decks.find((d) => d.id === id);
+
+/** All unique flashcard items across all decks, deduplicated by Arabic text. */
+export function getAllUniqueCards(): Card[] {
+	const seen = new Set<string>();
+	const list: Card[] = [];
+	for (const d of decks) {
+		for (const c of d.cards) {
+			const key = c.ar.trim();
+			if (seen.has(key)) continue;
+			seen.add(key);
+			list.push(c);
+		}
+	}
+	return list;
+}

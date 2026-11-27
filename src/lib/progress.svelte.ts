@@ -28,6 +28,7 @@ interface ProgressData {
 	theme?: Theme;
 	speechSpeed?: SpeechSpeed;
 	mistakeIds?: string[];
+	starredWords?: string[];
 }
 
 const KEY = 'progress-v1';
@@ -38,7 +39,8 @@ const EMPTY: ProgressData = {
 	front: 'ar',
 	completedLessons: [],
 	speechSpeed: 1.0,
-	mistakeIds: []
+	mistakeIds: [],
+	starredWords: []
 };
 
 const dayKey = (d = new Date()) =>
@@ -183,6 +185,27 @@ class Progress {
 
 	clearMistakes() {
 		this.#data.mistakeIds = [];
+		this.#persist();
+	}
+
+	get starredWords(): string[] {
+		return this.#data.starredWords ?? [];
+	}
+
+	isWordStarred(arText: string): boolean {
+		const key = arText.trim();
+		return (this.#data.starredWords ?? []).includes(key);
+	}
+
+	toggleStarWord(arText: string) {
+		const key = arText.trim();
+		if (!key) return;
+		const list = this.#data.starredWords ?? [];
+		if (list.includes(key)) {
+			this.#data.starredWords = list.filter((w) => w !== key);
+		} else {
+			this.#data.starredWords = [...list, key];
+		}
 		this.#persist();
 	}
 

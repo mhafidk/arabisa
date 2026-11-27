@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BookmarkButton from '#lib/components/BookmarkButton.svelte';
 	import SpeakerButton from '#lib/components/SpeakerButton.svelte';
 	import type { Card } from '#lib/data/decks.ts';
 	import type { FrontSide } from '#lib/progress.svelte.ts';
@@ -53,13 +54,16 @@
 		>
 			{@render flipTrigger('Tampilkan jawaban')}
 
-			{#if isNew}
-				<span
-					class="pointer-events-none absolute top-4 left-4 z-10 sm:top-5 sm:left-5 rounded-md bg-accent-wash px-2.5 py-0.5 text-xs font-semibold text-accent-ink"
-				>
-					Baru
-				</span>
-			{/if}
+			<div class="absolute top-3.5 left-3.5 z-10 flex items-center gap-2 sm:top-4 sm:left-4">
+				<BookmarkButton ar={card.ar} wordLabel={card.en} size="md" />
+				{#if isNew}
+					<span
+						class="pointer-events-none rounded-md bg-accent-wash px-2.5 py-0.5 text-xs font-semibold text-accent-ink"
+					>
+						Baru
+					</span>
+				{/if}
+			</div>
 
 			{#if front === 'ar'}
 				<div class="absolute top-3.5 right-3.5 z-10 sm:top-4 sm:right-4">
@@ -89,22 +93,44 @@
 		>
 			{@render flipTrigger('Sembunyikan jawaban')}
 
+			<div class="absolute top-3.5 left-3.5 z-10 sm:top-4 sm:left-4">
+				<BookmarkButton ar={card.ar} wordLabel={card.en} size="md" />
+			</div>
+
 			<div class="absolute top-3.5 right-3.5 z-10 sm:top-4 sm:right-4">
 				<SpeakerButton text={card.ar} size="md" label="Dengarkan pelafalan kartu" />
 			</div>
 
 			{#if front === 'ar'}
-				<p class="pointer-events-none relative z-10 text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-ink">
+				<p class="pointer-events-none relative z-10 text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-ink">
 					{card.en}
 				</p>
-				<p class="pointer-events-none relative z-10 text-base sm:text-lg text-latin italic">{card.tr}</p>
-				<div class="pointer-events-none relative z-10 mt-3 sm:mt-5 w-12 border-t border-line"></div>
-				<div class="pointer-events-none relative z-10 mt-2 sm:mt-3">{@render arabic('md')}</div>
+				<p class="pointer-events-none relative z-10 text-sm sm:text-base text-latin italic">{card.tr}</p>
+				<div class="pointer-events-none relative z-10 mt-2 sm:mt-3 w-12 border-t border-line"></div>
+				<div class="pointer-events-none relative z-10 mt-1.5 sm:mt-2">{@render arabic('md')}</div>
 			{:else}
 				<div class="pointer-events-none relative z-10">{@render arabic('lg')}</div>
-				<p class="pointer-events-none relative z-10 mt-1 sm:mt-2 text-base sm:text-lg text-latin italic">{card.tr}</p>
-				<div class="pointer-events-none relative z-10 mt-3 sm:mt-5 w-12 border-t border-line"></div>
-				<p class="pointer-events-none relative z-10 mt-2 sm:mt-3 text-lg sm:text-xl text-ink">{card.en}</p>
+				<p class="pointer-events-none relative z-10 mt-1 text-sm sm:text-base text-latin italic">{card.tr}</p>
+				<div class="pointer-events-none relative z-10 mt-2 sm:mt-3 w-12 border-t border-line"></div>
+				<p class="pointer-events-none relative z-10 mt-1.5 text-lg sm:text-xl text-ink">{card.en}</p>
+			{/if}
+
+			{#if card.pluralAr}
+				<div
+					class="relative z-10 mt-2 inline-flex items-center gap-2 rounded-xl bg-paper-sunk px-3 py-1.5"
+				>
+					<span class="text-[11px] font-semibold text-ink-faint uppercase">Jamak:</span>
+					<span lang="ar" dir="rtl" class="text-xl font-semibold text-ink">{card.pluralAr}</span>
+					{#if card.pluralTr}
+						<span class="text-xs text-latin italic">({card.pluralTr})</span>
+					{/if}
+					<SpeakerButton
+						text={card.pluralAr}
+						size="xs"
+						label="Dengarkan bentuk jamak {card.pluralAr}"
+						class="bg-paper-raised"
+					/>
+				</div>
 			{/if}
 		</div>
 	</div>

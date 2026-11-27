@@ -15,7 +15,15 @@
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
-	const deck = $derived(data.deck);
+	const isStarredDeck = $derived(Boolean(data.isStarredDeck));
+	const deck = $derived.by<Deck>(() => {
+		if (!isStarredDeck) return data.deck;
+		const starredSet = new Set(progress.starredWords);
+		return {
+			...data.deck,
+			cards: data.deck.cards.filter((c) => starredSet.has(c.ar.trim()))
+		};
+	});
 
 	let queue = $state<Card[]>([]);
 	let flipped = $state(false);
@@ -40,10 +48,14 @@
 		missed.clear();
 	}
 
-	// Restart only when the deck changes, not every time progress is saved.
+		// Restart only when the deck ID changes, not every time progress or star status is saved.
+	let loadedDeckId = '';
 	$effect.pre(() => {
 		const d = deck;
-		untrack(() => start(d));
+		if (d.id !== loadedDeckId) {
+			loadedDeckId = d.id;
+			untrack(() => start(d));
+		}
 	});
 
 	function grade(knewIt: boolean) {
@@ -103,7 +115,7 @@
 			<div class="min-w-0 flex-1">
 				<h1 class="truncate leading-tight font-semibold text-ink">{deck.title}</h1>
 				<p class="text-sm text-ink-faint tabular-nums">
-					{#if finished}Selesai{:else}{Math.min(cleared + 1, total)} dari {total}{/if}
+					{#if total === 0}0 kata{:else if finished}Selesai{:else}{Math.min(cleared + 1, total)} dari {total}{/if}
 				</p>
 			</div>
 			{#if !finished && current}
@@ -125,7 +137,21 @@
 			></div>
 		</div>
 
-		{#if finished}
+		{#if total === 0}
+			<section class="flex flex-1 flex-col items-center justify-center py-8 text-center">
+				<h2 class="text-xl font-semibold text-ink">Belum ada kosakata yang disimpan</h2>
+				<p class="mt-2 max-w-xs text-sm text-ink-soft">
+					Tandai kata-kata sulit atau favorit di menu Kosakata, Materi, atau saat latihan Flashcard
+					untuk mengulangnya di sini.
+				</p>
+				<a
+					href={resolve('/kosakata')}
+					class="mt-6 flex h-12 items-center justify-center rounded-xl bg-ink px-6 text-sm font-semibold text-paper transition-transform active:scale-[0.98]"
+				>
+					Buka Daftar Kosakata
+				</a>
+			</section>
+		{:else if finished}
 			<section
 				class="flex flex-1 min-h-0 flex-col items-center justify-center overflow-y-auto py-4 text-center"
 				aria-live="polite"

@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
+	import Bookmark from '@lucide/svelte/icons/bookmark';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import DeckProgress from '#lib/components/DeckProgress.svelte';
-	import { decks, type Deck } from '#lib/data/decks.ts';
+	import { decks, getAllUniqueCards, type Deck } from '#lib/data/decks.ts';
 	import { progress, type FrontSide } from '#lib/progress.svelte.ts';
 
 	const sides: { value: FrontSide; label: string }[] = [
@@ -13,6 +14,21 @@
 
 	const lessonDecks = decks.filter((d) => d.group === 'lesson');
 	const topicDecks = decks.filter((d) => d.group === 'topic');
+	const allUniqueCards = getAllUniqueCards();
+
+	const starredDeck = $derived.by<Deck>(() => {
+		const starredSet = new Set(progress.starredWords);
+		return {
+			id: 'starred',
+			group: 'topic',
+			title: 'Kosakata Disimpan',
+			titleAr: 'الْمُفْرَدَاتُ الْمَحْفُوظَةُ',
+			description: 'Set flashcard khusus dari kata-kata sulit atau favorit yang kamu tandai',
+			cards: allUniqueCards.filter((c) => starredSet.has(c.ar.trim()))
+		};
+	});
+
+	const starredStats = $derived(progress.deckStats(starredDeck));
 </script>
 
 <svelte:head>
@@ -109,7 +125,55 @@
 		</div>
 	</div>
 
-	<section class="mt-5" aria-labelledby="lesson-decks-heading">
+	<!-- Starred / Bookmarked Custom Flashcard Deck -->
+	<section class="mt-5" aria-labelledby="starred-deck-heading">
+		<h2
+			id="starred-deck-heading"
+			class="mb-2.5 text-xs font-semibold tracking-wide text-ink-soft uppercase"
+		>
+			Set Khusus
+		</h2>
+		<a
+			id="deck-starred"
+			href={resolve('/deck/[id]', { id: 'starred' })}
+			class="group flex items-center gap-3.5 rounded-2xl bg-paper-raised p-4 shadow-card ring-1 ring-accent/30 transition-colors hover:bg-paper-sunk/60 active:scale-[0.99]"
+		>
+			<div class="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-wash text-accent-ink">
+				<Bookmark size={20} strokeWidth={2.25} fill={starredDeck.cards.length > 0 ? 'currentColor' : 'none'} />
+			</div>
+
+			<div class="min-w-0 flex-1">
+				<div class="flex items-center justify-between gap-2">
+					<h3 class="font-semibold text-ink">{starredDeck.title}</h3>
+					<span
+						class="rounded-md bg-accent-wash px-2 py-0.5 text-xs font-semibold text-accent-ink tabular-nums"
+					>
+						{starredDeck.cards.length} kata
+					</span>
+				</div>
+				<p class="mt-0.5 text-xs text-ink-soft">
+					{starredDeck.cards.length > 0
+						? starredDeck.description
+						: 'Tandai ikon simpan pada daftar kosakata atau kartu hafalan untuk membuat dek khusus di sini.'}
+				</p>
+				{#if starredDeck.cards.length > 0}
+					<div class="mt-2.5 flex items-center gap-3">
+						<DeckProgress {...starredStats} />
+						<span class="shrink-0 text-xs font-medium text-ink tabular-nums">
+							{starredStats.mastered}/{starredStats.total}
+						</span>
+					</div>
+				{/if}
+			</div>
+
+			<ChevronRight
+				size={20}
+				class="shrink-0 text-ink-faint transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5"
+			/>
+		</a>
+	</section>
+
+	<section class="mt-6" aria-labelledby="lesson-decks-heading">
 		<h2
 			id="lesson-decks-heading"
 			class="mb-2.5 text-xs font-semibold tracking-wide text-ink-soft uppercase"

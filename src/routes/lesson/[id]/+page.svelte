@@ -8,8 +8,10 @@
 	import Layers from '@lucide/svelte/icons/layers';
 	import MessageSquareText from '@lucide/svelte/icons/message-square-text';
 	import Sparkles from '@lucide/svelte/icons/sparkles';
+	import BookmarkButton from '#lib/components/BookmarkButton.svelte';
 	import SpeakerButton from '#lib/components/SpeakerButton.svelte';
 	import SpeechSpeedToggle from '#lib/components/SpeechSpeedToggle.svelte';
+	import { PLURAL_MAP } from '#lib/data/decks.ts';
 	import type { VocabCategory } from '#lib/data/lessons.ts';
 	import { progress } from '#lib/progress.svelte.ts';
 	import type { PageProps } from './$types';
@@ -270,24 +272,58 @@
 
 		<ul class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
 			{#each filteredVocab as item (item.ar)}
+				{@const plural = PLURAL_MAP[item.ar.trim()]}
 				<li
-					class="flex items-center justify-between gap-3 rounded-2xl bg-paper-raised px-4 py-3.5 shadow-card"
+					class="flex flex-col justify-between rounded-2xl bg-paper-raised px-4 py-3.5 shadow-card"
 				>
-					<div class="min-w-0">
-						<span
-							class="inline-block rounded-md bg-paper-sunk px-2 py-0.5 text-[10px] font-semibold text-ink-faint"
-						>
-							{item.category}
-						</span>
-						<p class="mt-1 font-semibold text-ink">{item.id}</p>
-						<p class="text-xs text-latin italic">{item.tr}</p>
+					<div>
+						<!-- Top bar: Category badge + Action buttons -->
+						<div class="flex items-center justify-between gap-2">
+							<span
+								class="inline-block rounded-md bg-paper-sunk px-2 py-0.5 text-[10px] font-semibold text-ink-faint"
+							>
+								{item.category}
+							</span>
+							<div class="flex shrink-0 items-center gap-1.5">
+								<SpeakerButton text={item.ar} size="sm" label="Dengarkan {item.id}" />
+								<BookmarkButton ar={item.ar} wordLabel={item.id} size="sm" />
+							</div>
+						</div>
+
+						<!-- Main word row: Indonesian meaning (Left) + Arabic word (Right) -->
+						<div class="mt-1.5 flex items-baseline justify-between gap-3">
+							<div class="min-w-0 flex-1">
+								<p class="leading-snug font-semibold text-ink">{item.id}</p>
+								<p class="mt-0.5 text-xs text-latin italic">{item.tr}</p>
+							</div>
+							<span lang="ar" dir="rtl" class="shrink-0 text-3xl font-medium text-ink">
+								{item.ar}
+							</span>
+						</div>
 					</div>
-					<div class="flex shrink-0 items-center gap-2.5">
-						<span lang="ar" dir="rtl" class="text-3xl font-medium text-ink">
-							{item.ar}
-						</span>
-						<SpeakerButton text={item.ar} size="sm" label="Dengarkan {item.id}" />
-					</div>
+
+					<!-- Optional Plural (Jamak) footer strip -->
+					{#if plural}
+						<div class="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-paper-sunk/75 px-3 py-1.5">
+							<div class="flex items-center gap-1.5 min-w-0">
+								<span class="text-[10px] font-semibold tracking-wide text-ink-faint uppercase">
+									Jamak
+								</span>
+								<span class="truncate text-xs text-latin italic">{plural.tr}</span>
+							</div>
+							<div class="flex shrink-0 items-center gap-2">
+								<span lang="ar" dir="rtl" class="text-lg font-medium text-ink">
+									{plural.ar}
+								</span>
+								<SpeakerButton
+									text={plural.ar}
+									size="xs"
+									label="Dengarkan bentuk jamak {plural.ar}"
+									class="bg-paper-raised"
+								/>
+							</div>
+						</div>
+					{/if}
 				</li>
 			{/each}
 		</ul>

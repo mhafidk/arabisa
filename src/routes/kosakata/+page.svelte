@@ -1,18 +1,58 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
+	import Bookmark from '@lucide/svelte/icons/bookmark';
+	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import ChevronLeft from '@lucide/svelte/icons/chevron-left';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
+	import Layers from '@lucide/svelte/icons/layers';
 	import Search from '@lucide/svelte/icons/search';
 	import X from '@lucide/svelte/icons/x';
+	import BookmarkButton from '#lib/components/BookmarkButton.svelte';
 	import SpeakerButton from '#lib/components/SpeakerButton.svelte';
 	import SpeechSpeedToggle from '#lib/components/SpeechSpeedToggle.svelte';
 	import { decks, type Card } from '#lib/data/decks.ts';
+	import { lessons, type VocabCategory } from '#lib/data/lessons.ts';
 	import { MASTERED_BOX, progress } from '#lib/progress.svelte.ts';
 
 	interface WordEntry {
 		card: Card;
+		deckId: string;
 		deckTitle: string;
+		shortDeckLabel: string;
+		lessonId: string | null;
+		category: VocabCategory;
+	}
+
+	// Build lookup map of Arabic text -> category & lessonId from lessons data
+	const lessonVocabMeta = new Map<string, { lessonId: string; category: VocabCategory }>();
+	for (const l of lessons) {
+		for (const v of l.vocabulary) {
+			const key = v.ar.trim();
+			if (!lessonVocabMeta.has(key)) {
+				lessonVocabMeta.set(key, { lessonId: l.id, category: v.category });
+			}
+		}
+	}
+
+	function inferTopicCategory(deckId: string): VocabCategory {
+		switch (deckId) {
+			case 'people':
+			case 'family':
+				return 'Orang';
+			case 'animals':
+				return 'Hewan';
+			case 'food':
+				return 'Makanan';
+			case 'adjectives':
+			case 'colors':
+				return 'Kata Sifat';
+			case 'particles':
+			case 'greetings':
+				return 'Partikel';
+			default:
+				return 'Benda';
+		}
 	}
 
 	// Collect all unique words across all flashcard decks (deduplicated by Arabic text)
@@ -24,29 +64,59 @@
 				const key = c.ar.trim();
 				if (seen.has(key)) continue;
 				seen.add(key);
-				list.push({ card: c, deckTitle: d.title });
+				const meta = lessonVocabMeta.get(key);
+				list.push({
+					card: c,
+					deckId: d.id,
+					deckTitle: d.title,
+					shortDeckLabel: d.title.split(':')[0].trim(),
+					lessonId: d.group === 'lesson' ? d.id : (meta?.lessonId ?? null),
+					category: meta?.category ?? inferTopicCategory(d.id)
+				});
 			}
 		}
 		return list;
 	})();
 
+	const allCategories: ('Semua' | VocabCategory)[] = [
+		'Semua',
+		...Array.from(new Set(allWords.map((w) => w.category)))
+	];
+
+	const lessonOptions: { id: string; label: string }[] = [
+		{ id: 'all', label: 'Semua Pelajaran & Topik' },
+		...lessons.map((l) => ({ id: l.id, label: `${l.label}: ${l.title}` }))
+	];
+
 	const PAGE_SIZE = 12;
 
 	let query = $state('');
+	let selectedLesson = $state<string>('all');
+	let selectedCategory = $state<'Semua' | VocabCategory>('Semua');
+	let onlyStarred = $state(false);
 	let currentPage = $state(1);
 
 	const normalizedQuery = $derived(query.trim().toLowerCase());
+	const starredCount = $derived(progress.starredWords.length);
 
 	const filteredWords = $derived(
-		normalizedQuery === ''
-			? allWords
-			: allWords.filter(
-					({ card, deckTitle }) =>
-						card.en.toLowerCase().includes(normalizedQuery) ||
-						card.tr.toLowerCase().includes(normalizedQuery) ||
-						card.ar.includes(normalizedQuery) ||
-						deckTitle.toLowerCase().includes(normalizedQuery)
-				)
+		allWords.filter(({ card, deckTitle, lessonId, category }) => {
+			if (onlyStarred && !progress.isWordStarred(card.ar)) return false;
+			if (selectedLesson !== 'all' && lessonId !== selectedLesson) return false;
+			if (selectedCategory !== 'Semua' && category !== selectedCategory) return false;
+
+			if (!normalizedQuery) return true;
+
+			return (
+				card.en.toLowerCase().includes(normalizedQuery) ||
+				card.tr.toLowerCase().includes(normalizedQuery) ||
+				card.ar.includes(normalizedQuery) ||
+				(card.pluralAr && card.pluralAr.includes(normalizedQuery)) ||
+				(card.pluralTr && card.pluralTr.toLowerCase().includes(normalizedQuery)) ||
+				deckTitle.toLowerCase().includes(normalizedQuery) ||
+				category.toLowerCase().includes(normalizedQuery)
+			);
+		})
 	);
 
 	const totalPages = $derived(Math.max(1, Math.ceil(filteredWords.length / PAGE_SIZE)));
@@ -69,8 +139,38 @@
 		return pages;
 	});
 
+	const hasActiveFilters = $derived(
+		query.trim() !== '' ||
+			selectedLesson !== 'all' ||
+			selectedCategory !== 'Semua' ||
+			onlyStarred
+	);
+
 	function onSearchInput(value: string) {
 		query = value;
+		currentPage = 1;
+	}
+
+	function setLessonFilter(id: string) {
+		selectedLesson = id;
+		currentPage = 1;
+	}
+
+	function setCategoryFilter(cat: 'Semua' | VocabCategory) {
+		selectedCategory = cat;
+		currentPage = 1;
+	}
+
+	function toggleStarredFilter() {
+		onlyStarred = !onlyStarred;
+		currentPage = 1;
+	}
+
+	function resetAllFilters() {
+		query = '';
+		selectedLesson = 'all';
+		selectedCategory = 'Semua';
+		onlyStarred = false;
 		currentPage = 1;
 	}
 
@@ -85,7 +185,7 @@
 	<title>Daftar Kosakata · Arabisa</title>
 	<meta
 		name="description"
-		content="Cari dan pelajari seluruh kosakata bahasa Arab beserta artinya dalam bahasa Indonesia."
+		content="Cari dan pelajari seluruh kosakata bahasa Arab beserta bentuk jamak dan artinya dalam bahasa Indonesia."
 	/>
 </svelte:head>
 
@@ -117,8 +217,8 @@
 			type="search"
 			value={query}
 			oninput={(e) => onSearchInput(e.currentTarget.value)}
-			placeholder="Cari kata dalam bahasa Indonesia..."
-			aria-label="Cari kata dalam bahasa Indonesia"
+			placeholder="Cari kata Arab, jamak, atau arti Indonesia..."
+			aria-label="Cari kata dalam bahasa Indonesia atau Arab"
 			class="h-11 w-full rounded-xl border border-line bg-paper-raised pr-11 pl-10 text-sm text-ink placeholder:text-ink-faint transition-colors focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none"
 		/>
 		{#if query}
@@ -132,6 +232,86 @@
 			</button>
 		{/if}
 	</div>
+
+	<!-- Lesson Filter & Starred Bookmark Filter Row -->
+	<div class="mt-3 flex items-center gap-2">
+		<div class="relative min-w-0 flex-1">
+			<select
+				id="vocab-lesson-filter"
+				aria-label="Filter berdasarkan pelajaran"
+				value={selectedLesson}
+				onchange={(e) => setLessonFilter(e.currentTarget.value)}
+				class="h-11 w-full appearance-none rounded-xl border border-line bg-paper-raised pr-9 pl-3.5 text-xs font-semibold text-ink transition-colors focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none"
+			>
+				{#each lessonOptions as opt (opt.id)}
+					<option value={opt.id}>{opt.label}</option>
+				{/each}
+			</select>
+			<ChevronDown
+				size={16}
+				class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-ink-soft"
+			/>
+		</div>
+
+		<button
+			type="button"
+			onclick={toggleStarredFilter}
+			aria-pressed={onlyStarred}
+			class={[
+				'inline-flex h-11 shrink-0 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold tabular-nums transition-all active:scale-[0.97]',
+				onlyStarred
+					? 'bg-accent-wash text-accent-ink ring-1 ring-accent/40'
+					: 'border border-line bg-paper-raised text-ink-soft hover:bg-paper-sunk hover:text-ink'
+			]}
+		>
+			<Bookmark size={15} strokeWidth={2.2} fill={onlyStarred ? 'currentColor' : 'none'} />
+			<span>Disimpan ({starredCount})</span>
+		</button>
+	</div>
+
+	<!-- Category Filter Chips -->
+	<div
+		class="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1"
+		role="tablist"
+		aria-label="Filter kategori kata"
+	>
+		{#each allCategories as cat (cat)}
+			{@const active = selectedCategory === cat}
+			<button
+				type="button"
+				role="tab"
+				aria-selected={active}
+				onclick={() => setCategoryFilter(cat)}
+				class={[
+					'min-h-[36px] shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all active:scale-[0.96]',
+					active
+						? 'bg-ink text-paper'
+						: 'bg-paper-sunk text-ink-soft hover:text-ink'
+				]}
+			>
+				{cat}
+			</button>
+		{/each}
+	</div>
+
+	<!-- Practice Starred Deck Banner (when user has bookmarked words) -->
+	{#if starredCount > 0}
+		<div
+			class="mt-3 flex items-center justify-between gap-3 rounded-xl bg-accent-wash/80 px-3.5 py-2.5 text-xs"
+		>
+			<span class="font-medium text-ink">
+				Kamu menyimpan <strong class="font-semibold text-accent-ink tabular-nums">{starredCount} kosakata</strong>
+				untuk dihafal.
+			</span>
+			<a
+				href={resolve('/deck/[id]', { id: 'starred' })}
+				class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-ink px-2.5 py-1.5 font-semibold text-paper transition-transform active:scale-[0.96]"
+			>
+				<Layers size={13} />
+				<span>Latih Flashcard</span>
+			</a>
+		</div>
+	{/if}
 
 	<!-- Result Count & Page Status -->
 	<div class="mt-4 flex items-center justify-between text-xs text-ink-faint tabular-nums">
@@ -150,24 +330,43 @@
 	<!-- Word List -->
 	{#if paginatedWords.length === 0}
 		<div class="mt-6 rounded-2xl bg-paper-raised p-8 text-center shadow-card">
-			<p class="font-semibold text-ink">Kata "{query}" tidak ditemukan</p>
+			<p class="font-semibold text-ink">Tidak ada kosakata yang cocok</p>
 			<p class="mt-1 text-xs text-ink-faint">
-				Coba gunakan kata kunci bahasa Indonesia lainnya, misalnya "rumah", "guru", atau "baru".
+				{#if onlyStarred && starredCount === 0}
+					Kamu belum menandai kosakata favorit/sulit. Ketuk ikon markah pada daftar kata untuk menyimpannya.
+				{:else}
+					Coba gunakan kata kunci atau kombinasi filter pelajaran & kategori lainnya.
+				{/if}
 			</p>
+			{#if hasActiveFilters}
+				<button
+					type="button"
+					onclick={resetAllFilters}
+					class="mt-4 inline-flex min-h-[40px] items-center justify-center rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-paper transition-all hover:bg-ink/90 active:scale-[0.97]"
+				>
+					Atur ulang filter
+				</button>
+			{/if}
 		</div>
 	{:else}
 		<ul class="mt-2.5 divide-y divide-line overflow-hidden rounded-2xl bg-paper-raised shadow-card">
-			{#each paginatedWords as { card, deckTitle } (card.id)}
+			{#each paginatedWords as { card, shortDeckLabel, category } (card.id)}
 				{@const box = progress.box(card)}
 				{@const isMastered = box >= MASTERED_BOX}
 				{@const isLearning = !progress.isNew(card) && box < MASTERED_BOX}
-				<li class="flex items-center justify-between gap-4 px-4 py-3.5">
-					<div class="min-w-0 flex-1">
+				<li class="px-4 py-3.5">
+					<!-- Row 1: Meta Tags (Left) + Action Buttons (Right) -->
+					<div class="flex items-center justify-between gap-2">
 						<div class="flex flex-wrap items-center gap-1.5">
 							<span
 								class="rounded-md bg-paper-sunk px-2 py-0.5 text-[10px] font-semibold text-ink-faint"
 							>
-								{deckTitle}
+								{shortDeckLabel}
+							</span>
+							<span
+								class="rounded-md bg-paper-sunk/70 px-1.5 py-0.5 text-[10px] font-medium text-ink-soft"
+							>
+								{category}
 							</span>
 							{#if isMastered}
 								<span
@@ -183,16 +382,50 @@
 								</span>
 							{/if}
 						</div>
-						<p class="mt-1 font-semibold text-ink">{card.en}</p>
-						<p class="text-xs text-latin italic">{card.tr}</p>
+
+						<div class="flex shrink-0 items-center gap-1.5">
+							<SpeakerButton text={card.ar} size="sm" label="Dengarkan {card.en}" />
+							<BookmarkButton ar={card.ar} wordLabel={card.en} size="sm" />
+						</div>
 					</div>
 
-					<div class="flex shrink-0 items-center gap-3">
-						<span lang="ar" dir="rtl" class="text-3xl font-medium text-ink">
+					<!-- Row 2: Indonesian Meaning & Transliteration (Left) + Large Arabic Word (Right) -->
+					<div class="mt-1.5 flex items-center justify-between gap-4 h-20">
+						<div class="min-w-0 flex-1">
+							<p class="text-base leading-snug font-semibold text-ink">{card.en}</p>
+							<p class="mt-0.5 text-xs text-latin italic">{card.tr}</p>
+						</div>
+
+						<span lang="ar" dir="rtl" class="shrink-0 text-3xl font-medium text-ink">
 							{card.ar}
 						</span>
-						<SpeakerButton text={card.ar} size="sm" label="Dengarkan {card.en}" />
 					</div>
+
+					<!-- Row 3: Optional Plural (Jamak) Strip -->
+					{#if card.pluralAr}
+						<div class="mt-2.5 flex items-center justify-between gap-3 rounded-xl bg-paper-sunk/75 px-3 py-3">
+							<div class="flex items-center gap-2">
+								<span class="text-[10px] font-semibold tracking-wide text-ink-faint uppercase">
+									Bentuk Jamak
+								</span>
+								{#if card.pluralTr}
+									<span class="text-xs text-latin italic">{card.pluralTr}</span>
+								{/if}
+							</div>
+
+							<div class="flex items-center gap-2">
+								<span lang="ar" dir="rtl" class="text-xl font-medium text-ink">
+									{card.pluralAr}
+								</span>
+								<SpeakerButton
+									text={card.pluralAr}
+									size="xs"
+									label="Dengarkan bentuk jamak {card.pluralAr}"
+									class="bg-paper-raised"
+								/>
+							</div>
+						</div>
+					{/if}
 				</li>
 			{/each}
 		</ul>
