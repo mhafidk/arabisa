@@ -10,7 +10,7 @@ Ships as an Android app (Capacitor wrapper, `com.mhk.arabisa`) and as an install
 
 ## Users
 
-Indonesian Muslim adults teaching themselves Arabic from Madinah Book 1, without a teacher or class. They study alone on their phone in short sessions, such as a commute, a break, or after prayer, and need each session to pick up where the last one ended. They read Indonesian. Most are beginners who are still building confidence with harakat-marked Arabic script.
+Indonesian Muslim adults teaching themselves Arabic from Madinah Arabic Reader Books 1 and 2, without a teacher or class. They study alone on their phone in short sessions, such as a commute, a break, or after prayer, and need each session to pick up where the last one ended. They read Indonesian. Most are beginners who are still building confidence with harakat-marked Arabic script.
 
 ## Product Purpose
 
@@ -30,17 +30,17 @@ Arabisa teaches foundational Arabic grammar and vocabulary in step-by-step lesso
 
 ## Capabilities and Constraints
 
-- **Lessons (Materi):** 10 lessons covering Madinah Book 1 lessons 1 to 10. Each lesson includes grammar points with fully vowelled Arabic examples, transliteration, Indonesian translations, Q/A example dialogues, and vocabulary cards. Topics include Isim Isyarah (`هَذَا`, `ذَلِكَ`, `هَذِهِ`, `تِلْكَ`), Ma'rifah & Nakirah, Huruf Jar, Idhafah, Mubtada' & Khabar, Badal, Zharaf, Na'at & Man'ut, Isim Maushul (`الَّذِي`), and Dhamir Muttashil.
-- **Offline Audio Pronunciation:** 696 bundled studio-quality male Arabic neural audio clips (`ar-SA-HamedNeural`) covering every vocabulary word, plural form, core concept, example sentence, and quiz prompt, with `0.8x` and `1.0x` playback speed and a native Android TTS / Web Speech API fallback.
-- **Flashcards:** Leitner-box spaced repetition. Decks exist per lesson, per category, and as a custom **Kosakata Disimpan** deck built from user-bookmarked words. Back faces include singular and plural forms (*Mufrad & Jamak*) with audio playback.
-- **Latihan (practice):** 100 interactive questions (10 per lesson) combining multiple-choice questions, *Tebak Harakat* (choosing the right case ending), and *Susun Kata* (assembling Arabic word tiles right-to-left), plus an automatic **Ulangi Kesalahan** remedial mode for missed questions.
-- **Kosakata (vocabulary):** a searchable dictionary covering singular Arabic, plural Arabic (*Jamak*), transliteration, and Indonesian meaning, with filters per lesson, word category, and bookmarked status.
+- **Lessons (Materi):** 23 lessons across two books: Madinah Arabic Reader 1 (10 lessons) and Madinah Arabic Reader 2 (13 lessons), organized with a `Jilid 1` / `Jilid 2` switcher. Each lesson includes grammar points with fully vowelled Arabic examples, transliteration, Indonesian translations, Q/A example dialogues, and vocabulary cards. Topics span Isim Isyarah, Ma'rifah & Nakirah, Huruf Jar, Idhafah, Mubtada' & Khabar, Badal, Zharaf, Na'at & Man'ut, Isim Maushul, plural pronouns and verbs, rational vs. irrational plurals, duals (Mutsanna), numbers 1 to 10, and diptotes (Mamnu' Minash-Sharf).
+- **Offline Audio Pronunciation:** 986 bundled studio-quality male Arabic neural audio clips (`ar-SA-HamedNeural`) covering every vocabulary word, plural form, core concept, example sentence, and quiz prompt, with `0.8x` and `1.0x` playback speed and a native Android TTS / Web Speech API fallback.
+- **Flashcards:** Leitner-box spaced repetition. Decks exist per lesson (grouped by `Jilid 1` and `Jilid 2`), per category, and as a custom **Kosakata Disimpan** deck built from user-bookmarked words. Back faces include singular and plural forms (*Mufrad & Jamak*) with audio playback.
+- **Latihan (practice):** 230 interactive questions (10 per lesson across Books 1 and 2) combining multiple-choice questions, *Tebak Harakat* (choosing the right case ending), and *Susun Kata* (assembling Arabic word tiles right-to-left), plus per-book drill modes and an automatic **Ulangi Kesalahan** remedial mode for missed questions.
+- **Kosakata (vocabulary):** a searchable dictionary covering singular Arabic, plural Arabic (*Jamak*), transliteration, and Indonesian meaning, with custom grouped filters per book/lesson, word category, and bookmarked status.
 - **Settings and info:** light/dark theme switch, speech speed toggle (`0.8x` / `1.0x`), an About & FAQ page (Tentang), and a privacy policy page (Privasi).
 - **Tech:** SvelteKit with the static adapter, Svelte 5, Tailwind v4, Capacitor 8 (Android), and a service worker for offline use. Fonts and compressed MP3 audio clips are bundled locally. State is stored in `localStorage` on the device.
 - **Terminology:** the UI is in Indonesian (`lang="id"`). Routes and labels use Indonesian terms: Materi, Latihan, Kosakata, Dek/Flashcard, Tentang, Privasi, Dikuasai.
 - **Arabic text:** must always render right-to-left with full harakat. Diacritics must stay legible at every size where Arabic appears.
-- **Scope direction:** grow to cover the remaining lessons of Madinah Book 1, and possibly Books 2 and 3. Stay offline, ad-free, and account-free while doing so.
-- **Open:** whether Books 2 and 3 will be added, and when, is undecided.
+- **Scope direction:** grow to cover later books in the Madinah Arabic Reader series (Book 3 onward) while staying offline, ad-free, and account-free.
+- **Open:** when Book 3 and subsequent books will be added is undecided.
 
 ## Brand Commitments
 
@@ -51,8 +51,8 @@ Arabisa teaches foundational Arabic grammar and vocabulary in step-by-step lesso
 
 ## Evidence on Hand
 
-- Curriculum source notes: `docs/Madina Arabic Reader 1.md`.
-- Lesson, deck, exercise, and audio manifest content: `src/lib/data/lessons.ts`, `decks.ts`, `exercises.ts`, `audio-manifest.ts`.
+- Curriculum source notes: `docs/materials/Madina Arabic Reader 1.md` and `docs/materials/Madina_Arabic_Reader_2.md`.
+- Lesson, deck, exercise, and audio manifest content: `src/lib/data/books.ts`, `lessons.ts`, `lessons-book2.ts`, `decks.ts`, `exercises.ts`, `exercises-book2.ts`, `audio-manifest.ts`.
 - Play Store listing copy and data-safety guidance: `docs/playstore/store-listing-id.md`.
 - Store assets: `docs/playstore/icon-512-playstore.png`, `feature-graphic-1024x500.png`, `screenshots/` (phone, 7-inch, 10-inch).
 - Privacy policy: `docs/PRIVACY_POLICY.md`, `static/privacy-policy.html`, `src/routes/privasi/+page.svelte`.
@@ -61,7 +61,7 @@ Arabisa teaches foundational Arabic grammar and vocabulary in step-by-step lesso
 ## Product Principles
 
 1. **Self-study first.** Every screen should make sense to someone learning alone, with no teacher to ask. Explain fully, in Indonesian.
-2. **Faithful to the source.** Follow the Madinah Book 1 sequence and content. Accuracy of the Arabic, including harakat, outranks convenience.
+2. **Faithful to the source.** Follow the Madinah Arabic Reader sequence and content. Accuracy of the Arabic, including harakat, outranks convenience.
 3. **Respect the learner's time and trust.** No ads, no accounts, no tracking, no network dependency.
 4. **Short sessions, durable progress.** A learner should be able to resume instantly and see what they have mastered.
 5. **Arabic is the hero content.** Arabic script is what the learner came for, so give it the space and legibility it needs.

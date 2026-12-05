@@ -1,6 +1,6 @@
 # Arabisa (عَرَبِيْسَا)
 
-Aplikasi belajar kaidah tata bahasa Arab, kosakata, flashcard hafalan (metode Leitner), dan latihan soal interaktif secara **100% offline**, berbasis kurikulum _Madinah Arabic Book 1_ (_Durūs al-Lughah al-ʿArabiyyah_) karya Dr. V. Abdur Rahim.
+Aplikasi belajar kaidah tata bahasa Arab, kosakata, flashcard hafalan (metode Leitner), dan latihan soal interaktif secara **100% offline**, berbasis kurikulum _Madinah Arabic Reader_ Jilid 1 dan 2 (_Durūs al-Lughah al-ʿArabiyyah_) karya Dr. V. Abdur Rahim.
 
 Arabisa membantu pembelajar mandiri di Indonesia memahami bahasa Arab dasar langkah demi langkah tanpa perlu guru pendamping, tanpa iklan, dan tanpa perlu membuat akun.
 
@@ -8,23 +8,23 @@ Arabisa membantu pembelajar mandiri di Indonesia memahami bahasa Arab dasar lang
 
 ## Fitur Utama
 
-- **Materi kurikulum bertahap (Pelajaran 1 sampai 10)**
-  - Pembahasan kaidah tata bahasa Arab dasar yang dijelaskan dalam bahasa Indonesia.
+- **Materi kurikulum bertahap (23 pelajaran: Jilid 1 & Jilid 2)**
+  - Pembahasan kaidah tata bahasa Arab dasar yang dijelaskan dalam bahasa Indonesia, tersusun rapi dalam tab `Jilid 1` (10 pelajaran) dan `Jilid 2` (13 pelajaran).
   - Teks Arab berharakat lengkap dengan transliterasi Latin dan terjemahan langsung.
   - Contoh kalimat kontekstual dan dialog tanya-jawab pada setiap pelajaran.
 
 - **Pelafalan audio bahasa Arab offline**
-  - Dilengkapi 696 rekaman suara pria bahasa Arab (_ar-SA-HamedNeural_) untuk setiap kosakata, bentuk jamak, konsep utama, dan contoh kalimat.
+  - Dilengkapi 986 rekaman suara pria bahasa Arab (_ar-SA-HamedNeural_) untuk setiap kosakata, bentuk jamak, konsep utama, dan contoh kalimat.
   - Pilihan kecepatan bicara `0.8x` (lambat untuk pemula) dan `1.0x` (normal), berjalan 100% offline dengan fallback ke engine TTS bawaan perangkat.
 
 - **Flashcard hafalan (sistem Leitner) & kosakata disimpan**
-  - Dek hafalan kosakata per pelajaran dan per kategori tematik.
+  - Dek hafalan kosakata per pelajaran (dikelompokkan per jilid) dan per kategori tematik.
   - Menggunakan pengulangan berjarak berbasis kotak Leitner (Box 1 sampai 5). Kosakata dinyatakan **Dikuasai** setelah berhasil diingat berulang kali.
   - Fitur markah (_bookmark_) untuk menyimpan kata-kata sulit ke dalam dek khusus **Kosakata Disimpan**.
 
 - **Latihan soal interaktif (pilihan ganda, susun kata, & tebak harakat)**
-  - 100 soal latihan (10 soal per pelajaran) yang mencakup pilihan ganda, menyusun potongan kata bahasa Arab menjadi kalimat (_Susun Kata_), dan memilih harakat akhir (_Tebak Harakat_).
-  - Pilihan jawaban dan susunan kata diacak otomatis pada setiap sesi.
+  - 230 soal latihan (10 soal per pelajaran) yang mencakup pilihan ganda, menyusun potongan kata bahasa Arab menjadi kalimat (_Susun Kata_), dan memilih harakat akhir (_Tebak Harakat_).
+  - Pilihan jawaban dan susunan kata diacak otomatis pada setiap sesi, lengkap dengan filter per jilid atau per pelajaran.
   - Fitur **Ulangi Kesalahan** yang menyimpan soal-soal yang pernah dijawab salah agar dapat dilatih kembali.
 
 - **Kamus kosakata dengan pasangan tunggal & jamak (_Mufrad & Jamak_)**
@@ -82,7 +82,7 @@ learn-arabic-app/
 │   ├── service-worker/    # Service worker offline cache
 │   └── app.html           # Template root HTML
 ├── static/
-│   └── audio/ar/          # 696 file MP3 pelafalan bahasa Arab terkompresi
+│   └── audio/ar/          # 986 file MP3 pelafalan bahasa Arab terkompresi
 └── capacitor.config.ts    # Konfigurasi Capacitor Android
 ```
 
@@ -163,4 +163,4 @@ File output berada di `android/app/build/outputs/apk/release/` atau `android/app
 
 ## Lisensi & Rujukan Kurikulum
 
-Proyek ini dikembangkan secara independen sebagai sarana belajar bahasa Arab. Materi tata bahasa dan kosakata disusun berdasarkan buku _Durūs al-Lughah al-ʿArabiyyah li-Ghayr an-Nāṭiqīna bihā_ (_Madinah Arabic Book 1_) karya Dr. V. Abdur Rahim.
+Proyek ini dikembangkan secara independen sebagai sarana belajar bahasa Arab. Materi tata bahasa dan kosakata disusun berdasarkan buku _Durūs al-Lughah al-ʿArabiyyah li-Ghayr an-Nāṭiqīna bihā_ (_Madinah Arabic Reader_ Jilid 1 dan 2) karya Dr. V. Abdur Rahim.

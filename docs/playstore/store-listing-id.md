@@ -46,21 +46,21 @@ _(77 karakter)_
 ```text
 Arabisa membantu kamu mempelajari dasar-dasar bahasa Arab secara bertahap dalam bahasa Indonesia langsung dari ponsel, tanpa iklan, tanpa perlu membuat akun, dan 100% dapat digunakan secara offline.
 
-Materi pembelajaran di dalam Arabisa disusun dan diadaptasi dari buku pertama seri "Madinah Arabic Book" (Durūs al-Lughah al-ʿArabiyyah li-Ghayr an-Nāṭiqīna bihā) karya Dr. V. Abdur Rahim, mantan Profesor Bahasa Arab di Universitas Islam Madinah.
+Materi pembelajaran di dalam Arabisa disusun dan diadaptasi dari Jilid 1 dan Jilid 2 seri "Madinah Arabic Reader" (Durūs al-Lughah al-ʿArabiyyah li-Ghayr an-Nāṭiqīna bihā) karya Dr. V. Abdur Rahim, mantan Profesor Bahasa Arab di Universitas Islam Madinah.
 
 Fitur utama Arabisa:
 
-• Materi kaidah & percakapan bertahap (Pelajaran 1 sampai 10)
-Pelajari struktur kalimat bahasa Arab dari dasar (Isim Isyarah, Ma'rifah & Nakirah, Huruf Jar, Idhafah, Mubtada' & Khabar, Na'at & Man'ut, Badal, hingga Dhamir Muttashil dan percakapan sehari-hari) dengan penjelasan bahasa Indonesia, teks Arab berharakat lengkap, dan transliterasi Latin.
+• Materi kaidah & percakapan bertahap (23 pelajaran: Jilid 1 & 2)
+Pelajari struktur kalimat bahasa Arab dari dasar (Isim Isyarah, Ma'rifah & Nakirah, Huruf Jar, Idhafah, Mubtada' & Khabar, Na'at & Man'ut, Dhamir, Jamak Berakal & Tak Berakal, Mutsanna, Bilangan 1 sampai 10, hingga Mamnu' Minash-Sharf) dengan penjelasan bahasa Indonesia, teks Arab berharakat lengkap, dan transliterasi Latin.
 
 • Audio pelafalan bahasa Arab offline
-Dengarkan pelafalan setiap kosakata, bentuk jamak, konsep utama, dan contoh kalimat dalam suara pria bahasa Arab dengan pilihan kecepatan 0.8x (lambat untuk pemula) atau 1.0x (normal) tanpa butuh koneksi internet.
+Dengarkan pelafalan 986 kosakata, bentuk jamak, konsep utama, dan contoh kalimat dalam suara pria bahasa Arab dengan pilihan kecepatan 0.8x (lambat untuk pemula) atau 1.0x (normal) tanpa butuh koneksi internet.
 
 • Flashcard hafalan dengan metode Leitner
 Hafalkan kosakata bahasa Arab menggunakan sistem pengulangan berjarak (Leitner Box). Kartu yang belum kamu hafal muncul lebih sering hingga tercapai status Dikuasai. Kamu juga bisa menandai kata-kata sulit ke dalam dek khusus Kosakata Disimpan.
 
 • Latihan soal pilihan ganda, susun kata, dan tebak harakat
-Uji pemahamanmu lewat 100 soal latihan yang mencakup pilihan ganda, menyusun potongan kata bahasa Arab menjadi kalimat, dan memilih harakat akhir (i'rab) yang tepat. Soal yang pernah dijawab salah tersimpan otomatis agar bisa kamu latih ulang.
+Uji pemahamanmu lewat 230 soal latihan yang mencakup pilihan ganda, menyusun potongan kata bahasa Arab menjadi kalimat, dan memilih harakat akhir (i'rab) yang tepat. Soal yang pernah dijawab salah tersimpan otomatis agar bisa kamu latih ulang.
 
 • Kamus kosakata lengkap dengan bentuk jamak (Mufrad & Jamak)
 Cari kosakata berdasarkan kata Arab, bentuk jamak, transliterasi Latin, atau arti bahasa Indonesia, dilengkapi filter per pelajaran dan kategori kata.
