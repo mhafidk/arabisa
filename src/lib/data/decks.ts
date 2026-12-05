@@ -1,3 +1,5 @@
+import type { BookId } from './books.ts';
+
 export interface Card {
 	/** Stable id, used as the key for saved progress. Never reuse or rename. */
 	id: string;
@@ -159,7 +161,43 @@ export const PLURAL_MAP: Record<string, { ar: string; tr: string }> = {
 	'أَخٌ': { ar: 'إِخْوَةٌ', tr: 'ikhwatu-n' },
 	'أَخ': { ar: 'إِخْوَةٌ', tr: 'ikhwatu-n' },
 	'جَدّ': { ar: 'أَجْدَادٌ', tr: 'ajdādu-n' },
-	'جَدَّة': { ar: 'جَدَّاتٌ', tr: 'jaddātu-n' }
+	'جَدَّة': { ar: 'جَدَّاتٌ', tr: 'jaddātu-n' },
+
+	// Book 2 — Plurals
+	'حَاجٌّ': { ar: 'حُجَّاجٌ', tr: 'ḥujjājun' },
+	'ضَيْفٌ': { ar: 'ضُيُوفٌ', tr: 'ḍuyūfun' },
+	'شَيْخٌ': { ar: 'شُيُوخٌ', tr: 'shuyūkhun' },
+	'عَالِمٌ': { ar: 'عُلَمَاءُ', tr: 'ʿulamāʾu' },
+	'امْرَأَةٌ': { ar: 'نِسَاءٌ', tr: 'nisāʾun' },
+	'قَوِيٌّ': { ar: 'أَقْوِيَاءُ', tr: 'aqwiyāʾu' },
+	'ضَعِيفٌ': { ar: 'ضِعَافٌ', tr: 'ḍiʿāfun' },
+	'حَقْلٌ': { ar: 'حُقُولٌ', tr: 'ḥuqūlun' },
+	'كُلِّيَّةٌ': { ar: 'كُلِّيَّاتٌ', tr: 'kulliyyātun' },
+	'حَفِيدٌ': { ar: 'حَفَدَةٌ', tr: 'ḥafadatun' },
+	'نَصْرَانِيٌّ': { ar: 'نَصَارَى', tr: 'naṣārā' },
+	'نَهْرٌ': { ar: 'أَنْهَارٌ', tr: 'anhārun' },
+	'بَحْرٌ': { ar: 'بِحَارٌ', tr: 'biḥārun' },
+	'فُنْدُقٌ': { ar: 'فَنَادِقُ', tr: 'fanādiqu' },
+	'طَائِرَةٌ': { ar: 'طَائِرَاتٌ', tr: 'ṭāʾirātun' },
+	'دَفْتَرٌ': { ar: 'دَفَاتِرُ', tr: 'dafātiru' },
+	'الشَّرِكَةُ': { ar: 'شَرِكَاتٌ', tr: 'sharikātun' },
+	'الْعَجَلَةُ': { ar: 'عَجَلَاتٌ', tr: 'ʿajalātun' },
+	'الْمِسْطَرَةُ': { ar: 'مَسَاطِرُ', tr: 'masāṭiru' },
+	'الرِّيَالُ': { ar: 'رِيَالَاتٌ', tr: 'riyālātun' },
+	'الْحَيُّ': { ar: 'أَحْيَاءٌ', tr: 'aḥyāʾun' },
+	'الرَّكْعَةُ': { ar: 'رَكَعَاتٌ', tr: 'rakaʿātun' },
+	'الْقِرْشُ': { ar: 'قُرُوشٌ', tr: 'qurūshun' },
+	'الْحَافِلَةُ': { ar: 'حَافِلَاتٌ', tr: 'ḥāfilātun' },
+	'الرَّاكِبُ': { ar: 'رُكَّابٌ', tr: 'rukkābun' },
+	'السُّؤَالُ': { ar: 'أَسْئِلَةٌ', tr: 'asʾilatun' },
+	'الْجَيْبُ': { ar: 'جُيُوبٌ', tr: 'juyūbun' },
+	'الْبَلَدُ': { ar: 'بِلَادٌ', tr: 'bilādun' },
+	'الْمَجَلَّةُ': { ar: 'مَجَلَّاتٌ', tr: 'majallātun' },
+	'الْحَرْفُ': { ar: 'حُرُوفٌ', tr: 'ḥurūfun' },
+	'الْكَلِمَةُ': { ar: 'كَلِمَاتٌ', tr: 'kalimātun' },
+	'اللَّوْنُ': { ar: 'أَلْوَانٌ', tr: 'alwānun' },
+	'فِنْجَانٌ': { ar: 'فَنَاجِينُ', tr: 'fanājīnu' },
+	'دَقِيقَةٌ': { ar: 'دَقَائِقُ', tr: 'daqāʾiqu' }
 };
 
 export type DeckGroup = 'lesson' | 'topic';
@@ -167,6 +205,7 @@ export type DeckGroup = 'lesson' | 'topic';
 export interface Deck {
 	id: string;
 	group: DeckGroup;
+	bookId?: BookId;
 	title: string;
 	titleAr: string;
 	description: string;
@@ -179,10 +218,12 @@ const deck = (
 	title: string,
 	titleAr: string,
 	description: string,
-	cards: [ar: string, tr: string, en: string][]
+	cards: [ar: string, tr: string, en: string][],
+	bookId?: BookId
 ): Deck => ({
 	id,
 	group,
+	bookId: bookId ?? (group === 'lesson' ? (id.startsWith('b2-') ? 'book-2' : 'book-1') : undefined),
 	title,
 	titleAr,
 	description,
@@ -472,6 +513,263 @@ export const decks: Deck[] = [
 			['ذَهَبْتَ', 'dhahabta', 'kamu (lk) telah pergi'],
 			['ذَهَبْتُ', 'dhahabtu', 'aku telah pergi'],
 			['مَا', 'mā', 'tidak / bukan (partikel negasi)']
+		]
+	),
+
+	// --- Dek per Pelajaran (Madinah Arabic Book 2) ---
+	deck(
+		'b2-lesson-1',
+		'lesson',
+		'Pelajaran 1: فِيهِ / فِيهَا & Objek Langsung',
+		'الدَّرْسُ ١',
+		'Ungkapan "di dalamnya" (فِيهِ / فِيهَا) dan kata kerja أُحِبُّ / تُحِبُّ',
+		[
+			['فِيهِ', 'fīhi', 'di dalamnya (mudzakkar)'],
+			['فِيهَا', 'fīhā', 'di dalamnya (muannats)'],
+			['أُحِبُّ', 'uḥibbu', 'aku mencintai / menyukai'],
+			['تُحِبُّ', 'tuḥibbu', 'kamu mencintai / menyukai (lk.)'],
+			['أَحَدٌ', 'aḥadun', 'seseorang / siapa pun'],
+			['النَّبِيُّ', 'an-nabiyyu', 'Nabi']
+		]
+	),
+	deck(
+		'b2-lesson-2',
+		'lesson',
+		'Pelajaran 2: أَنْتِ / ـكِ & الَّتِي',
+		'الدَّرْسُ ٢',
+		'Kata ganti kamu (pr.), kata sambung الَّتِي, sapaan, dan keluarga',
+		[
+			['أَنْتِ', 'anti', 'kamu (perempuan tunggal)'],
+			['الَّتِي', 'allatī', 'yang (muannats tunggal)'],
+			['كَيْفَ حَالُكِ؟', 'kayfa ḥāluki?', 'Bagaimana kabarmu? (pr.)'],
+			['أَنَا بِخَيْرٍ', 'anā bi-khayrin', 'Aku baik-baik saja'],
+			['الْعَمَّةُ', 'al-ʿammatu', 'bibi (saudari ayah)'],
+			['الْخَالَةُ', 'al-khālatu', 'bibi (saudari ibu)'],
+			['الْفَتَاةُ', 'al-fatātu', 'pemudi / gadis'],
+			['الْمُفَتِّشُ', 'al-mufattishu', 'pengawas / inspektur'],
+			['يَا سَيِّدِي', 'yā sayyidī', 'Wahai Tuan!'],
+			['يَا سَيِّدَتِي', 'yā sayyidatī', 'Wahai Nyonya!'],
+			['مُسْتَشْفَى الْوِلَادَةِ', 'mustashfā l-wilādati', 'rumah sakit bersalin'],
+			['الْمَدْرَسَةُ الْمُتَوَسِّطَةُ', 'al-madrasatu l-mutawassiṭatu', 'sekolah menengah pertama (SMP)'],
+			['الشَّجَرَةُ', 'ash-shajaratu', 'pohon'],
+			['بَعْدَ', 'baʿda', 'setelah / sesudah'],
+			['سُورِيَا', 'sūriyā', 'Suriah'],
+			['مَالِيزِيَا', 'mālīziyā', 'Malaysia']
+		]
+	),
+	deck(
+		'b2-lesson-3',
+		'lesson',
+		'Pelajaran 3: Jamak, هَؤُلَاءِ & هُمْ / هُنَّ',
+		'الدَّرْسُ ٣',
+		'Kata tunjuk & kata ganti jamak manusia serta kosakata berjamak salim & taksir',
+		[
+			['هَؤُلَاءِ', 'hāʾulāʾi', 'ini (jamak manusia)'],
+			['أُولَئِكَ', 'ulāʾika', 'itu (jamak manusia)'],
+			['هُمْ', 'hum', 'mereka / milik mereka (lk.)'],
+			['هُنَّ', 'hunna', 'mereka / milik mereka (pr.)'],
+			['بَعْضُ', 'baʿḍu', 'sebagian'],
+			['حَاجٌّ', 'ḥājjun', 'jamaah haji'],
+			['ضَيْفٌ', 'ḍayfun', 'tamu'],
+			['شَيْخٌ', 'shaykhun', 'orang tua / syekh'],
+			['عَالِمٌ', 'ʿālimun', 'ulama / ilmuwan'],
+			['امْرَأَةٌ', 'imraʾatun', 'wanita / perempuan'],
+			['قَوِيٌّ', 'qawiyyun', 'kuat'],
+			['ضَعِيفٌ', 'ḍaʿīfun', 'lemah'],
+			['الْمَطْعَمُ', 'al-maṭʿamu', 'restoran / rumah makan'],
+			['حَقْلٌ', 'ḥaqlun', 'ladang / sawah'],
+			['قَرْيَةٌ', 'qaryatun', 'desa / kampung'],
+			['النَّاسُ', 'an-nāsu', 'manusia / orang-orang']
+		]
+	),
+	deck(
+		'b2-lesson-4',
+		'lesson',
+		'Pelajaran 4: أَنْتُمْ, نَحْنُ & أَيُّ',
+		'الدَّرْسُ ٤',
+		'Kata ganti kalian (lk.), kami, kata tanya أَيُّ, fakultas, dan ungkapan sapaan',
+		[
+			['أَنْتُمْ', 'antum', 'kalian (laki-laki)'],
+			['نَحْنُ', 'naḥnu', 'kami / kita'],
+			['أَيُّ', 'ayyu', 'yang mana'],
+			['أَهْلاً وَسَهْلاً وَمَرْحَبًا', 'ahlan wa sahlan wa marḥaban', 'Selamat datang!'],
+			['شَفَاهُ اللَّهُ', 'shafāhu llāhu', 'Semoga Allah menyembuhkannya!'],
+			['الْمَطَارُ', 'al-maṭāru', 'bandara'],
+			['كُلِّيَّةٌ', 'kulliyyatun', 'fakultas'],
+			['كُلِّيَّةُ الطِّبِّ', 'kulliyyatu ṭ-ṭibbi', 'Fakultas Kedokteran'],
+			['كُلِّيَّةُ الْهَنْدَسَةِ', 'kulliyyatu l-handasati', 'Fakultas Teknik'],
+			['كُلِّيَّةُ الشَّرِيعَةِ', 'kulliyyatu sh-sharīʿati', 'Fakultas Syariah'],
+			['كُلِّيَّةُ التِّجَارَةِ', 'kulliyyatu t-tijārati', 'Fakultas Ekonomi / Perdagangan'],
+			['حَفِيدٌ', 'ḥafīdun', 'cucu laki-laki'],
+			['نَصْرَانِيٌّ', 'naṣrāniyyun', 'orang Nasrani / Kristen'],
+			['الدِّينُ', 'ad-dīnu', 'agama'],
+			['الرَّبُّ', 'ar-rabbu', 'Tuhan / Rabb'],
+			['الدُّسْتُورُ', 'ad-dustūru', 'konstitusi / undang-undang dasar'],
+			['الْقِبْلَةُ', 'al-qiblatu', 'kiblat'],
+			['الْمَحْكَمَةُ', 'al-maḥkamatu', 'pengadilan'],
+			['يَوْمُ السَّبْتِ', 'yawmu s-sabti', 'hari Sabtu'],
+			['شَهْرُ رَجَبٍ', 'shahru rajabin', 'bulan Rajab']
+		]
+	),
+	deck(
+		'b2-lesson-5',
+		'lesson',
+		'Pelajaran 5: أَنْتُنَّ & قَبْلَ / بَعْدَ',
+		'الدَّرْسُ ٥',
+		'Kata ganti kalian (pr.), keterangan waktu sebelum/sesudah, dan kosakata ibadah',
+		[
+			['أَنْتُنَّ', 'antunna', 'kalian (perempuan)'],
+			['مَتَى', 'matā', 'kapan'],
+			['قَبْلَ', 'qabla', 'sebelum'],
+			['رَجَعَ', 'rajaʿa', 'dia (lk.) kembali / pulang'],
+			['الْأُسْبُوعُ', 'al-usbūʿu', 'pekan / minggu'],
+			['الشَّهْرُ', 'ash-shahru', 'bulan'],
+			['الِاخْتِبَارُ', 'al-ikhtibāru', 'ujian / tes'],
+			['الْأَذَانُ', 'al-adhānu', 'adzan'],
+			['الصَّلَاةُ', 'aṣ-ṣalātu', 'shalat']
+		]
+	),
+	deck(
+		'b2-lesson-6',
+		'lesson',
+		'Pelajaran 6: Jamak Tak Berakal',
+		'الدَّرْسُ ٦',
+		'Kosakata alam, perjalanan, dan benda dengan bentuk jamak tak berakal',
+		[
+			['نَهْرٌ', 'nahrun', 'sungai'],
+			['بَحْرٌ', 'baḥrun', 'laut'],
+			['فُنْدُقٌ', 'funduqun', 'hotel'],
+			['طَائِرَةٌ', 'ṭāʾiratun', 'pesawat terbang'],
+			['دَفْتَرٌ', 'daftarun', 'buku tulis / catatan']
+		]
+	),
+	deck(
+		'b2-lesson-7',
+		'lesson',
+		'Pelajaran 7: Latihan Jamak Tak Berakal',
+		'الدَّرْسُ ٧',
+		'Kosakata perusahaan, harga, dan sifat untuk memantapkan jamak tak berakal',
+		[
+			['الشَّرِكَةُ', 'ash-sharikatu', 'perusahaan'],
+			['مُدِيرُ الشَّرِكَةِ', 'mudīru sh-sharikati', 'direktur perusahaan'],
+			['رَخِيصٌ', 'rakhīṣun', 'murah'],
+			['يَابَانِيَّةٌ', 'yābāniyyatun', 'buatan Jepang / orang Jepang (pr.)']
+		]
+	),
+	deck(
+		'b2-lesson-8',
+		'lesson',
+		'Pelajaran 8: Mutsanna & كَمْ',
+		'الدَّرْسُ ٨',
+		'Kata tunjuk & kata ganti ganda (mutsanna), kata tanya كَمْ, dan benda sehari-hari',
+		[
+			['كَمْ', 'kam', 'berapa?'],
+			['هَذَانِ', 'hādhāni', 'dua ini (mudzakkar)'],
+			['هَاتَانِ', 'hātāni', 'dua ini (muannats)'],
+			['هُمَا', 'humā', 'mereka berdua (lk. & pr.)'],
+			['الْعَجَلَةُ', 'al-ʿajalatu', 'roda'],
+			['الْعِيدُ', 'al-ʿīdu', 'hari raya / Idul'],
+			['السَّنَةُ', 'as-sanatu', 'tahun'],
+			['الْمِسْطَرَةُ', 'al-misṭaratu', 'penggaris'],
+			['الرِّيَالُ', 'ar-riyālu', 'riyal (mata uang)'],
+			['الْحَيُّ', 'al-ḥayyu', 'distrik / kawasan kota'],
+			['الرَّكْعَةُ', 'ar-rakʿatu', 'rakaat shalat']
+		]
+	),
+	deck(
+		'b2-lesson-9',
+		'lesson',
+		'Pelajaran 9: Bilangan 3-10 (Mudzakkar)',
+		'الدَّرْسُ ٩',
+		'Bilangan 3 sampai 10 untuk benda mudzakkar serta kosakata transportasi dan belanja',
+		[
+			['ثَلَاثَةٌ', 'thalāthatun', 'tiga (untuk mudzakkar)'],
+			['أَرْبَعَةٌ', 'arbaʿatun', 'empat (untuk mudzakkar)'],
+			['خَمْسَةٌ', 'khamsatun', 'lima (untuk mudzakkar)'],
+			['سِتَّةٌ', 'sittatun', 'enam (untuk mudzakkar)'],
+			['سَبْعَةٌ', 'sabʿatun', 'tujuh (untuk mudzakkar)'],
+			['ثَمَانِيَةٌ', 'thamāniyatun', 'delapan (untuk mudzakkar)'],
+			['تِسْعَةٌ', 'tisʿatun', 'sembilan (untuk mudzakkar)'],
+			['عَشَرَةٌ', 'ʿasharatun', 'sepuluh (untuk mudzakkar)'],
+			['الثَّمَنُ', 'ath-thamanu', 'harga'],
+			['النِّصْفُ', 'an-niṣfu', 'setengah'],
+			['الْقِرْشُ', 'al-qirshu', 'qirsy (sepersepuluh riyal)'],
+			['الْحَافِلَةُ', 'al-ḥāfilatu', 'bus'],
+			['الرَّاكِبُ', 'ar-rākibu', 'penumpang'],
+			['السُّؤَالُ', 'as-suʾālu', 'pertanyaan'],
+			['الْجَيْبُ', 'al-jaybu', 'saku / kantong'],
+			['الْبَلَدُ', 'al-baladu', 'negara / negeri'],
+			['مُخْتَلِفٌ', 'mukhtalifun', 'berbeda-beda'],
+			['شُكْرًا', 'shukran', 'terima kasih']
+		]
+	),
+	deck(
+		'b2-lesson-10',
+		'lesson',
+		'Pelajaran 10: Bilangan 3-10 (Muannats)',
+		'الدَّرْسُ ١٠',
+		'Kosakata bahasa, ruangan, dan nama negara untuk latihan bilangan muannats',
+		[
+			['الْمَجَلَّةُ', 'al-majallatu', 'majalah'],
+			['الْحَرْفُ', 'al-ḥarfu', 'huruf abjad'],
+			['الْكَلِمَةُ', 'al-kalimatu', 'kata'],
+			['غُرْفَةٌ', 'ghurfatun', 'kamar / ruangan'],
+			['إِنْدُونِيسِيَا', 'indūnīsiyā', 'Indonesia']
+		]
+	),
+	deck(
+		'b2-lesson-11',
+		'lesson',
+		'Pelajaran 11: Sekolahku (مَدْرَسَتِي)',
+		'الدَّرْسُ ١١',
+		'Kosakata benua, negara, warna, dan ungkapan dari bacaan مَدْرَسَتِي',
+		[
+			['ذَاكَ', 'dhāka', 'itu (sama dengan ذَلِكَ)'],
+			['وَاسِعٌ', 'wāsiʿun', 'luas / lapang'],
+			['اللَّوْنُ', 'al-lawnu', 'warna'],
+			['الْقَارَّةُ', 'al-qārratu', 'benua'],
+			['آسِيَا', 'āsiyā', 'Asia'],
+			['إِفْرِيقِيَا', 'ifrīqiyā', 'Afrika'],
+			['أُورُبَّا', 'ūrūbbā', 'Eropa'],
+			['رُوسِيَا', 'rūsiyā', 'Rusia'],
+			['غَانَا', 'ghānā', 'Ghana'],
+			['نَيْجِيرِيَا', 'nayjīriyā', 'Nigeria'],
+			['نُحِبُّ', 'nuḥibbu', 'kami mencintai'],
+			['نُحِبُّهُ', 'nuḥibbuhu', 'kami mencintainya (lk.)']
+		]
+	),
+	deck(
+		'b2-lesson-12',
+		'lesson',
+		'Pelajaran 12: Mamnu‘ Minash-Sharf & Warna',
+		'الدَّرْسُ ١٢',
+		'Warna-warna dasar, kata kerja قَالَ / قَالَتْ, dan kata tanpa tanwin',
+		[
+			['أَحْمَرُ', 'aḥmaru', 'merah'],
+			['أَزْرَقُ', 'azraqu', 'biru'],
+			['أَخْضَرُ', 'akhḍaru', 'hijau'],
+			['أَصْفَرُ', 'aṣfaru', 'kuning'],
+			['أَبْيَضُ', 'abyaḍu', 'putih'],
+			['أَسْوَدُ', 'aswadu', 'hitam'],
+			['قَالَ', 'qāla', 'dia (lk.) berkata'],
+			['قَالَتْ', 'qālat', 'dia (pr.) berkata'],
+			['فِنْجَانٌ', 'finjānun', 'cangkir'],
+			['دَقِيقَةٌ', 'daqīqatun', 'menit'],
+			['بَغْدَادُ', 'baghdādu', 'Baghdad'],
+			['جُدَّةُ', 'juddatu', 'Jeddah']
+		]
+	),
+	deck(
+		'b2-lesson-13',
+		'lesson',
+		'Pelajaran 13: Majrur Mamnu‘ Minash-Sharf',
+		'الدَّرْسُ ١٣',
+		'Nama kota mamnu‘ minash-sharf dan kata perintah هَاتِ',
+		[
+			['إِصْطَنْبُولُ', 'iṣṭanbūlu', 'Istanbul'],
+			['وَاشِنْطُنُ', 'wāshinṭunu', 'Washington'],
+			['الطَّائِفُ', 'aṭ-ṭāʾifu', 'Thaif (kota di Arab Saudi)'],
+			['هَاتِ', 'hāti', 'berikan / serahkan (perintah)']
 		]
 	),
 

@@ -7,22 +7,47 @@
 	import Layers from '@lucide/svelte/icons/layers';
 	import Search from '@lucide/svelte/icons/search';
 	import X from '@lucide/svelte/icons/x';
+	import BookTabs from '#lib/components/BookTabs.svelte';
+	import { books, getBook, type BookId } from '#lib/data/books.ts';
 	import { decks } from '#lib/data/decks.ts';
 	import { lessons } from '#lib/data/lessons.ts';
 	import { progress } from '#lib/progress.svelte.ts';
 
-	const completedCount = $derived(
-		lessons.filter((lesson) => progress.isLessonDone(lesson.id)).length
-	);
-	const progressPct = $derived(
-		lessons.length > 0 ? Math.round((completedCount / lessons.length) * 100) : 0
-	);
 	const activeLessonId = $derived(
 		lessons.find((l) => !progress.isLessonDone(l.id))?.id ?? null
 	);
 
+	// Smart default: open the book containing the user's next uncompleted lesson
+	let selectedBook = $state<BookId>(
+		(lessons.find((l) => !progress.isLessonDone(l.id)) ?? lessons[0]).bookId
+	);
 	let searchQuery = $state('');
 	let filterStatus = $state<'all' | 'uncompleted' | 'completed'>('all');
+
+	const currentBook = $derived(getBook(selectedBook));
+	const isGlobalSearch = $derived(searchQuery.trim().length > 0);
+
+	const bookLessons = $derived(lessons.filter((l) => l.bookId === selectedBook));
+	const bookCompletedCount = $derived(
+		bookLessons.filter((lesson) => progress.isLessonDone(lesson.id)).length
+	);
+	const bookProgressPct = $derived(
+		bookLessons.length > 0 ? Math.round((bookCompletedCount / bookLessons.length) * 100) : 0
+	);
+
+	const totalCompletedCount = $derived(
+		lessons.filter((lesson) => progress.isLessonDone(lesson.id)).length
+	);
+
+	const bookTabCounts = $derived(
+		Object.fromEntries(
+			books.map((b) => {
+				const list = lessons.filter((l) => l.bookId === b.id);
+				const done = list.filter((l) => progress.isLessonDone(l.id)).length;
+				return [b.id, `${done}/${list.length}`];
+			})
+		) as Record<BookId, string>
+	);
 
 	function onSearchInput(value: string) {
 		searchQuery = value;
@@ -32,16 +57,22 @@
 		filterStatus = status;
 	}
 
+	const scopeLessons = $derived(isGlobalSearch ? lessons : bookLessons);
+	const scopeCompletedCount = $derived(
+		scopeLessons.filter((l) => progress.isLessonDone(l.id)).length
+	);
+
 	const filteredLessons = $derived.by(() => {
-		return lessons.filter((l) => {
+		const q = searchQuery.toLowerCase().trim();
+		return scopeLessons.filter((l) => {
 			if (filterStatus === 'uncompleted' && progress.isLessonDone(l.id)) return false;
 			if (filterStatus === 'completed' && !progress.isLessonDone(l.id)) return false;
 
-			const q = searchQuery.toLowerCase().trim();
 			if (!q) return true;
 
+			const bookLabel = getBook(l.bookId).label.toLowerCase();
 			const matchTitle = l.title.toLowerCase().includes(q);
-			const matchLabel = l.label.toLowerCase().includes(q);
+			const matchLabel = l.label.toLowerCase().includes(q) || bookLabel.includes(q);
 			const matchSummary = l.summary.toLowerCase().includes(q);
 			const matchGrammar = l.grammarNotes.some((g) => g.title.toLowerCase().includes(q));
 			const matchVocab = l.vocabulary.some(
@@ -57,7 +88,7 @@
 	<title>Materi Pembelajaran · Arabisa</title>
 	<meta
 		name="description"
-		content="Daftar lengkap kurikulum materi pembelajaran bahasa Arab dasar Madinah Arabic Book 1 di Arabisa."
+		content="Daftar lengkap kurikulum materi pembelajaran bahasa Arab dasar Madinah Arabic Book Jilid 1 dan 2 di Arabisa."
 	/>
 </svelte:head>
 
@@ -77,31 +108,44 @@
 				Materi Pembelajaran
 			</h1>
 			<p class="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-ink-soft">
-				<span>Madinah Arabic Book 1</span>
+				<span>Madinah Arabic Book</span>
 				<span class="text-ink-faint" aria-hidden="true">·</span>
-				<span class="tabular-nums">{lessons.length} pelajaran</span>
+				<span class="tabular-nums">{totalCompletedCount}/{lessons.length} pelajaran selesai</span>
 			</p>
 		</div>
 	</header>
 
-	<!-- Progress Card -->
-	<section class="mt-4 rounded-2xl bg-paper-raised p-4 shadow-card">
-		<div class="flex items-center justify-between text-xs">
-			<span class="font-medium text-ink-soft">Progres Belajar</span>
-			<span class="font-semibold text-ink tabular-nums">{completedCount} dari {lessons.length} selesai ({progressPct}%)</span>
+	<!-- Segmented Book Switcher -->
+	<div class="mt-4">
+		<BookTabs
+			selected={selectedBook}
+			onSelect={(id) => (selectedBook = id)}
+			counts={bookTabCounts}
+			ariaLabel="Pilih jilid materi"
+		/>
+	</div>
+
+	<!-- Per-Book Progress Card -->
+	<section class="mt-3.5 rounded-2xl bg-paper-raised p-4 shadow-card">
+		<div class="flex items-baseline justify-between gap-2 text-xs">
+			<span class="font-semibold text-ink">{currentBook.title}</span>
+			<span class="shrink-0 font-semibold text-ink tabular-nums"
+				>{bookCompletedCount} dari {bookLessons.length} selesai ({bookProgressPct}%)</span
+			>
 		</div>
+		<p class="mt-1 text-xs text-ink-soft">{currentBook.subtitle}</p>
 		<div
 			class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-paper-sunk"
 			role="progressbar"
-			aria-valuenow={progressPct}
+			aria-valuenow={bookProgressPct}
 			aria-valuemin={0}
 			aria-valuemax={100}
-			aria-valuetext="{completedCount} dari {lessons.length} materi selesai ({progressPct}%)"
-			aria-label="Progres kurikulum materi"
+			aria-valuetext="{bookCompletedCount} dari {bookLessons.length} materi {currentBook.label} selesai ({bookProgressPct}%)"
+			aria-label="Progres {currentBook.label}"
 		>
 			<div
 				class="h-full bg-good transition-all duration-300"
-				style="width: {progressPct}%"
+				style="width: {bookProgressPct}%"
 			></div>
 		</div>
 	</section>
@@ -124,7 +168,7 @@
 			autocomplete="off"
 			autocorrect="off"
 			spellcheck="false"
-			class="h-11 w-full rounded-xl border border-line bg-paper-raised pr-11 pl-10 text-sm text-ink placeholder:text-ink-soft transition-colors focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none"
+			class="h-11 w-full rounded-xl border border-line bg-paper-raised pr-11 pl-10 text-sm text-ink placeholder:text-ink-soft transition-colors focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
 		/>
 		{#if searchQuery}
 			<button
@@ -151,7 +195,7 @@
 					: 'bg-paper-raised border border-line text-ink-soft hover:bg-paper-sunk hover:text-ink'
 			]}
 		>
-			Semua ({lessons.length})
+			Semua ({scopeLessons.length})
 		</button>
 		<button
 			type="button"
@@ -164,7 +208,7 @@
 					: 'bg-paper-raised border border-line text-ink-soft hover:bg-paper-sunk hover:text-ink'
 			]}
 		>
-			Belum selesai ({lessons.length - completedCount})
+			Belum selesai ({scopeLessons.length - scopeCompletedCount})
 		</button>
 		<button
 			type="button"
@@ -177,7 +221,7 @@
 					: 'bg-paper-raised border border-line text-ink-soft hover:bg-paper-sunk hover:text-ink'
 			]}
 		>
-			Selesai ({completedCount})
+			Selesai ({scopeCompletedCount})
 		</button>
 	</div>
 
@@ -204,10 +248,12 @@
 		{:else}
 			<div class="mb-2.5 flex items-center justify-between px-1 text-xs text-ink-soft">
 				<span class="font-medium">
-					{#if searchQuery || filterStatus !== 'all'}
-						Menampilkan <strong class="text-ink">{filteredLessons.length}</strong> dari {lessons.length} materi
+					{#if isGlobalSearch}
+						Menampilkan <strong class="text-ink">{filteredLessons.length}</strong> hasil dari semua jilid
+					{:else if filterStatus !== 'all'}
+						Menampilkan <strong class="text-ink">{filteredLessons.length}</strong> dari {bookLessons.length} materi {currentBook.label}
 					{:else}
-						Semua materi ({lessons.length} pelajaran)
+						{currentBook.label} ({bookLessons.length} pelajaran)
 					{/if}
 				</span>
 			</div>
@@ -250,8 +296,13 @@
 
 							<div class="min-w-0 flex-1">
 								<div>
-									<p class="text-[11px] font-semibold tracking-wider text-ink-soft uppercase opacity-75">
-										{lesson.label}
+									<p class="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-ink-soft uppercase">
+										{#if isGlobalSearch}
+											<span class="rounded bg-accent-wash px-1.5 py-0.5 text-[10px] font-bold text-accent-ink">
+												{getBook(lesson.bookId).label}
+											</span>
+										{/if}
+										<span>{lesson.label}</span>
 									</p>
 									<h2 class="mt-0.5 text-base font-semibold leading-snug text-ink text-balance">
 										{lesson.title}

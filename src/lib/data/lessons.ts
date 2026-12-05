@@ -1,3 +1,6 @@
+import type { BookId } from './books.ts';
+import { book2Lessons } from './lessons-book2.ts';
+
 export type VocabCategory =
 	| 'Benda'
 	| 'Orang'
@@ -8,7 +11,11 @@ export type VocabCategory =
 	| 'Kata Hubung'
 	| 'Kata Sifat'
 	| 'Kata Kerja'
-	| 'Bagian Tubuh';
+	| 'Bagian Tubuh'
+	| 'Tempat'
+	| 'Waktu'
+	| 'Bilangan'
+	| 'Ungkapan';
 
 export interface VocabItem {
 	ar: string;
@@ -47,6 +54,7 @@ export interface ExampleGroup {
 
 export interface Lesson {
 	id: string;
+	bookId: BookId;
 	number: number;
 	label: string;
 	titleAr: string;
@@ -65,7 +73,7 @@ export interface Lesson {
 	vocabNote?: string;
 }
 
-export const lessons: Lesson[] = [
+const book1LessonsRaw: Omit<Lesson, 'bookId'>[] = [
 	{
 		id: 'lesson-1',
 		number: 1,
@@ -2295,4 +2303,10 @@ export const lessons: Lesson[] = [
 	}
 ];
 
+export const lessons: Lesson[] = [
+	...book1LessonsRaw.map((l) => ({ ...l, bookId: 'book-1' as const })),
+	...book2Lessons
+];
+
 export const getLesson = (id: string) => lessons.find((l) => l.id === id);
+export const getLessonsByBook = (bookId: BookId) => lessons.filter((l) => l.bookId === bookId);

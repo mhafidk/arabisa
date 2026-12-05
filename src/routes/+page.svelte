@@ -10,6 +10,7 @@
 	import Moon from '@lucide/svelte/icons/moon';
 	import Sun from '@lucide/svelte/icons/sun';
 	import StarMark from '#lib/components/StarMark.svelte';
+	import { getBook } from '#lib/data/books.ts';
 	import { decks } from '#lib/data/decks.ts';
 	import { lessons } from '#lib/data/lessons.ts';
 	import { progress } from '#lib/progress.svelte.ts';
@@ -102,7 +103,7 @@
 							: 'Lanjutkan belajar'}
 				</span>
 				<span class="text-xs font-semibold tracking-wide text-ink-faint uppercase">
-					{nextLesson.label}
+					{getBook(nextLesson.bookId).label} · {nextLesson.label}
 				</span>
 			</div>
 
@@ -163,25 +164,27 @@
 			</h2>
 		</div>
 
-		<div class="grid grid-cols-3 gap-2.5">
-			<div class="rounded-2xl bg-paper-raised p-3.5 shadow-card">
-				<p class="text-2xl font-bold text-ink tabular-nums">
-					{completedCount}<span class="text-sm font-medium text-ink-faint">/{lessons.length}</span>
+		<div class="grid grid-cols-3 gap-2 sm:gap-2.5">
+			<div class="rounded-2xl bg-paper-raised p-3 shadow-card sm:p-3.5">
+				<p class="whitespace-nowrap text-xl font-bold text-ink tabular-nums sm:text-2xl">
+					{completedCount}<span class="text-xs font-medium text-ink-faint sm:text-sm"
+						>/{lessons.length}</span
+					>
 				</p>
 				<p class="mt-1 text-xs font-medium text-ink-soft">Topik Selesai</p>
 			</div>
 
-			<div class="rounded-2xl bg-paper-raised p-3.5 shadow-card">
-				<p class="text-2xl font-bold text-good tabular-nums">
-					{vocabStats.mastered}<span class="text-sm font-medium text-ink-faint"
+			<div class="rounded-2xl bg-paper-raised p-3 shadow-card sm:p-3.5">
+				<p class="whitespace-nowrap text-xl font-bold text-good tabular-nums sm:text-2xl">
+					{vocabStats.mastered}<span class="text-xs font-medium text-ink-faint sm:text-sm"
 						>/{vocabStats.total}</span
 					>
 				</p>
 				<p class="mt-1 text-xs font-medium text-ink-soft">Kata Dikuasai</p>
 			</div>
 
-			<div class="rounded-2xl bg-paper-raised p-3.5 shadow-card">
-				<p class="text-2xl font-bold text-accent-ink tabular-nums">
+			<div class="rounded-2xl bg-paper-raised p-3 shadow-card sm:p-3.5">
+				<p class="whitespace-nowrap text-xl font-bold text-accent-ink tabular-nums sm:text-2xl">
 					{vocabStats.studied}
 				</p>
 				<p class="mt-1 text-xs font-medium text-ink-soft">Kata Dipelajari</p>
@@ -234,8 +237,8 @@
 
 						<div class="min-w-0 flex-1">
 							<div>
-								<p class="text-xs font-semibold tracking-wide text-ink-faint uppercase opacity-75">
-									{lesson.label}
+								<p class="text-xs font-semibold tracking-wide text-ink-faint uppercase">
+									{getBook(lesson.bookId).label} · {lesson.label}
 								</p>
 								<h3 class="mt-0.5 font-semibold text-ink">{lesson.title}</h3>
 							</div>

@@ -9,15 +9,20 @@
 	import X from '@lucide/svelte/icons/x';
 	import SpeakerButton from '#lib/components/SpeakerButton.svelte';
 	import SpeechSpeedToggle from '#lib/components/SpeechSpeedToggle.svelte';
+	import { books, getBook, type BookId } from '#lib/data/books.ts';
 	import { exercises, type QuizQuestion } from '#lib/data/exercises.ts';
 	import { lessons } from '#lib/data/lessons.ts';
 	import { progress } from '#lib/progress.svelte.ts';
 
-	type FilterTopic = 'all' | 'mistakes' | QuizQuestion['lessonId'];
+	type FilterTopic = 'all' | 'mistakes' | BookId | QuizQuestion['lessonId'];
 
 	interface ScrambleToken {
 		id: string;
 		word: string;
+	}
+
+	function isBookTopic(topic: string): topic is BookId {
+		return books.some((b) => b.id === topic);
 	}
 
 	function getTopicFromUrl(): FilterTopic {
@@ -28,7 +33,7 @@
 		if (param === 'mistakes') {
 			return 'mistakes';
 		}
-		if (param && lessons.some((l) => l.id === param)) {
+		if (param && (isBookTopic(param) || lessons.some((l) => l.id === param))) {
 			return param as FilterTopic;
 		}
 		return 'all';
@@ -79,6 +84,8 @@
 		} else if (topic === 'mistakes') {
 			const ids = new Set(progress.mistakeIds);
 			base = exercises.filter((q) => ids.has(q.id));
+		} else if (isBookTopic(topic)) {
+			base = exercises.filter((q) => q.bookId === topic);
 		} else {
 			base = exercises.filter((q) => q.lessonId === topic);
 		}
@@ -102,39 +109,64 @@
 	let quizQuestions = $state<QuizQuestion[]>(prepareQuestions(initialTopic));
 	let lastUrlTopic: string | null = initialTopic;
 
-	const previousTopicLabel = $derived(
-		previousTopic === 'all'
-			? 'Semua Topik'
-			: (lessons.find((l) => l.id === previousTopic)?.label ?? 'Latihan')
-	);
+	const previousTopicLabel = $derived.by(() => {
+		if (previousTopic === 'all') return 'Semua Topik';
+		if (isBookTopic(previousTopic)) return `Semua ${getBook(previousTopic).label}`;
+		const found = lessons.find((l) => l.id === previousTopic);
+		return found ? `${getBook(found.bookId).label} · ${found.label}` : 'Latihan';
+	});
 
-	const filters = $derived<
-		{ value: FilterTopic; label: string; subtitle?: string; count: number; isRemedial?: boolean }[]
-	>([
-		{
-			value: 'all',
-			label: 'Semua Topik',
-			subtitle: 'Gabungan seluruh pelajaran',
-			count: exercises.length
-		},
-		...(progress.mistakeIds.length > 0 || topicFilter === 'mistakes'
-			? [
-					{
-						value: 'mistakes' as FilterTopic,
-						label: 'Ulangi Kesalahan',
-						subtitle: 'Soal-soal yang pernah dijawab kurang tepat',
-						count: progress.mistakeIds.length,
-						isRemedial: true
-					}
-				]
-			: []),
-		...lessons.map((l) => ({
-			value: l.id as FilterTopic,
-			label: l.label,
-			subtitle: l.title,
-			count: exercises.filter((q) => q.lessonId === l.id).length
-		}))
-	]);
+	interface FilterOption {
+		value: FilterTopic;
+		label: string;
+		subtitle?: string;
+		count: number;
+		isRemedial?: boolean;
+		sectionHeader?: string;
+	}
+
+	const filters = $derived.by<FilterOption[]>(() => {
+		const list: FilterOption[] = [
+			{
+				value: 'all',
+				label: 'Semua Topik',
+				subtitle: 'Gabungan seluruh jilid & pelajaran',
+				count: exercises.length
+			}
+		];
+
+		if (progress.mistakeIds.length > 0 || topicFilter === 'mistakes') {
+			list.push({
+				value: 'mistakes',
+				label: 'Ulangi Kesalahan',
+				subtitle: 'Soal-soal yang pernah dijawab kurang tepat',
+				count: progress.mistakeIds.length,
+				isRemedial: true
+			});
+		}
+
+		for (const book of books) {
+			const bookLessons = lessons.filter((l) => l.bookId === book.id);
+			const bookCount = exercises.filter((q) => q.bookId === book.id).length;
+			list.push({
+				value: book.id,
+				label: `Semua ${book.label}`,
+				subtitle: `${book.title} (${bookLessons.length} pelajaran)`,
+				count: bookCount,
+				sectionHeader: `${book.label} · ${book.title}`
+			});
+			for (const l of bookLessons) {
+				list.push({
+					value: l.id,
+					label: `${book.label} · ${l.label}`,
+					subtitle: l.title,
+					count: exercises.filter((q) => q.lessonId === l.id).length
+				});
+			}
+		}
+
+		return list;
+	});
 
 	// Initialize scramble bank if the first question is a scramble
 	$effect(() => {
@@ -279,6 +311,38 @@
 			trigger?.focus();
 		}
 	}
+
+	function handleTriggerKeydown(e: KeyboardEvent) {
+		if (e.key === 'ArrowDown' && !dropdownOpen) {
+			e.preventDefault();
+			dropdownOpen = true;
+			requestAnimationFrame(() => {
+				const listbox = document.getElementById('topic-dropdown-listbox');
+				const target =
+					listbox?.querySelector<HTMLButtonElement>('[role="option"][aria-selected="true"]') ??
+					listbox?.querySelector<HTMLButtonElement>('[role="option"]');
+				target?.focus();
+			});
+		}
+	}
+
+	function handleListboxKeydown(e: KeyboardEvent) {
+		if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+		const listbox = e.currentTarget as HTMLElement;
+		const options = Array.from(listbox.querySelectorAll<HTMLButtonElement>('[role="option"]'));
+		if (options.length === 0) return;
+
+		e.preventDefault();
+		const currentIdx = options.indexOf(document.activeElement as HTMLButtonElement);
+		let nextIdx = 0;
+		if (e.key === 'ArrowDown') nextIdx = currentIdx < 0 ? 0 : (currentIdx + 1) % options.length;
+		else if (e.key === 'ArrowUp')
+			nextIdx = currentIdx <= 0 ? options.length - 1 : currentIdx - 1;
+		else if (e.key === 'Home') nextIdx = 0;
+		else if (e.key === 'End') nextIdx = options.length - 1;
+
+		options[nextIdx]?.focus();
+	}
 </script>
 
 <svelte:window {onkeydown} />
@@ -287,7 +351,7 @@
 	<title>Latihan Soal · Arabisa</title>
 	<meta
 		name="description"
-		content="Uji pemahaman kaidah, susun kalimat, dan tebak harakat bahasa Arab dari 10 pelajaran Madinah Arabic Book 1."
+		content="Uji pemahaman kaidah, susun kalimat, dan tebak harakat bahasa Arab dari 23 pelajaran Madinah Arabic Book Jilid 1 dan 2."
 	/>
 </svelte:head>
 
@@ -295,11 +359,11 @@
 	<header class="flex items-center gap-3">
 		<a
 			id="back-to-home"
-			href={topicFilter !== 'all' && topicFilter !== 'mistakes'
+			href={topicFilter !== 'all' && topicFilter !== 'mistakes' && !isBookTopic(topicFilter)
 				? resolve('/lesson/[id]', { id: topicFilter })
 				: resolve('/')}
 			class="-ml-2 grid size-11 shrink-0 place-items-center rounded-xl text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
-			aria-label={topicFilter !== 'all' && topicFilter !== 'mistakes'
+			aria-label={topicFilter !== 'all' && topicFilter !== 'mistakes' && !isBookTopic(topicFilter)
 				? `Kembali ke ${activeFilter.label}`
 				: 'Kembali ke beranda'}
 		>
@@ -326,7 +390,7 @@
 			<button
 				type="button"
 				onclick={() => resetQuiz('mistakes')}
-				class="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-again px-3 py-1.5 font-semibold text-paper transition-transform active:scale-[0.96]"
+				class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-again px-3.5 py-2 font-semibold text-paper transition-transform active:scale-[0.96]"
 			>
 				Latih ulang
 			</button>
@@ -340,8 +404,10 @@
 			type="button"
 			aria-haspopup="listbox"
 			aria-expanded={dropdownOpen}
+			aria-controls="topic-dropdown-listbox"
 			onclick={() => (dropdownOpen = !dropdownOpen)}
-			class="flex w-full items-center justify-between gap-3 rounded-xl border border-line bg-paper-raised px-4 py-3 text-left shadow-card transition-colors hover:bg-paper-sunk/60"
+			onkeydown={handleTriggerKeydown}
+			class="flex w-full items-center justify-between gap-3 rounded-xl border border-line bg-paper-raised px-4 py-3 text-left shadow-card transition-colors hover:bg-paper-sunk/60 active:bg-paper-sunk"
 		>
 			<div class="min-w-0">
 				<p class="text-[11px] font-semibold tracking-wide text-ink-faint uppercase">
@@ -379,16 +445,26 @@
 				tabindex="-1"
 				aria-label="Tutup menu"
 				onclick={() => (dropdownOpen = false)}
-				class="fixed inset-0 z-10 cursor-default"
+				class="fixed inset-0 z-40 cursor-default"
 			></button>
 
 			<ul
+				id="topic-dropdown-listbox"
 				role="listbox"
 				aria-label="Pilih topik latihan"
-				class="absolute right-0 left-0 z-20 mt-1.5 max-h-80 divide-y divide-line overflow-y-auto rounded-xl border border-line bg-paper-raised shadow-lift"
+				onkeydown={handleListboxKeydown}
+				class="absolute right-0 left-0 z-50 mt-1.5 max-h-[min(22rem,55dvh)] divide-y divide-line overflow-y-auto rounded-xl border border-line bg-paper-raised shadow-lift"
 			>
 				{#each filters as f (f.value)}
 					{@const selected = topicFilter === f.value}
+					{#if f.sectionHeader}
+						<li
+							role="presentation"
+							class="sticky top-0 z-10 border-b border-line bg-paper-sunk px-4 py-2 text-[11px] font-bold tracking-wide text-ink-soft uppercase"
+						>
+							{f.sectionHeader}
+						</li>
+					{/if}
 					<li>
 						<button
 							type="button"
@@ -396,7 +472,7 @@
 							aria-selected={selected}
 							onclick={() => resetQuiz(f.value)}
 							class={[
-								'flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors',
+								'flex min-h-[44px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors active:bg-paper-sunk',
 								selected ? 'bg-accent-wash/60' : 'hover:bg-paper-sunk/60'
 							]}
 						>

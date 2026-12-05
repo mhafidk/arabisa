@@ -1,18 +1,12 @@
+import type { BookId } from './books.ts';
+import { book2Exercises } from './exercises-book2.ts';
+
 export type QuestionType = 'mcq' | 'harakat' | 'scramble';
 
 export interface QuizQuestion {
 	id: string;
-	lessonId:
-		| 'lesson-1'
-		| 'lesson-2'
-		| 'lesson-3'
-		| 'lesson-4'
-		| 'lesson-5'
-		| 'lesson-6'
-		| 'lesson-7'
-		| 'lesson-8'
-		| 'lesson-9'
-		| 'lesson-10';
+	bookId?: BookId;
+	lessonId: string;
 	lessonLabel: string;
 	type?: QuestionType;
 	prompt: string;
@@ -29,7 +23,7 @@ export interface QuizQuestion {
 	explanation: string;
 }
 
-export const exercises: QuizQuestion[] = [
+const book1ExercisesRaw: QuizQuestion[] = [
 	{
 		id: 'q-l1-1',
 		lessonId: 'lesson-1',
@@ -2101,4 +2095,9 @@ export const exercises: QuizQuestion[] = [
 		explanation:
 			'لُغَتُكَ artinya "bahasamu (lk)", يَا فَتَى artinya "wahai pemuda", dan لُغَتِيَ الْعَرَبِيَّةُ artinya "bahasaku adalah bahasa Arab".'
 	}
+];
+
+export const exercises: QuizQuestion[] = [
+	...book1ExercisesRaw.map((q) => ({ ...q, bookId: 'book-1' as const })),
+	...book2Exercises
 ];

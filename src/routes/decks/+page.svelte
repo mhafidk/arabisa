@@ -3,8 +3,11 @@
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import Bookmark from '@lucide/svelte/icons/bookmark';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
+	import BookTabs from '#lib/components/BookTabs.svelte';
 	import DeckProgress from '#lib/components/DeckProgress.svelte';
+	import { books, getBook, type BookId } from '#lib/data/books.ts';
 	import { decks, getAllUniqueCards, type Deck } from '#lib/data/decks.ts';
+	import { lessons } from '#lib/data/lessons.ts';
 	import { progress, type FrontSide } from '#lib/progress.svelte.ts';
 
 	const sides: { value: FrontSide; label: string }[] = [
@@ -15,6 +18,15 @@
 	const lessonDecks = decks.filter((d) => d.group === 'lesson');
 	const topicDecks = decks.filter((d) => d.group === 'topic');
 	const allUniqueCards = getAllUniqueCards();
+
+	// Smart default: open the book containing the user's next uncompleted lesson
+	let selectedBook = $state<BookId>(
+		(lessons.find((l) => !progress.isLessonDone(l.id)) ?? lessons[0]).bookId
+	);
+	const filteredLessonDecks = $derived(lessonDecks.filter((d) => d.bookId === selectedBook));
+	const bookDeckCounts = Object.fromEntries(
+		books.map((b) => [b.id, `${lessonDecks.filter((d) => d.bookId === b.id).length}`])
+	) as Record<BookId, string>;
 
 	const starredDeck = $derived.by<Deck>(() => {
 		const starredSet = new Set(progress.starredWords);
@@ -112,7 +124,7 @@
 						aria-checked={progress.front === side.value}
 						onclick={() => (progress.front = side.value)}
 						class={[
-							'min-h-[40px] rounded-lg px-3.5 py-1.5 font-medium transition-all active:scale-[0.96]',
+							'min-h-[44px] rounded-lg px-3.5 py-1.5 font-medium transition-all active:scale-[0.96]',
 							progress.front === side.value
 								? 'bg-paper-raised text-ink shadow-sm'
 								: 'text-ink/70 hover:text-ink'
@@ -174,13 +186,23 @@
 	</section>
 
 	<section class="mt-6" aria-labelledby="lesson-decks-heading">
-		<h2
-			id="lesson-decks-heading"
-			class="mb-2.5 text-xs font-semibold tracking-wide text-ink-soft uppercase"
-		>
-			Berdasarkan Pelajaran (Madinah Arabic Book 1)
-		</h2>
-		{@render deckList(lessonDecks)}
+		<div class="mb-2.5 flex items-center justify-between gap-2">
+			<h2
+				id="lesson-decks-heading"
+				class="text-xs font-semibold tracking-wide text-ink-soft uppercase"
+			>
+				Berdasarkan Pelajaran ({getBook(selectedBook).title})
+			</h2>
+		</div>
+		<div class="mb-3">
+			<BookTabs
+				selected={selectedBook}
+				onSelect={(id) => (selectedBook = id)}
+				counts={bookDeckCounts}
+				ariaLabel="Pilih jilid dek pelajaran"
+			/>
+		</div>
+		{@render deckList(filteredLessonDecks)}
 	</section>
 
 	<section class="mt-7" aria-labelledby="topic-decks-heading">

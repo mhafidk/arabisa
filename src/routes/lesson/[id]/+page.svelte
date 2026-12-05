@@ -11,6 +11,7 @@
 	import SpeakerButton from '#lib/components/SpeakerButton.svelte';
 	import SpeechSpeedToggle from '#lib/components/SpeechSpeedToggle.svelte';
 	import { ltr } from '#lib/bidi.ts';
+	import { getBook } from '#lib/data/books.ts';
 	import { PLURAL_MAP } from '#lib/data/decks.ts';
 	import type { VocabCategory } from '#lib/data/lessons.ts';
 	import { progress } from '#lib/progress.svelte.ts';
@@ -18,6 +19,7 @@
 
 	let { data }: PageProps = $props();
 	const lesson = $derived(data.lesson);
+	const book = $derived(getBook(lesson.bookId));
 	const prevLesson = $derived(data.prevLesson);
 	const nextLesson = $derived(data.nextLesson);
 	const isDone = $derived(progress.isLessonDone(lesson.id));
@@ -44,7 +46,7 @@
 </script>
 
 <svelte:head>
-	<title>{lesson.label}: {lesson.title} · Arabisa</title>
+	<title>{book.label} · {lesson.label}: {lesson.title} · Arabisa</title>
 	<meta name="description" content={lesson.summary} />
 </svelte:head>
 
@@ -53,14 +55,16 @@
 	<header class="flex items-center gap-3">
 		<a
 			id="back-to-home"
-			href={resolve('/')}
+			href={resolve('/materi')}
 			class="-ml-2 grid size-11 shrink-0 place-items-center rounded-xl text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
-			aria-label="Kembali ke beranda"
+			aria-label="Kembali ke daftar materi"
 		>
 			<ArrowLeft size={22} />
 		</a>
 		<div class="min-w-0 flex-1">
-			<p class="text-xs font-semibold tracking-wide text-ink uppercase">{lesson.label}</p>
+			<p class="text-xs font-semibold tracking-wide text-ink uppercase">
+				{book.label} · {lesson.label}
+			</p>
 			<h1 class="line-clamp-2 text-base leading-snug font-semibold text-ink sm:text-lg">
 				{ltr(lesson.title)}
 			</h1>
@@ -191,7 +195,7 @@
 				onclick={() => (showTransliteration = !showTransliteration)}
 				aria-pressed={showTransliteration}
 				class={[
-					'min-h-[42px] rounded-xl px-3.5 py-2 text-xs font-medium transition-colors active:scale-[0.97]',
+					'min-h-[44px] rounded-xl px-3.5 py-2 text-xs font-medium transition-colors active:scale-[0.97]',
 					showTransliteration
 						? 'bg-accent-wash text-accent-ink'
 						: 'bg-paper-sunk text-ink-faint hover:text-ink-soft'
@@ -278,7 +282,7 @@
 							aria-pressed={selectedCategory === cat}
 							onclick={() => (selectedCategory = cat)}
 							class={[
-								'min-h-[42px] rounded-xl px-3.5 py-2 text-xs font-medium transition-colors active:scale-[0.97]',
+								'min-h-[44px] rounded-xl px-3.5 py-2 text-xs font-medium transition-colors active:scale-[0.97]',
 								selectedCategory === cat
 									? 'bg-ink text-paper'
 									: 'bg-paper-sunk text-ink-soft hover:text-ink'
@@ -401,13 +405,16 @@
 
 		<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 			{#if prevLesson}
+				{@const prevCrossesBook = prevLesson.bookId !== lesson.bookId}
 				<a
 					href={resolve('/lesson/[id]', { id: prevLesson.id })}
 					class="flex items-center gap-3 rounded-2xl bg-paper-raised px-4 py-3.5 text-left shadow-card transition-colors hover:bg-paper-sunk/60"
 				>
 					<ArrowLeft size={18} class="shrink-0 text-ink-faint" />
 					<div class="min-w-0">
-						<p class="text-xs text-ink-faint">Materi sebelumnya</p>
+						<p class="text-xs text-ink-faint">
+							{prevCrossesBook ? `Kembali ke ${getBook(prevLesson.bookId).label}` : 'Materi sebelumnya'}
+						</p>
 						<p class="truncate text-sm font-semibold text-ink">
 							{prevLesson.label}: {ltr(prevLesson.title)}
 						</p>
@@ -418,12 +425,15 @@
 			{/if}
 
 			{#if nextLesson}
+				{@const nextCrossesBook = nextLesson.bookId !== lesson.bookId}
 				<a
 					href={resolve('/lesson/[id]', { id: nextLesson.id })}
 					class="flex items-center justify-between gap-3 rounded-2xl bg-paper-raised px-4 py-3.5 text-right shadow-card transition-colors hover:bg-paper-sunk/60"
 				>
 					<div class="min-w-0 flex-1">
-						<p class="text-xs text-ink-faint">Materi selanjutnya</p>
+						<p class="text-xs text-ink-faint">
+							{nextCrossesBook ? `Lanjut ke ${getBook(nextLesson.bookId).label}` : 'Materi selanjutnya'}
+						</p>
 						<p class="truncate text-sm font-semibold text-ink">
 							{nextLesson.label}: {ltr(nextLesson.title)}
 						</p>

@@ -27,7 +27,7 @@
 		},
 		{
 			q: 'Apa rujukan materi bahasa Arab yang digunakan?',
-			a: 'Seluruh materi disusun dan diadaptasi ke dalam bahasa Indonesia dari seri 8 buku "Madinah Arabic Book" (Durūs al-Lughah al-ʿArabiyyah li-Ghayr an-Nāṭiqīna bihā) karya Dr. V. Abdur Rahim, mantan Profesor Bahasa Arab di Universitas Islam Madinah dan Direktur Pusat Penerjemahan di Kompleks Percetakan Al-Qur\'an Raja Fahd. Saat ini aplikasi mencakup buku pertama (Madinah Arabic Book 1) yang terdiri dari 10 pelajaran.'
+			a: 'Seluruh materi disusun dan diadaptasi ke dalam bahasa Indonesia dari seri 8 buku "Madinah Arabic Book" (Durūs al-Lughah al-ʿArabiyyah li-Ghayr an-Nāṭiqīna bihā) karya Dr. V. Abdur Rahim, mantan Profesor Bahasa Arab di Universitas Islam Madinah dan Direktur Pusat Penerjemahan di Kompleks Percetakan Al-Qur\'an Raja Fahd. Saat ini aplikasi mencakup Jilid 1 (10 pelajaran) dan Jilid 2 (13 pelajaran) dengan total 23 pelajaran.'
 		},
 		{
 			q: 'Ke mana saya dapat menyampaikan masukan, kritik, atau pertanyaan?',
@@ -91,7 +91,7 @@
 			karya <strong class="font-semibold text-ink">Dr. V. Abdur Rahim</strong>, mantan Profesor
 			Bahasa Arab di Universitas Islam Madinah dan Direktur Pusat Penerjemahan di Kompleks
 			Percetakan Al-Qur'an Raja Fahd (<em>King Fahd Qur'an Printing Complex</em>). Saat ini aplikasi
-			mencakup buku pertama yang terdiri dari 10 pelajaran.
+			mencakup Jilid 1 dan Jilid 2 yang terdiri dari 23 pelajaran.
 		</p>
 
 		<div class="mt-4 grid grid-cols-1 gap-2.5 border-t border-line pt-4 sm:grid-cols-3">
@@ -100,7 +100,7 @@
 				<div>
 					<p class="text-xs font-semibold text-ink">Materi Bertahap</p>
 					<p class="mt-0.5 text-[11px] leading-snug text-ink-faint">
-						10 pelajaran dari Madinah Arabic Book 1
+						23 pelajaran dari Madinah Arabic Book Jilid 1 & 2
 					</p>
 				</div>
 			</div>

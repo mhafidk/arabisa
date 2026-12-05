@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import Bookmark from '@lucide/svelte/icons/bookmark';
+	import Check from '@lucide/svelte/icons/check';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import ChevronLeft from '@lucide/svelte/icons/chevron-left';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
@@ -11,6 +12,7 @@
 	import BookmarkButton from '#lib/components/BookmarkButton.svelte';
 	import SpeakerButton from '#lib/components/SpeakerButton.svelte';
 	import SpeechSpeedToggle from '#lib/components/SpeechSpeedToggle.svelte';
+	import { books, type BookId } from '#lib/data/books.ts';
 	import { decks, type Card } from '#lib/data/decks.ts';
 	import { lessons, type VocabCategory } from '#lib/data/lessons.ts';
 	import { MASTERED_BOX, progress } from '#lib/progress.svelte.ts';
@@ -20,17 +22,21 @@
 		deckId: string;
 		deckTitle: string;
 		shortDeckLabel: string;
+		bookId: BookId | null;
 		lessonId: string | null;
 		category: VocabCategory;
 	}
 
-	// Build lookup map of Arabic text -> category & lessonId from lessons data
-	const lessonVocabMeta = new Map<string, { lessonId: string; category: VocabCategory }>();
+	// Build lookup map of Arabic text -> category, lessonId & bookId from lessons data
+	const lessonVocabMeta = new Map<
+		string,
+		{ lessonId: string; bookId: BookId; category: VocabCategory }
+	>();
 	for (const l of lessons) {
 		for (const v of l.vocabulary) {
 			const key = v.ar.trim();
 			if (!lessonVocabMeta.has(key)) {
-				lessonVocabMeta.set(key, { lessonId: l.id, category: v.category });
+				lessonVocabMeta.set(key, { lessonId: l.id, bookId: l.bookId, category: v.category });
 			}
 		}
 	}
@@ -69,7 +75,11 @@
 					card: c,
 					deckId: d.id,
 					deckTitle: d.title,
-					shortDeckLabel: d.title.split(':')[0].trim(),
+					shortDeckLabel:
+						d.group === 'lesson' && d.bookId
+							? `${d.bookId === 'book-2' ? 'J2' : 'J1'} · ${d.title.split(':')[0].trim()}`
+							: d.title.split(':')[0].trim(),
+					bookId: d.bookId ?? meta?.bookId ?? null,
 					lessonId: d.group === 'lesson' ? d.id : (meta?.lessonId ?? null),
 					category: meta?.category ?? inferTopicCategory(d.id)
 				});
@@ -83,26 +93,77 @@
 		...Array.from(new Set(allWords.map((w) => w.category)))
 	];
 
-	const lessonOptions: { id: string; label: string }[] = [
-		{ id: 'all', label: 'Semua Pelajaran & Topik' },
-		...lessons.map((l) => ({ id: l.id, label: `${l.label}: ${l.title}` }))
-	];
+	interface LessonFilterOption {
+		value: string;
+		label: string;
+		triggerLabel: string;
+		subtitle?: string;
+		count: number;
+		sectionHeader?: string;
+	}
+
+	const lessonFilterOptions: LessonFilterOption[] = (() => {
+		const opts: LessonFilterOption[] = [
+			{
+				value: 'all',
+				label: 'Semua Pelajaran & Topik',
+				triggerLabel: 'Semua Pelajaran & Topik',
+				subtitle: 'Gabungan seluruh jilid & kategori',
+				count: allWords.length
+			}
+		];
+
+		for (const book of books) {
+			const bookLessons = lessons.filter((l) => l.bookId === book.id);
+			const bookCount = allWords.filter((w) => w.bookId === book.id).length;
+			opts.push({
+				value: book.id,
+				label: `Semua ${book.label}`,
+				triggerLabel: `Semua ${book.label}`,
+				subtitle: `${book.title} (${bookLessons.length} pelajaran)`,
+				count: bookCount,
+				sectionHeader: `${book.label} · ${book.title}`
+			});
+			for (const l of bookLessons) {
+				opts.push({
+					value: l.id,
+					label: l.label,
+					triggerLabel: `${book.label} · ${l.label}`,
+					subtitle: l.title,
+					count: allWords.filter((w) => w.lessonId === l.id).length
+				});
+			}
+		}
+
+		return opts;
+	})();
 
 	const PAGE_SIZE = 12;
 
 	let query = $state('');
 	let selectedLesson = $state<string>('all');
+	let dropdownOpen = $state(false);
 	let selectedCategory = $state<'Semua' | VocabCategory>('Semua');
 	let onlyStarred = $state(false);
 	let currentPage = $state(1);
+
+	const activeLessonOption = $derived(
+		lessonFilterOptions.find((o) => o.value === selectedLesson) ?? lessonFilterOptions[0]
+	);
 
 	const normalizedQuery = $derived(query.trim().toLowerCase());
 	const starredCount = $derived(progress.starredWords.length);
 
 	const filteredWords = $derived(
-		allWords.filter(({ card, deckTitle, lessonId, category }) => {
+		allWords.filter(({ card, deckTitle, bookId, lessonId, category }) => {
 			if (onlyStarred && !progress.isWordStarred(card.ar)) return false;
-			if (selectedLesson !== 'all' && lessonId !== selectedLesson) return false;
+			if (selectedLesson !== 'all') {
+				if (books.some((b) => b.id === selectedLesson)) {
+					if (bookId !== selectedLesson) return false;
+				} else if (lessonId !== selectedLesson) {
+					return false;
+				}
+			}
 			if (selectedCategory !== 'Semua' && category !== selectedCategory) return false;
 
 			if (!normalizedQuery) return true;
@@ -153,7 +214,48 @@
 
 	function setLessonFilter(id: string) {
 		selectedLesson = id;
+		dropdownOpen = false;
 		currentPage = 1;
+	}
+
+	function onkeydown(e: KeyboardEvent) {
+		if (e.key === 'Escape' && dropdownOpen) {
+			e.preventDefault();
+			dropdownOpen = false;
+			document.getElementById('vocab-lesson-filter')?.focus();
+		}
+	}
+
+	function handleTriggerKeydown(e: KeyboardEvent) {
+		if (e.key === 'ArrowDown' && !dropdownOpen) {
+			e.preventDefault();
+			dropdownOpen = true;
+			requestAnimationFrame(() => {
+				const listbox = document.getElementById('vocab-lesson-listbox');
+				const target =
+					listbox?.querySelector<HTMLButtonElement>('[role="option"][aria-selected="true"]') ??
+					listbox?.querySelector<HTMLButtonElement>('[role="option"]');
+				target?.focus();
+			});
+		}
+	}
+
+	function handleListboxKeydown(e: KeyboardEvent) {
+		if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+		const listbox = e.currentTarget as HTMLElement;
+		const options = Array.from(listbox.querySelectorAll<HTMLButtonElement>('[role="option"]'));
+		if (options.length === 0) return;
+
+		e.preventDefault();
+		const currentIdx = options.indexOf(document.activeElement as HTMLButtonElement);
+		let nextIdx = 0;
+		if (e.key === 'ArrowDown') nextIdx = currentIdx < 0 ? 0 : (currentIdx + 1) % options.length;
+		else if (e.key === 'ArrowUp')
+			nextIdx = currentIdx <= 0 ? options.length - 1 : currentIdx - 1;
+		else if (e.key === 'Home') nextIdx = 0;
+		else if (e.key === 'End') nextIdx = options.length - 1;
+
+		options[nextIdx]?.focus();
 	}
 
 	function setCategoryFilter(cat: 'Semua' | VocabCategory) {
@@ -183,6 +285,8 @@
 		window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
 	}
 </script>
+
+<svelte:window {onkeydown} />
 
 <svelte:head>
 	<title>Daftar Kosakata · Arabisa</title>
@@ -224,7 +328,7 @@
 			oninput={(e) => onSearchInput(e.currentTarget.value)}
 			placeholder="Cari kata Arab, jamak, atau arti Indonesia..."
 			aria-label="Cari kata dalam bahasa Indonesia atau Arab"
-			class="h-11 w-full rounded-xl border border-line bg-paper-raised pr-11 pl-10 text-sm text-ink placeholder:text-ink-faint transition-colors focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none"
+			class="h-11 w-full rounded-xl border border-line bg-paper-raised pr-11 pl-10 text-sm text-ink placeholder:text-ink-faint transition-colors focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
 		/>
 		{#if query}
 			<button
@@ -239,26 +343,101 @@
 	</div>
 
 	<!-- Lesson Filter & Starred Bookmark Filter Row -->
-	<div class="mt-3 flex items-center gap-2">
-		<div class="relative min-w-0 flex-1">
-			<label for="vocab-lesson-filter" class="sr-only">Filter berdasarkan pelajaran</label>
-			<select
+	<div class="relative mt-3 flex items-center gap-2">
+		<div class="min-w-0 flex-1">
+			<button
 				id="vocab-lesson-filter"
-				aria-label="Filter berdasarkan pelajaran"
-				value={selectedLesson}
-				onchange={(e) => setLessonFilter(e.currentTarget.value)}
-				class="h-11 w-full appearance-none rounded-xl border border-line bg-paper-raised pr-9 pl-3.5 text-xs font-semibold text-ink transition-colors focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none"
+				type="button"
+				aria-haspopup="listbox"
+				aria-expanded={dropdownOpen}
+				aria-controls="vocab-lesson-listbox"
+				aria-label="Filter berdasarkan pelajaran: {activeLessonOption.triggerLabel}"
+				onclick={() => (dropdownOpen = !dropdownOpen)}
+				onkeydown={handleTriggerKeydown}
+				class={[
+					'flex h-11 w-full items-center justify-between gap-2 rounded-xl border bg-paper-raised px-3.5 text-left text-xs font-semibold text-ink transition-colors hover:bg-paper-sunk/60 active:bg-paper-sunk focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none',
+					dropdownOpen
+						? 'border-accent ring-2 ring-accent'
+						: selectedLesson !== 'all'
+							? 'border-accent/40 bg-accent-wash/30 text-accent-ink'
+							: 'border-line'
+				]}
 			>
-				{#each lessonOptions as opt (opt.id)}
-					<option value={opt.id}>{opt.label}</option>
-				{/each}
-			</select>
-			<ChevronDown
-				size={16}
-				aria-hidden="true"
-				class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-ink-soft"
-			/>
+				<span class="truncate">{activeLessonOption.triggerLabel}</span>
+				<ChevronDown
+					size={16}
+					aria-hidden="true"
+					class={[
+						'shrink-0 text-ink-soft transition-transform duration-200',
+						dropdownOpen && 'rotate-180'
+					]}
+				/>
+			</button>
 		</div>
+
+		{#if dropdownOpen}
+			<button
+				type="button"
+				tabindex="-1"
+				aria-label="Tutup daftar pelajaran"
+				onclick={() => (dropdownOpen = false)}
+				class="fixed inset-0 z-40 cursor-default"
+			></button>
+
+			<ul
+				id="vocab-lesson-listbox"
+				role="listbox"
+				aria-label="Filter berdasarkan pelajaran"
+				onkeydown={handleListboxKeydown}
+				class="absolute top-full right-0 left-0 z-50 mt-1.5 max-h-[min(22rem,55dvh)] divide-y divide-line overflow-y-auto rounded-xl border border-line bg-paper-raised shadow-lift"
+			>
+				{#each lessonFilterOptions as opt (opt.value)}
+					{@const selected = selectedLesson === opt.value}
+					{#if opt.sectionHeader}
+						<li
+							role="presentation"
+							class="sticky top-0 z-10 border-b border-line bg-paper-sunk px-4 py-2 text-[11px] font-bold tracking-wide text-ink-soft uppercase"
+						>
+							{opt.sectionHeader}
+						</li>
+					{/if}
+					<li>
+						<button
+							type="button"
+							role="option"
+							aria-selected={selected}
+							onclick={() => setLessonFilter(opt.value)}
+							class={[
+								'flex min-h-[44px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors active:bg-paper-sunk',
+								selected ? 'bg-accent-wash/60' : 'hover:bg-paper-sunk/60'
+							]}
+						>
+							<div class="min-w-0">
+								<p
+									class={[
+										'text-sm font-semibold',
+										selected ? 'text-accent-ink' : 'text-ink'
+									]}
+								>
+									{opt.label}
+								</p>
+								{#if opt.subtitle}
+									<p class="truncate text-xs text-ink-faint">{opt.subtitle}</p>
+								{/if}
+							</div>
+							<div class="flex shrink-0 items-center gap-2">
+								<span class="text-xs font-medium text-ink-faint tabular-nums">
+									{opt.count} kata
+								</span>
+								{#if selected}
+									<Check size={16} strokeWidth={2.5} class="text-accent-ink" />
+								{/if}
+							</div>
+						</button>
+					</li>
+				{/each}
+			</ul>
+		{/if}
 
 		<button
 			type="button"
@@ -277,27 +456,33 @@
 	</div>
 
 	<!-- Category Filter Chips -->
-	<div
-		class="mt-2.5 flex items-center gap-2 overflow-x-auto pb-1"
-		role="group"
-		aria-label="Filter kategori kata"
-	>
-		{#each allCategories as cat (cat)}
-			{@const active = selectedCategory === cat}
-			<button
-				type="button"
-				aria-pressed={active}
-				onclick={() => setCategoryFilter(cat)}
-				class={[
-					'min-h-[42px] shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all active:scale-[0.96]',
-					active
-						? 'bg-ink text-paper'
-						: 'bg-paper-sunk text-ink-soft hover:text-ink'
-				]}
-			>
-				{cat}
-			</button>
-		{/each}
+	<div class="relative mt-2.5">
+		<div
+			class="no-scrollbar flex items-center gap-2 overflow-x-auto pr-6"
+			role="group"
+			aria-label="Filter kategori kata"
+		>
+			{#each allCategories as cat (cat)}
+				{@const active = selectedCategory === cat}
+				<button
+					type="button"
+					aria-pressed={active}
+					onclick={() => setCategoryFilter(cat)}
+					class={[
+						'min-h-[44px] shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all active:scale-[0.96]',
+						active
+							? 'bg-ink text-paper'
+							: 'bg-paper-sunk text-ink-soft hover:text-ink'
+					]}
+				>
+					{cat}
+				</button>
+			{/each}
+		</div>
+		<div
+			aria-hidden="true"
+			class="pointer-events-none absolute top-0 right-0 bottom-0 w-8 bg-gradient-to-l from-paper to-transparent"
+		></div>
 	</div>
 
 	<!-- Practice Starred Deck Banner (when user has bookmarked words) -->
@@ -311,7 +496,7 @@
 			</span>
 			<a
 				href={resolve('/deck/[id]', { id: 'starred' })}
-				class="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 font-semibold text-paper transition-transform active:scale-[0.96]"
+				class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg bg-ink px-3.5 py-2 font-semibold text-paper transition-transform active:scale-[0.96]"
 			>
 				<Layers size={13} />
 				<span>Latih flashcard</span>
