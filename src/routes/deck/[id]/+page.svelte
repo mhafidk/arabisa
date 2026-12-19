@@ -117,7 +117,7 @@
 			<a
 				id="back-to-decks"
 				href={resolve('/decks')}
-				class="-ml-2 grid size-11 place-items-center rounded-xl text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
+				class="btn-back"
 				aria-label="Kembali ke daftar dek"
 			>
 				<ArrowLeft size={22} />
@@ -155,12 +155,7 @@
 					Tandai kata-kata sulit atau favorit di menu Kosakata, Materi, atau saat latihan Flashcard
 					untuk mengulangnya di sini.
 				</p>
-				<a
-					href={resolve('/kosakata')}
-					class="mt-6 flex h-12 items-center justify-center rounded-xl bg-ink px-6 text-sm font-semibold text-paper transition-transform active:scale-[0.98]"
-				>
-					Buka daftar kosakata
-				</a>
+				<a href={resolve('/kosakata')} class="btn-primary mt-6 px-6"> Buka daftar kosakata </a>
 			</section>
 		{:else if finished}
 			<section
@@ -188,15 +183,11 @@
 						id="study-again"
 						type="button"
 						onclick={() => start(deck)}
-						class="flex h-12 items-center justify-center gap-2 rounded-xl bg-ink font-semibold text-paper transition-transform hover:scale-[1.02] active:scale-[0.98]"
+						class="btn-primary w-full"
 					>
 						<RotateCcw size={18} /> Belajar lagi
 					</button>
-					<a
-						id="finish-back"
-						href={resolve('/decks')}
-						class="flex h-12 items-center justify-center rounded-xl font-semibold text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
-					>
+					<a id="finish-back" href={resolve('/decks')} class="btn-ghost w-full">
 						Kembali ke daftar dek
 					</a>
 				</div>
@@ -257,7 +248,7 @@
 						id="reveal"
 						type="button"
 						onclick={() => flipCard(true)}
-						class="col-span-2 flex items-center justify-center gap-2 rounded-xl bg-ink font-semibold text-paper transition-transform active:scale-[0.98]"
+						class="btn-primary col-span-2 w-full"
 					>
 						Lihat jawaban
 					</button>

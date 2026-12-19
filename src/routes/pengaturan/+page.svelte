@@ -245,12 +245,7 @@
 	class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-[calc(7rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))] sm:px-5 sm:pb-[calc(6rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))]"
 >
 	<header class="flex items-center gap-3">
-		<a
-			id="back-to-home"
-			href={resolve('/')}
-			class="-ml-2 grid size-11 shrink-0 place-items-center rounded-xl text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
-			aria-label="Kembali ke beranda"
-		>
+		<a id="back-to-home" href={resolve('/')} class="btn-back" aria-label="Kembali ke beranda">
 			<ArrowLeft size={22} aria-hidden="true" />
 		</a>
 		<div class="min-w-0 flex-1">
@@ -293,7 +288,7 @@
 							'flex min-h-[52px] items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all active:scale-[0.98]',
 							active
 								? 'border-accent bg-accent-wash text-accent-ink'
-								: 'border-ink-soft/60 bg-paper text-ink-soft hover:bg-paper-sunk'
+								: 'border-line bg-paper text-ink-soft hover:bg-paper-sunk'
 						]}
 					>
 						<div
@@ -404,7 +399,7 @@
 					disabled={busy}
 					aria-busy={busyAction === 'export'}
 					onclick={handleExport}
-					class="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-paper transition-all hover:bg-ink/90 active:scale-[0.98] disabled:opacity-60"
+					class="btn-primary w-full"
 				>
 					<Download size={16} aria-hidden="true" />
 					<span>{busyAction === 'export' ? 'Menyimpan...' : 'Cadangkan Data'}</span>
@@ -417,7 +412,7 @@
 					disabled={busy}
 					aria-busy={busyAction === 'import'}
 					onclick={handleImportClick}
-					class="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-line bg-paper px-4 py-2.5 text-sm font-semibold text-ink transition-all hover:bg-paper-sunk active:scale-[0.98] disabled:opacity-60"
+					class="btn-secondary w-full"
 				>
 					<Upload size={16} aria-hidden="true" />
 					<span>{busyAction === 'import' ? 'Membuka...' : 'Pulihkan Data'}</span>
@@ -485,7 +480,7 @@
 							id="backup-confirm-restore-btn"
 							type="button"
 							onclick={confirmRestore}
-							class="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-ink px-4 py-2 text-sm font-semibold text-paper transition-all hover:bg-ink/90 active:scale-[0.98]"
+							class="btn-primary w-full"
 						>
 							Pulihkan & Ganti Data
 						</button>
@@ -493,7 +488,7 @@
 							id="backup-cancel-restore-btn"
 							type="button"
 							onclick={cancelRestore}
-							class="flex min-h-[44px] w-full items-center justify-center rounded-xl border border-line bg-paper px-4 py-2 text-sm font-medium text-ink transition-all hover:bg-paper-sunk active:scale-[0.98]"
+							class="btn-secondary w-full"
 						>
 							Batal
 						</button>

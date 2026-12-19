@@ -57,7 +57,7 @@
 		<a
 			id="back-to-home"
 			href={resolve('/materi')}
-			class="-ml-2 grid size-11 shrink-0 place-items-center rounded-xl text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
+			class="btn-back"
 			aria-label="Kembali ke daftar materi"
 		>
 			<ArrowLeft size={22} />

@@ -106,7 +106,7 @@
 		<a
 			id="back-to-materi"
 			href={resolve('/materi')}
-			class="-ml-2 grid size-11 shrink-0 place-items-center rounded-xl text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink active:scale-95"
+			class="btn-back"
 			aria-label="Kembali ke daftar materi"
 		>
 			<ArrowLeft size={22} aria-hidden="true" />
@@ -134,14 +134,14 @@
 				type="search"
 				bind:value={searchQuery}
 				placeholder="Cari kaidah, misal: idhafah, dhomir, huruf jar..."
-				class="min-h-[44px] w-full rounded-xl border border-ink-soft/60 bg-paper-raised py-2.5 pr-11 pl-10 text-sm text-ink placeholder:text-ink-faint focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
+				class="h-11 w-full rounded-xl border border-line bg-paper-raised py-2.5 pr-11 pl-10 text-sm text-ink transition-colors placeholder:text-ink-faint focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
 			/>
 			{#if searchQuery}
 				<button
 					type="button"
 					onclick={() => (searchQuery = '')}
 					aria-label="Hapus pencarian"
-					class="absolute top-1/2 right-1 grid size-10 -translate-y-1/2 place-items-center rounded-lg text-ink-faint hover:bg-paper-sunk hover:text-ink"
+					class="absolute top-1/2 right-1 grid size-11 -translate-y-1/2 place-items-center rounded-lg text-ink-faint transition-colors hover:bg-paper-sunk hover:text-ink active:scale-[0.92]"
 				>
 					<X size={16} aria-hidden="true" />
 				</button>
@@ -159,12 +159,7 @@
 					type="button"
 					aria-pressed={selectedBook === 'all'}
 					onclick={() => (selectedBook = 'all')}
-					class={[
-						'min-h-[44px] rounded-xl border px-3.5 text-xs font-semibold transition-all active:scale-[0.97]',
-						selectedBook === 'all'
-							? 'border-accent bg-accent-wash text-accent-ink'
-							: 'border-ink-soft/60 bg-paper-raised text-ink-soft hover:bg-paper-sunk'
-					]}
+					class={['btn-chip', selectedBook === 'all' && 'btn-chip-active']}
 				>
 					Semua ({cheatsheets.length})
 				</button>
@@ -176,12 +171,7 @@
 						type="button"
 						aria-pressed={active}
 						onclick={() => (selectedBook = book.id)}
-						class={[
-							'min-h-[44px] rounded-xl border px-3.5 text-xs font-semibold transition-all active:scale-[0.97]',
-							active
-								? 'border-accent bg-accent-wash text-accent-ink'
-								: 'border-ink-soft/60 bg-paper-raised text-ink-soft hover:bg-paper-sunk'
-						]}
+						class={['btn-chip', active && 'btn-chip-active']}
 					>
 						{book.label} ({count})
 					</button>
@@ -214,7 +204,7 @@
 					id="kaidah-reset-filters"
 					type="button"
 					onclick={resetFilters}
-					class="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-ink px-4 text-xs font-semibold text-paper transition-all hover:bg-ink/90 active:scale-[0.98]"
+					class="btn-primary-sm mt-4"
 				>
 					Tampilkan semua kaidah
 				</button>
@@ -377,7 +367,7 @@
 											{#if lesson}
 												<a
 													href={resolve('/lesson/[id]', { id: lesson.id })}
-													class="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-ink-soft/60 bg-paper px-3 text-xs font-semibold text-ink transition-colors hover:bg-paper-sunk active:scale-[0.98]"
+													class="btn-chip bg-paper px-3 text-ink"
 												>
 													<BookOpen size={14} class="shrink-0 text-accent-ink" aria-hidden="true" />
 													<span>{getBook(lesson.bookId).label} · {lesson.label}</span>

@@ -19,7 +19,7 @@
 		<a
 			id="back-to-pengaturan"
 			href={resolve('/pengaturan')}
-			class="-ml-2 grid size-11 shrink-0 place-items-center rounded-xl text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
+			class="btn-back"
 			aria-label="Kembali ke halaman Pengaturan"
 		>
 			<ArrowLeft size={22} aria-hidden="true" />

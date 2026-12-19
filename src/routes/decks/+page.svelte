@@ -59,13 +59,13 @@
 				<a
 					id="deck-{deck.id}"
 					href={resolve('/deck/[id]', { id: deck.id })}
-					class="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-paper-sunk/60 focus-visible:bg-paper-sunk/60 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset focus-visible:outline-none"
+					class="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-paper-sunk/60 focus-visible:bg-paper-sunk/60 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none focus-visible:ring-inset"
 				>
 					<div class="min-w-0 flex-1">
 						<div class="flex items-baseline justify-between gap-3">
 							<h3 class="font-semibold text-ink">{deck.title}</h3>
 						</div>
-						<p class="mt-0.5 text-sm text-ink line-clamp-2">{deck.description}</p>
+						<p class="mt-0.5 line-clamp-2 text-sm text-ink">{deck.description}</p>
 						<div class="mt-3 flex items-center gap-3">
 							<DeckProgress {...stats} />
 							<span class="shrink-0 text-xs font-medium text-ink tabular-nums">
@@ -83,14 +83,9 @@
 	</ul>
 {/snippet}
 
-<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
+<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:px-5 sm:pb-24">
 	<header class="flex items-center gap-3">
-		<a
-			id="back-to-home"
-			href={resolve('/')}
-			class="-ml-2 grid size-11 place-items-center rounded-xl text-ink transition-colors hover:bg-paper-sunk hover:text-ink"
-			aria-label="Kembali ke beranda"
-		>
+		<a id="back-to-home" href={resolve('/')} class="btn-back" aria-label="Kembali ke beranda">
 			<ArrowLeft size={22} />
 		</a>
 		<div class="min-w-0 flex-1">
@@ -150,8 +145,14 @@
 			href={resolve('/deck/[id]', { id: 'starred' })}
 			class="group flex items-center gap-3.5 rounded-2xl bg-paper-raised p-4 shadow-card ring-1 ring-accent/30 transition-colors hover:bg-paper-sunk/60 active:scale-[0.99]"
 		>
-			<div class="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-wash text-accent-ink">
-				<Bookmark size={20} strokeWidth={2.25} fill={starredDeck.cards.length > 0 ? 'currentColor' : 'none'} />
+			<div
+				class="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-wash text-accent-ink"
+			>
+				<Bookmark
+					size={20}
+					strokeWidth={2.25}
+					fill={starredDeck.cards.length > 0 ? 'currentColor' : 'none'}
+				/>
 			</div>
 
 			<div class="min-w-0 flex-1">

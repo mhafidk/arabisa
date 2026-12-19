@@ -95,12 +95,7 @@
 <main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:px-5 sm:pb-24">
 	<!-- Header -->
 	<header class="flex items-center gap-3">
-		<a
-			id="back-to-home"
-			href={resolve('/')}
-			class="-ml-2 grid size-11 shrink-0 place-items-center rounded-xl text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink active:scale-95"
-			aria-label="Kembali ke beranda"
-		>
+		<a id="back-to-home" href={resolve('/')} class="btn-back" aria-label="Kembali ke beranda">
 			<ArrowLeft size={22} />
 		</a>
 		<div class="min-w-0 flex-1">
@@ -154,7 +149,7 @@
 	<a
 		id="open-kaidah-materi"
 		href={resolve('/kaidah')}
-		class="group mt-3.5 flex min-h-[56px] items-center justify-between gap-3 rounded-2xl border border-ink-soft/60 bg-paper px-4 py-3 transition-colors hover:bg-paper-sunk active:scale-[0.99]"
+		class="group mt-3.5 flex min-h-[56px] items-center justify-between gap-3 rounded-2xl border border-line bg-paper px-4 py-3 transition-all hover:bg-paper-sunk active:scale-[0.99]"
 	>
 		<div class="flex min-w-0 items-center gap-3">
 			<div
@@ -271,7 +266,7 @@
 						searchQuery = '';
 						setFilter('all');
 					}}
-					class="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-paper transition-all hover:bg-ink/90 active:scale-[0.97]"
+					class="btn-primary-sm mt-4"
 				>
 					Tampilkan semua materi
 				</button>

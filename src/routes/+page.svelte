@@ -105,7 +105,7 @@
 				<a
 					id="continue-learning-cta"
 					href={resolve('/lesson/[id]', { id: nextLesson.id })}
-					class="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 text-sm font-semibold text-paper transition-all hover:bg-ink/90 active:scale-[0.98]"
+					class="btn-primary w-full"
 				>
 					<BookOpen size={16} />
 					<span>
@@ -122,7 +122,7 @@
 					<a
 						id="study-desk-deck"
 						href={resolve('/deck/[id]', { id: activeDeck.id })}
-						class="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-line bg-paper px-4 text-sm font-medium text-ink transition-all hover:bg-paper-sunk active:scale-[0.98]"
+						class="btn-secondary w-full"
 					>
 						<Layers size={16} class="text-accent-ink" />
 						<span>Kosakata</span>
@@ -132,7 +132,7 @@
 				<a
 					id="study-desk-quiz"
 					href="{resolve('/latihan')}?topic={nextLesson.id}"
-					class="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-line bg-paper px-4 text-sm font-medium text-ink transition-all hover:bg-paper-sunk active:scale-[0.98]"
+					class="btn-secondary w-full"
 				>
 					<ClipboardCheck size={16} class="text-good" />
 					<span>Latihan</span>
@@ -279,20 +279,12 @@
 		</ol>
 
 		<div class="mt-4 flex flex-col gap-2.5">
-			<a
-				id="view-all-lessons"
-				href={resolve('/materi')}
-				class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-paper-raised px-4 font-semibold text-ink shadow-card transition-colors hover:bg-paper-sunk/60 active:scale-[0.99]"
-			>
+			<a id="view-all-lessons" href={resolve('/materi')} class="btn-surface w-full">
 				<span>Buka seluruh materi ({lessons.length} pelajaran)</span>
 				<ArrowRight size={16} aria-hidden="true" />
 			</a>
 
-			<a
-				id="open-kaidah-home"
-				href={resolve('/kaidah')}
-				class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-ink-soft/60 bg-paper px-4 text-sm font-semibold text-ink transition-colors hover:bg-paper-sunk active:scale-[0.99]"
-			>
+			<a id="open-kaidah-home" href={resolve('/kaidah')} class="btn-secondary w-full">
 				<BookMarked size={16} class="text-accent-ink" aria-hidden="true" />
 				<span>Ringkasan kaidah ({cheatsheets.length} tabel rujukan)</span>
 			</a>

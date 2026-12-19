@@ -201,10 +201,7 @@
 	});
 
 	const hasActiveFilters = $derived(
-		query.trim() !== '' ||
-			selectedLesson !== 'all' ||
-			selectedCategory !== 'Semua' ||
-			onlyStarred
+		query.trim() !== '' || selectedLesson !== 'all' || selectedCategory !== 'Semua' || onlyStarred
 	);
 
 	function onSearchInput(value: string) {
@@ -250,8 +247,7 @@
 		const currentIdx = options.indexOf(document.activeElement as HTMLButtonElement);
 		let nextIdx = 0;
 		if (e.key === 'ArrowDown') nextIdx = currentIdx < 0 ? 0 : (currentIdx + 1) % options.length;
-		else if (e.key === 'ArrowUp')
-			nextIdx = currentIdx <= 0 ? options.length - 1 : currentIdx - 1;
+		else if (e.key === 'ArrowUp') nextIdx = currentIdx <= 0 ? options.length - 1 : currentIdx - 1;
 		else if (e.key === 'Home') nextIdx = 0;
 		else if (e.key === 'End') nextIdx = options.length - 1;
 
@@ -296,14 +292,9 @@
 	/>
 </svelte:head>
 
-<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
+<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:px-5 sm:pb-24">
 	<header class="flex items-center gap-3">
-		<a
-			id="back-to-home"
-			href={resolve('/')}
-			class="-ml-2 grid size-11 shrink-0 place-items-center rounded-xl text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
-			aria-label="Kembali ke beranda"
-		>
+		<a id="back-to-home" href={resolve('/')} class="btn-back" aria-label="Kembali ke beranda">
 			<ArrowLeft size={22} />
 		</a>
 		<div class="min-w-0 flex-1">
@@ -328,7 +319,7 @@
 			oninput={(e) => onSearchInput(e.currentTarget.value)}
 			placeholder="Cari kata Arab, jamak, atau arti Indonesia..."
 			aria-label="Cari kata dalam bahasa Indonesia atau Arab"
-			class="h-11 w-full rounded-xl border border-line bg-paper-raised pr-11 pl-10 text-sm text-ink placeholder:text-ink-faint transition-colors focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
+			class="h-11 w-full rounded-xl border border-line bg-paper-raised pr-11 pl-10 text-sm text-ink transition-colors placeholder:text-ink-faint focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
 		/>
 		{#if query}
 			<button
@@ -355,7 +346,7 @@
 				onclick={() => (dropdownOpen = !dropdownOpen)}
 				onkeydown={handleTriggerKeydown}
 				class={[
-					'flex h-11 w-full items-center justify-between gap-2 rounded-xl border bg-paper-raised px-3.5 text-left text-xs font-semibold text-ink transition-colors hover:bg-paper-sunk/60 active:bg-paper-sunk focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none',
+					'flex h-11 w-full items-center justify-between gap-2 rounded-xl border bg-paper-raised px-3.5 text-left text-xs font-semibold text-ink transition-colors hover:bg-paper-sunk/60 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none active:bg-paper-sunk',
 					dropdownOpen
 						? 'border-accent ring-2 ring-accent'
 						: selectedLesson !== 'all'
@@ -413,12 +404,7 @@
 							]}
 						>
 							<div class="min-w-0">
-								<p
-									class={[
-										'text-sm font-semibold',
-										selected ? 'text-accent-ink' : 'text-ink'
-									]}
-								>
+								<p class={['text-sm font-semibold', selected ? 'text-accent-ink' : 'text-ink']}>
 									{opt.label}
 								</p>
 								{#if opt.subtitle}
@@ -450,7 +436,12 @@
 					: 'border border-line bg-paper-raised text-ink-soft hover:bg-paper-sunk hover:text-ink'
 			]}
 		>
-			<Bookmark size={15} strokeWidth={2.2} fill={onlyStarred ? 'currentColor' : 'none'} aria-hidden="true" />
+			<Bookmark
+				size={15}
+				strokeWidth={2.2}
+				fill={onlyStarred ? 'currentColor' : 'none'}
+				aria-hidden="true"
+			/>
 			<span>Disimpan ({starredCount})</span>
 		</button>
 	</div>
@@ -470,9 +461,7 @@
 					onclick={() => setCategoryFilter(cat)}
 					class={[
 						'min-h-[44px] shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all active:scale-[0.96]',
-						active
-							? 'bg-ink text-paper'
-							: 'bg-paper-sunk text-ink-soft hover:text-ink'
+						active ? 'bg-ink text-paper' : 'bg-paper-sunk text-ink-soft hover:text-ink'
 					]}
 				>
 					{cat}
@@ -491,13 +480,12 @@
 			class="mt-3 flex items-center justify-between gap-3 rounded-xl bg-accent-wash/80 px-3.5 py-2.5 text-xs"
 		>
 			<span class="font-medium text-ink">
-				Kamu menyimpan <strong class="font-semibold text-accent-ink tabular-nums">{starredCount} kosakata</strong>
+				Kamu menyimpan <strong class="font-semibold text-accent-ink tabular-nums"
+					>{starredCount} kosakata</strong
+				>
 				untuk dihafal.
 			</span>
-			<a
-				href={resolve('/deck/[id]', { id: 'starred' })}
-				class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg bg-ink px-3.5 py-2 font-semibold text-paper transition-transform active:scale-[0.96]"
-			>
+			<a href={resolve('/deck/[id]', { id: 'starred' })} class="btn-primary-sm shrink-0 px-3.5">
 				<Layers size={13} />
 				<span>Latih flashcard</span>
 			</a>
@@ -524,17 +512,14 @@
 			<p class="font-semibold text-ink">Tidak ada kosakata yang cocok</p>
 			<p class="mt-1 text-xs text-ink-faint">
 				{#if onlyStarred && starredCount === 0}
-					Kamu belum menandai kosakata favorit/sulit. Ketuk ikon markah pada daftar kata untuk menyimpannya.
+					Kamu belum menandai kosakata favorit/sulit. Ketuk ikon markah pada daftar kata untuk
+					menyimpannya.
 				{:else}
 					Coba gunakan kata kunci atau kombinasi filter pelajaran & kategori lainnya.
 				{/if}
 			</p>
 			{#if hasActiveFilters}
-				<button
-					type="button"
-					onclick={resetAllFilters}
-					class="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-paper transition-all hover:bg-ink/90 active:scale-[0.97]"
-				>
+				<button type="button" onclick={resetAllFilters} class="btn-primary-sm mt-4">
 					Atur ulang filter
 				</button>
 			{/if}
@@ -581,7 +566,7 @@
 					</div>
 
 					<!-- Row 2: Indonesian Meaning & Transliteration (Left) + Large Arabic Word (Right) -->
-					<div class="mt-1.5 flex items-center justify-between gap-4 h-20">
+					<div class="mt-1.5 flex h-20 items-center justify-between gap-4">
 						<div class="min-w-0 flex-1">
 							<p class="text-base leading-snug font-semibold text-ink">{card.en}</p>
 							<p class="mt-0.5 text-xs text-latin italic">{card.tr}</p>
@@ -594,7 +579,9 @@
 
 					<!-- Row 3: Optional Plural (Jamak) Strip -->
 					{#if card.pluralAr}
-						<div class="mt-2.5 flex items-center justify-between gap-3 rounded-xl bg-paper-sunk/75 px-3 py-3">
+						<div
+							class="mt-2.5 flex items-center justify-between gap-3 rounded-xl bg-paper-sunk/75 px-3 py-3"
+						>
 							<div class="flex items-center gap-2">
 								<span class="text-[10px] font-semibold tracking-wide text-ink-faint uppercase">
 									Bentuk Jamak

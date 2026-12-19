@@ -366,7 +366,7 @@
 			href={topicFilter !== 'all' && topicFilter !== 'mistakes' && !isBookTopic(topicFilter)
 				? resolve('/lesson/[id]', { id: topicFilter })
 				: resolve('/')}
-			class="-ml-2 grid size-11 shrink-0 place-items-center rounded-xl text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
+			class="btn-back"
 			aria-label={topicFilter !== 'all' && topicFilter !== 'mistakes' && !isBookTopic(topicFilter)
 				? `Kembali ke ${activeFilter.label}`
 				: 'Kembali ke beranda'}
@@ -396,7 +396,7 @@
 			<button
 				type="button"
 				onclick={() => resetQuiz('mistakes')}
-				class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-again px-3.5 py-2 font-semibold text-paper transition-transform active:scale-[0.96]"
+				class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-again px-3.5 py-2 text-xs font-semibold text-paper transition-all hover:bg-again/90 active:scale-[0.98]"
 			>
 				Latih ulang
 			</button>
@@ -539,11 +539,7 @@
 			<p class="mt-1.5 text-sm text-ink-soft">
 				Semua soal yang pernah salah sudah berhasil kamu perbaiki.
 			</p>
-			<button
-				type="button"
-				onclick={() => resetQuiz('all')}
-				class="mt-6 flex h-12 items-center justify-center rounded-xl bg-ink px-6 text-sm font-semibold text-paper transition-transform active:scale-[0.98]"
-			>
+			<button type="button" onclick={() => resetQuiz('all')} class="btn-primary mt-6 px-6">
 				Latihan semua topik
 			</button>
 		</section>
@@ -573,39 +569,29 @@
 				{/if}
 
 				{#if topicFilter !== 'mistakes'}
-					<button
-						type="button"
-						onclick={() => resetQuiz(topicFilter)}
-						class="flex h-12 items-center justify-center gap-2 rounded-xl bg-ink font-semibold text-paper transition-transform active:scale-[0.98]"
-					>
+					<button type="button" onclick={() => resetQuiz(topicFilter)} class="btn-primary w-full">
 						<RotateCcw size={18} /> Coba lagi
 					</button>
 				{:else if previousTopic !== 'all'}
-					<a
-						href={resolve('/lesson/[id]', { id: previousTopic })}
-						class="flex h-12 items-center justify-center rounded-xl bg-ink font-semibold text-paper transition-transform active:scale-[0.98]"
-					>
+					<a href={resolve('/lesson/[id]', { id: previousTopic })} class="btn-primary w-full">
 						Kembali ke {previousTopicLabel}
 					</a>
 				{/if}
 
 				{#if topicFilter !== 'all' && topicFilter !== 'mistakes'}
-					<a
-						href={resolve('/lesson/[id]', { id: topicFilter })}
-						class="flex h-12 items-center justify-center rounded-xl border border-line bg-paper-raised font-semibold text-ink transition-colors hover:bg-paper-sunk"
-					>
+					<a href={resolve('/lesson/[id]', { id: topicFilter })} class="btn-secondary w-full">
 						Kembali ke {activeFilter.label}
 					</a>
 				{/if}
 				<a
 					href={resolve('/')}
 					class={[
-						'flex h-12 items-center justify-center rounded-xl font-semibold transition-colors',
+						'w-full',
 						topicFilter === 'mistakes' &&
 						previousTopic === 'all' &&
 						progress.mistakeIds.length === 0
-							? 'bg-ink text-paper hover:bg-ink/90'
-							: 'text-ink-soft hover:bg-paper-sunk hover:text-ink'
+							? 'btn-primary'
+							: 'btn-ghost'
 					]}
 				>
 					Kembali ke beranda
@@ -806,16 +792,12 @@
 					type="button"
 					disabled={pickedTokens.length === 0}
 					onclick={checkScrambleAnswer}
-					class="flex h-12 w-full items-center justify-center rounded-xl bg-ink font-semibold text-paper transition-all hover:bg-ink/90 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40"
+					class="btn-primary w-full disabled:pointer-events-none disabled:opacity-40"
 				>
 					Periksa jawaban
 				</button>
 			{:else if answered}
-				<button
-					type="button"
-					onclick={nextQuestion}
-					class="flex h-12 w-full items-center justify-center rounded-xl bg-ink font-semibold text-paper transition-transform active:scale-[0.98]"
-				>
+				<button type="button" onclick={nextQuestion} class="btn-primary w-full">
 					{currentIndex + 1 < total ? 'Soal berikutnya' : 'Lihat hasil'}
 				</button>
 			{/if}
