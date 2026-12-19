@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
+	import BookMarked from '@lucide/svelte/icons/book-marked';
 	import BookOpen from '@lucide/svelte/icons/book-open';
 	import Check from '@lucide/svelte/icons/check';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
@@ -9,13 +10,12 @@
 	import X from '@lucide/svelte/icons/x';
 	import BookTabs from '#lib/components/BookTabs.svelte';
 	import { books, getBook, type BookId } from '#lib/data/books.ts';
+	import { cheatsheets } from '#lib/data/cheatsheets.ts';
 	import { decks } from '#lib/data/decks.ts';
 	import { lessons } from '#lib/data/lessons.ts';
 	import { progress } from '#lib/progress.svelte.ts';
 
-	const activeLessonId = $derived(
-		lessons.find((l) => !progress.isLessonDone(l.id))?.id ?? null
-	);
+	const activeLessonId = $derived(lessons.find((l) => !progress.isLessonDone(l.id))?.id ?? null);
 
 	// Smart default: open the book containing the user's next uncompleted lesson
 	let selectedBook = $state<BookId>(
@@ -92,7 +92,7 @@
 	/>
 </svelte:head>
 
-<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
+<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:px-5 sm:pb-24">
 	<!-- Header -->
 	<header class="flex items-center gap-3">
 		<a
@@ -104,7 +104,7 @@
 			<ArrowLeft size={22} />
 		</a>
 		<div class="min-w-0 flex-1">
-			<h1 class="truncate text-lg leading-tight font-semibold text-ink sm:text-xl text-balance">
+			<h1 class="truncate text-lg leading-tight font-semibold text-balance text-ink sm:text-xl">
 				Materi Pembelajaran
 			</h1>
 			<p class="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-ink-soft">
@@ -150,6 +150,33 @@
 		</div>
 	</section>
 
+	<!-- Quick Access to Grammar Cheat Sheets -->
+	<a
+		id="open-kaidah-materi"
+		href={resolve('/kaidah')}
+		class="group mt-3.5 flex min-h-[56px] items-center justify-between gap-3 rounded-2xl border border-ink-soft/60 bg-paper px-4 py-3 transition-colors hover:bg-paper-sunk active:scale-[0.99]"
+	>
+		<div class="flex min-w-0 items-center gap-3">
+			<div
+				class="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-wash text-accent-ink"
+				aria-hidden="true"
+			>
+				<BookMarked size={18} />
+			</div>
+			<div class="min-w-0">
+				<p class="text-sm font-semibold text-ink">Ringkasan Kaidah</p>
+				<p class="text-xs text-ink-faint">
+					{cheatsheets.length} tabel rujukan cepat Jilid 1 & 2
+				</p>
+			</div>
+		</div>
+		<ChevronRight
+			size={18}
+			aria-hidden="true"
+			class="shrink-0 text-ink-faint transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5"
+		/>
+	</a>
+
 	<!-- Search Input (Same as Kosakata page, hardened touch targets) -->
 	<div class="relative mt-5">
 		<label for="lesson-search" class="sr-only">Cari materi pembelajaran</label>
@@ -168,7 +195,7 @@
 			autocomplete="off"
 			autocorrect="off"
 			spellcheck="false"
-			class="h-11 w-full rounded-xl border border-line bg-paper-raised pr-11 pl-10 text-sm text-ink placeholder:text-ink-soft transition-colors focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
+			class="h-11 w-full rounded-xl border border-line bg-paper-raised pr-11 pl-10 text-sm text-ink transition-colors placeholder:text-ink-soft focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
 		/>
 		{#if searchQuery}
 			<button
@@ -183,7 +210,11 @@
 	</div>
 
 	<!-- Status Filter Buttons (Min 44px touch targets, valid ARIA semantics) -->
-	<div class="mt-3 flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter status materi">
+	<div
+		class="mt-3 flex items-center gap-2 overflow-x-auto pb-1"
+		role="group"
+		aria-label="Filter status materi"
+	>
 		<button
 			type="button"
 			aria-pressed={filterStatus === 'all'}
@@ -192,7 +223,7 @@
 				'inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl px-5 py-2 text-xs font-semibold transition-all active:scale-[0.97]',
 				filterStatus === 'all'
 					? 'bg-ink text-paper'
-					: 'bg-paper-raised border border-line text-ink-soft hover:bg-paper-sunk hover:text-ink'
+					: 'border border-line bg-paper-raised text-ink-soft hover:bg-paper-sunk hover:text-ink'
 			]}
 		>
 			Semua ({scopeLessons.length})
@@ -205,7 +236,7 @@
 				'inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl px-5 py-2 text-xs font-semibold transition-all active:scale-[0.97]',
 				filterStatus === 'uncompleted'
 					? 'bg-ink text-paper'
-					: 'bg-paper-raised border border-line text-ink-soft hover:bg-paper-sunk hover:text-ink'
+					: 'border border-line bg-paper-raised text-ink-soft hover:bg-paper-sunk hover:text-ink'
 			]}
 		>
 			Belum selesai ({scopeLessons.length - scopeCompletedCount})
@@ -218,7 +249,7 @@
 				'inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl px-5 py-2 text-xs font-semibold transition-all active:scale-[0.97]',
 				filterStatus === 'completed'
 					? 'bg-ink text-paper'
-					: 'bg-paper-raised border border-line text-ink-soft hover:bg-paper-sunk hover:text-ink'
+					: 'border border-line bg-paper-raised text-ink-soft hover:bg-paper-sunk hover:text-ink'
 			]}
 		>
 			Selesai ({scopeCompletedCount})
@@ -230,8 +261,8 @@
 		{#if filteredLessons.length === 0}
 			<div class="rounded-2xl bg-paper-raised p-8 text-center shadow-card">
 				<Search size={28} class="mx-auto mb-2 text-ink-faint" />
-				<p class="text-sm font-semibold text-ink text-balance">Tidak ada materi yang cocok</p>
-				<p class="mt-1 text-xs text-ink-soft text-pretty">
+				<p class="text-sm font-semibold text-balance text-ink">Tidak ada materi yang cocok</p>
+				<p class="mt-1 text-xs text-pretty text-ink-soft">
 					Coba kata kunci pencarian lain atau pilih status filter yang berbeda.
 				</p>
 				<button
@@ -251,7 +282,8 @@
 					{#if isGlobalSearch}
 						Menampilkan <strong class="text-ink">{filteredLessons.length}</strong> hasil dari semua jilid
 					{:else if filterStatus !== 'all'}
-						Menampilkan <strong class="text-ink">{filteredLessons.length}</strong> dari {bookLessons.length} materi {currentBook.label}
+						Menampilkan <strong class="text-ink">{filteredLessons.length}</strong> dari {bookLessons.length}
+						materi {currentBook.label}
 					{:else}
 						{currentBook.label} ({bookLessons.length} pelajaran)
 					{/if}
@@ -279,7 +311,7 @@
 									done
 										? 'bg-good-wash text-good'
 										: isActive
-											? 'bg-accent-wash text-accent-ink font-extrabold ring-1 ring-accent/40'
+											? 'bg-accent-wash font-extrabold text-accent-ink ring-1 ring-accent/40'
 											: 'bg-paper-sunk text-ink-soft'
 								]}
 							>
@@ -296,26 +328,32 @@
 
 							<div class="min-w-0 flex-1">
 								<div>
-									<p class="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-ink-soft uppercase">
+									<p
+										class="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-ink-soft uppercase"
+									>
 										{#if isGlobalSearch}
-											<span class="rounded bg-accent-wash px-1.5 py-0.5 text-[10px] font-bold text-accent-ink">
+											<span
+												class="rounded bg-accent-wash px-1.5 py-0.5 text-[10px] font-bold text-accent-ink"
+											>
 												{getBook(lesson.bookId).label}
 											</span>
 										{/if}
 										<span>{lesson.label}</span>
 									</p>
-									<h2 class="mt-0.5 text-base font-semibold leading-snug text-ink text-balance">
+									<h2 class="mt-0.5 text-base leading-snug font-semibold text-balance text-ink">
 										{lesson.title}
 									</h2>
 								</div>
 
 								<!-- Core Concept Box -->
 								{#if lesson.coreConcept}
-									<div class="mt-2.5 flex flex-col items-center justify-center rounded-xl bg-paper-sunk/80 px-3 py-2 text-center">
+									<div
+										class="mt-2.5 flex flex-col items-center justify-center rounded-xl bg-paper-sunk/80 px-3 py-2 text-center"
+									>
 										<p
 											lang="ar"
 											dir="rtl"
-											class="font-arabic text-base font-bold leading-normal text-ink sm:text-lg"
+											class="font-arabic text-base leading-normal font-bold text-ink sm:text-lg"
 										>
 											{lesson.coreConcept.highlightAr}
 										</p>
@@ -325,7 +363,7 @@
 									</div>
 								{/if}
 
-								<p class="mt-2 text-sm leading-relaxed text-ink text-pretty">
+								<p class="mt-2 text-sm leading-relaxed text-pretty text-ink">
 									{lesson.summary}
 								</p>
 
@@ -368,7 +406,7 @@
 
 							<ChevronRight
 								size={20}
-								class="self-center shrink-0 text-ink-faint transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5"
+								class="shrink-0 self-center text-ink-faint transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5"
 							/>
 						</a>
 					</li>

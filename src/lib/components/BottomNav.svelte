@@ -16,7 +16,8 @@
 			label: 'Beranda',
 			href: resolve('/'),
 			icon: BookOpen,
-			match: (p: string) => p === '/' || p.startsWith('/lesson/') || p.startsWith('/materi')
+			match: (p: string) =>
+				p === '/' || p.startsWith('/lesson/') || p.startsWith('/materi') || p.startsWith('/kaidah')
 		},
 		{
 			id: 'nav-tab-decks',

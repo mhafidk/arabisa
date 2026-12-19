@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
+	import BookMarked from '@lucide/svelte/icons/book-marked';
 	import BookOpen from '@lucide/svelte/icons/book-open';
 	import Check from '@lucide/svelte/icons/check';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
@@ -9,6 +10,7 @@
 	import Layers from '@lucide/svelte/icons/layers';
 	import StarMark from '#lib/components/StarMark.svelte';
 	import { getBook } from '#lib/data/books.ts';
+	import { cheatsheets } from '#lib/data/cheatsheets.ts';
 	import { decks } from '#lib/data/decks.ts';
 	import { lessons } from '#lib/data/lessons.ts';
 	import { progress } from '#lib/progress.svelte.ts';
@@ -276,14 +278,23 @@
 			{/each}
 		</ol>
 
-		<div class="mt-4">
+		<div class="mt-4 flex flex-col gap-2.5">
 			<a
 				id="view-all-lessons"
 				href={resolve('/materi')}
-				class="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-paper-raised font-semibold text-ink shadow-card transition-colors hover:bg-paper-sunk/60"
+				class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-paper-raised px-4 font-semibold text-ink shadow-card transition-colors hover:bg-paper-sunk/60 active:scale-[0.99]"
 			>
 				<span>Buka seluruh materi ({lessons.length} pelajaran)</span>
-				<ArrowRight size={16} />
+				<ArrowRight size={16} aria-hidden="true" />
+			</a>
+
+			<a
+				id="open-kaidah-home"
+				href={resolve('/kaidah')}
+				class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-ink-soft/60 bg-paper px-4 text-sm font-semibold text-ink transition-colors hover:bg-paper-sunk active:scale-[0.99]"
+			>
+				<BookMarked size={16} class="text-accent-ink" aria-hidden="true" />
+				<span>Ringkasan kaidah ({cheatsheets.length} tabel rujukan)</span>
 			</a>
 		</div>
 	</section>

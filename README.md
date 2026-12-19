@@ -72,6 +72,7 @@ learn-arabic-app/
 │   ├── routes/
 │   │   ├── +page.svelte           # Halaman Beranda
 │   │   ├── materi/                # Indeks silabus & kurikulum lengkap
+│   │   ├── kaidah/                # Ringkasan kaidah (8 tabel rujukan cepat Jilid 1 & 2)
 │   │   ├── lesson/[id]/           # Detail pelajaran, kaidah, & contoh kalimat
 │   │   ├── decks/                 # Indeks dek flashcard & dek Kosakata Disimpan
 │   │   ├── deck/[id]/             # Latihan flashcard interaktif
