@@ -16,6 +16,7 @@ public class MainActivity extends BridgeActivity {
         EdgeToEdge.enable(this);
         registerPlugin(ArabicTtsPlugin.class);
         registerPlugin(ProgressBackupPlugin.class);
+        registerPlugin(HapticsFeedbackPlugin.class);
         super.onCreate(savedInstanceState);
 
         getOnBackPressedDispatcher().addCallback(

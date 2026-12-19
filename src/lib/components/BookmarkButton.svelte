@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Bookmark from '@lucide/svelte/icons/bookmark';
+	import { haptic } from '#lib/haptics.ts';
 	import { progress } from '#lib/progress.svelte.ts';
 
 	let {
@@ -30,6 +31,7 @@
 		e.stopPropagation();
 		e.preventDefault();
 		progress.toggleStarWord(ar);
+		haptic('light');
 	}
 </script>
 

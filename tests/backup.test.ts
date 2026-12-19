@@ -29,6 +29,7 @@ describe('backup helpers', () => {
 			completedLessons: ['lesson-1', 'lesson-2'],
 			theme: 'dark',
 			speechSpeed: 0.8,
+			haptics: false,
 			mistakeIds: ['q-1-3', 'q-2-1'],
 			starredWords: ['كِتَابٌ', 'قَلَمٌ']
 		};
@@ -117,6 +118,7 @@ describe('backup helpers', () => {
 			front: 'ar',
 			completedLessons: ['lesson-1', 'lesson-2'],
 			speechSpeed: 1.0,
+			haptics: true,
 			mistakeIds: ['q1'],
 			starredWords: ['بَيْتٌ']
 		});

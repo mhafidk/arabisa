@@ -10,6 +10,7 @@
 	import DeckProgress from '#lib/components/DeckProgress.svelte';
 	import SpeechSpeedToggle from '#lib/components/SpeechSpeedToggle.svelte';
 	import type { Card, Deck } from '#lib/data/decks.ts';
+	import { haptic } from '#lib/haptics.ts';
 	import { progress } from '#lib/progress.svelte.ts';
 	import { tts } from '#lib/tts.svelte.ts';
 	import type { PageProps } from './$types';
@@ -48,7 +49,7 @@
 		missed.clear();
 	}
 
-		// Restart only when the deck ID changes, not every time progress or star status is saved.
+	// Restart only when the deck ID changes, not every time progress or star status is saved.
 	let loadedDeckId = '';
 	$effect.pre(() => {
 		const d = deck;
@@ -58,17 +59,26 @@
 		}
 	});
 
+	function flipCard(next = !flipped) {
+		if (!current || flipped === next) return;
+		flipped = next;
+		haptic('light');
+	}
+
 	function grade(knewIt: boolean) {
 		if (!current || !flipped) return;
 		progress.grade(current, knewIt);
 		if (knewIt) {
+			const isLastCard = queue.length === 1;
 			if (!missed.has(current.id)) firstTry++;
 			cleared++;
 			queue = queue.slice(1);
+			haptic(isLastCard ? 'complete' : 'success');
 		} else {
 			// Send it to the back of the line to try again this session.
 			missed.add(current.id);
 			queue = [...queue.slice(1), current];
+			haptic('error');
 		}
 		flipped = false;
 	}
@@ -78,7 +88,7 @@
 		const onControl = (e.target as HTMLElement).closest('button, a');
 		if ((e.key === ' ' || e.key === 'Enter') && !onControl) {
 			e.preventDefault();
-			flipped = !flipped;
+			flipCard();
 		} else if (e.key === 'ArrowLeft' || e.key === '1') {
 			grade(false);
 		} else if (e.key === 'ArrowRight' || e.key === '2') {
@@ -115,7 +125,8 @@
 			<div class="min-w-0 flex-1">
 				<h1 class="truncate leading-tight font-semibold text-ink">{deck.title}</h1>
 				<p class="text-sm text-ink-faint tabular-nums">
-					{#if total === 0}0 kata{:else if finished}Selesai{:else}{Math.min(cleared + 1, total)} dari {total}{/if}
+					{#if total === 0}0 kata{:else if finished}Selesai{:else}{Math.min(cleared + 1, total)} dari
+						{total}{/if}
 				</p>
 			</div>
 			{#if !finished && current}
@@ -153,11 +164,13 @@
 			</section>
 		{:else if finished}
 			<section
-				class="flex flex-1 min-h-0 flex-col items-center justify-center overflow-y-auto py-4 text-center"
+				class="flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto py-4 text-center"
 				aria-live="polite"
 			>
 				<p lang="ar" dir="rtl" class="text-5xl font-bold text-accent-ink sm:text-6xl">أَحْسَنْتَ</p>
-				<h2 class="mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Bagus sekali.</h2>
+				<h2 class="mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+					Bagus sekali.
+				</h2>
 				<p class="mt-2 text-ink-soft">
 					Kamu telah menyelesaikan {total} kata dan menjawab benar
 					<strong class="font-semibold text-ink">{accuracy}%</strong> pada percobaan pertama.
@@ -203,15 +216,17 @@
 				</button>
 			</section>
 		{:else if current}
-			<section class="flex flex-1 min-h-0 flex-col items-center justify-center py-2 sm:py-4">
+			<section class="flex min-h-0 flex-1 flex-col items-center justify-center py-2 sm:py-4">
 				{#key current.id + cleared}
-					<div class="card-enter flex h-full w-full max-h-[min(26rem,58dvh)] flex-col items-center justify-center">
+					<div
+						class="card-enter flex h-full max-h-[min(26rem,58dvh)] w-full flex-col items-center justify-center"
+					>
 						<Flashcard
 							card={current}
 							front={progress.front}
 							{flipped}
 							isNew={progress.isNew(current)}
-							onflip={() => (flipped = !flipped)}
+							onflip={() => flipCard()}
 						/>
 					</div>
 				{/key}
@@ -241,7 +256,7 @@
 					<button
 						id="reveal"
 						type="button"
-						onclick={() => (flipped = true)}
+						onclick={() => flipCard(true)}
 						class="col-span-2 flex items-center justify-center gap-2 rounded-xl bg-ink font-semibold text-paper transition-transform active:scale-[0.98]"
 					>
 						Lihat jawaban

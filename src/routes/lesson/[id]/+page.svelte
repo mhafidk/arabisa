@@ -14,6 +14,7 @@
 	import { getBook } from '#lib/data/books.ts';
 	import { PLURAL_MAP } from '#lib/data/decks.ts';
 	import type { VocabCategory } from '#lib/data/lessons.ts';
+	import { haptic } from '#lib/haptics.ts';
 	import { progress } from '#lib/progress.svelte.ts';
 	import type { PageProps } from './$types';
 
@@ -316,7 +317,7 @@
 						</div>
 
 						<!-- Main word row: Indonesian meaning (Left) + Arabic word (Right) -->
-						<div class="mt-1.5 flex items-center justify-between gap-3 h-20">
+						<div class="mt-1.5 flex h-20 items-center justify-between gap-3">
 							<div class="min-w-0 flex-1">
 								<p class="leading-snug font-semibold text-ink">{item.id}</p>
 								<p class="mt-0.5 text-xs text-latin italic">{item.tr}</p>
@@ -391,7 +392,11 @@
 		<button
 			id="toggle-lesson-complete"
 			type="button"
-			onclick={() => progress.toggleLesson(lesson.id)}
+			onclick={() => {
+				const markingDone = !isDone;
+				progress.toggleLesson(lesson.id);
+				haptic(markingDone ? 'success' : 'light');
+			}}
 			class={[
 				'flex h-12 w-full items-center justify-center gap-2 rounded-xl font-semibold transition-all active:scale-[0.98]',
 				isDone
@@ -413,7 +418,9 @@
 					<ArrowLeft size={18} class="shrink-0 text-ink-faint" />
 					<div class="min-w-0">
 						<p class="text-xs text-ink-faint">
-							{prevCrossesBook ? `Kembali ke ${getBook(prevLesson.bookId).label}` : 'Materi sebelumnya'}
+							{prevCrossesBook
+								? `Kembali ke ${getBook(prevLesson.bookId).label}`
+								: 'Materi sebelumnya'}
 						</p>
 						<p class="truncate text-sm font-semibold text-ink">
 							{prevLesson.label}: {ltr(prevLesson.title)}
@@ -432,7 +439,9 @@
 				>
 					<div class="min-w-0 flex-1">
 						<p class="text-xs text-ink-faint">
-							{nextCrossesBook ? `Lanjut ke ${getBook(nextLesson.bookId).label}` : 'Materi selanjutnya'}
+							{nextCrossesBook
+								? `Lanjut ke ${getBook(nextLesson.bookId).label}`
+								: 'Materi selanjutnya'}
 						</p>
 						<p class="truncate text-sm font-semibold text-ink">
 							{nextLesson.label}: {ltr(nextLesson.title)}

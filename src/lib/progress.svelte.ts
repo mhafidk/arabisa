@@ -1,4 +1,5 @@
 import type { Card, Deck } from '#lib/data/decks.ts';
+import { setHapticsEnabledProvider } from '#lib/haptics.ts';
 import { load, save } from '#lib/storage.ts';
 
 /**
@@ -27,6 +28,7 @@ export interface ProgressData {
 	completedLessons: string[];
 	theme?: Theme;
 	speechSpeed?: SpeechSpeed;
+	haptics?: boolean;
 	mistakeIds?: string[];
 	starredWords?: string[];
 }
@@ -39,6 +41,7 @@ const EMPTY: ProgressData = {
 	front: 'ar',
 	completedLessons: [],
 	speechSpeed: 1.0,
+	haptics: true,
 	mistakeIds: [],
 	starredWords: []
 };
@@ -84,6 +87,19 @@ class Progress {
 
 	toggleSpeechSpeed() {
 		this.speechSpeed = this.speechSpeed === 1.0 ? 0.8 : 1.0;
+	}
+
+	get haptics(): boolean {
+		return this.#data.haptics !== false;
+	}
+
+	set haptics(value: boolean) {
+		this.#data.haptics = Boolean(value);
+		this.#persist();
+	}
+
+	toggleHaptics() {
+		this.haptics = !this.haptics;
 	}
 
 	/** Current streak, or 0 if the last study day was before yesterday. */
@@ -223,6 +239,7 @@ class Progress {
 			completedLessons: [...(snap.completedLessons ?? [])],
 			...(snap.theme === 'light' || snap.theme === 'dark' ? { theme: snap.theme } : {}),
 			speechSpeed: this.speechSpeed,
+			haptics: this.haptics,
 			mistakeIds: [...(snap.mistakeIds ?? [])],
 			starredWords: [...(snap.starredWords ?? [])]
 		};
@@ -241,6 +258,7 @@ class Progress {
 			completedLessons: [...next.completedLessons],
 			...(next.theme === 'light' || next.theme === 'dark' ? { theme: next.theme } : {}),
 			speechSpeed: next.speechSpeed ?? 1.0,
+			haptics: next.haptics !== false,
 			mistakeIds: [...(next.mistakeIds ?? [])],
 			starredWords: [...(next.starredWords ?? [])]
 		};
@@ -263,3 +281,4 @@ class Progress {
 }
 
 export const progress = new Progress();
+setHapticsEnabledProvider(() => progress.haptics);

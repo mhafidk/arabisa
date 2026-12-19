@@ -13,6 +13,7 @@
 	import { exercises, type QuizQuestion } from '#lib/data/exercises.ts';
 	import { lessons } from '#lib/data/lessons.ts';
 	import { progress } from '#lib/progress.svelte.ts';
+	import { haptic } from '#lib/haptics.ts';
 
 	type FilterTopic = 'all' | 'mistakes' | BookId | QuizQuestion['lessonId'];
 
@@ -256,6 +257,7 @@
 			score++;
 		}
 		progress.recordQuizAnswer(currentQuestion.id, correct);
+		haptic(correct ? 'success' : 'error');
 	}
 
 	function toggleScrambleToken(tokenId: string) {
@@ -265,6 +267,7 @@
 		} else {
 			scramblePickedIds = [...scramblePickedIds, tokenId];
 		}
+		haptic('light');
 	}
 
 	function clearScrambleSelection() {
@@ -283,6 +286,7 @@
 			score++;
 		}
 		progress.recordQuizAnswer(currentQuestion.id, correct);
+		haptic(correct ? 'success' : 'error');
 	}
 
 	function nextQuestion() {
@@ -294,6 +298,7 @@
 			scrambleIsCorrect = false;
 		} else {
 			finished = true;
+			haptic('complete');
 		}
 	}
 
@@ -336,8 +341,7 @@
 		const currentIdx = options.indexOf(document.activeElement as HTMLButtonElement);
 		let nextIdx = 0;
 		if (e.key === 'ArrowDown') nextIdx = currentIdx < 0 ? 0 : (currentIdx + 1) % options.length;
-		else if (e.key === 'ArrowUp')
-			nextIdx = currentIdx <= 0 ? options.length - 1 : currentIdx - 1;
+		else if (e.key === 'ArrowUp') nextIdx = currentIdx <= 0 ? options.length - 1 : currentIdx - 1;
 		else if (e.key === 'Home') nextIdx = 0;
 		else if (e.key === 'End') nextIdx = options.length - 1;
 
@@ -355,7 +359,7 @@
 	/>
 </svelte:head>
 
-<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
+<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:px-5 sm:pb-24">
 	<header class="flex items-center gap-3">
 		<a
 			id="back-to-home"
@@ -384,7 +388,9 @@
 			class="mt-3.5 flex items-center justify-between gap-3 rounded-xl bg-again-wash px-3.5 py-2.5 text-xs"
 		>
 			<span class="font-medium text-ink">
-				Ada <strong class="font-semibold text-again tabular-nums">{progress.mistakeIds.length} soal</strong>
+				Ada <strong class="font-semibold text-again tabular-nums"
+					>{progress.mistakeIds.length} soal</strong
+				>
 				yang pernah kamu jawab kurang tepat.
 			</span>
 			<button
@@ -480,11 +486,7 @@
 								<p
 									class={[
 										'text-sm font-semibold',
-										f.isRemedial
-											? 'text-again'
-											: selected
-												? 'text-accent-ink'
-												: 'text-ink'
+										f.isRemedial ? 'text-again' : selected ? 'text-accent-ink' : 'text-ink'
 									]}
 								>
 									{f.label}
@@ -553,7 +555,9 @@
 			<p lang="ar" dir="rtl" class="text-6xl font-bold text-accent-ink">مُمْتَازٌ</p>
 			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink">Latihan selesai!</h2>
 			<p class="mt-2 text-ink-soft">
-				Kamu menjawab benar <strong class="font-semibold text-ink tabular-nums">{score} dari {total}</strong>
+				Kamu menjawab benar <strong class="font-semibold text-ink tabular-nums"
+					>{score} dari {total}</strong
+				>
 				soal (<strong class="font-semibold text-ink tabular-nums">{accuracy}%</strong>).
 			</p>
 
@@ -597,7 +601,9 @@
 					href={resolve('/')}
 					class={[
 						'flex h-12 items-center justify-center rounded-xl font-semibold transition-colors',
-						topicFilter === 'mistakes' && previousTopic === 'all' && progress.mistakeIds.length === 0
+						topicFilter === 'mistakes' &&
+						previousTopic === 'all' &&
+						progress.mistakeIds.length === 0
 							? 'bg-ink text-paper hover:bg-ink/90'
 							: 'text-ink-soft hover:bg-paper-sunk hover:text-ink'
 					]}
@@ -691,8 +697,8 @@
 											class={[
 												'rounded-xl px-3.5 py-2 text-2xl font-medium transition-all active:scale-[0.96]',
 												!answered && 'bg-paper-raised text-ink shadow-card hover:bg-accent-wash',
-												answered && scrambleIsCorrect && 'bg-paper-raised text-good font-semibold',
-												answered && !scrambleIsCorrect && 'bg-paper-raised text-again font-semibold'
+												answered && scrambleIsCorrect && 'bg-paper-raised font-semibold text-good',
+												answered && !scrambleIsCorrect && 'bg-paper-raised font-semibold text-again'
 											]}
 										>
 											{token.word}
@@ -716,7 +722,7 @@
 										class={[
 											'min-h-13 rounded-xl px-4 py-2.5 text-2xl font-medium transition-all active:scale-[0.96]',
 											isUsed
-												? 'bg-paper-sunk text-transparent pointer-events-none select-none opacity-40'
+												? 'pointer-events-none bg-paper-sunk text-transparent opacity-40 select-none'
 												: 'bg-paper-raised text-ink shadow-card hover:bg-paper-sunk/80'
 										]}
 									>

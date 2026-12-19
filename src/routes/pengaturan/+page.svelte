@@ -22,6 +22,7 @@
 		summarizeProgress,
 		type ParsedBackup
 	} from '#lib/backup.ts';
+	import { haptic } from '#lib/haptics.ts';
 	import { progress, type Theme } from '#lib/progress.svelte.ts';
 
 	const faqs = [
@@ -96,6 +97,13 @@
 		const nextOption = themeOptions[nextIndex];
 		progress.theme = nextOption.value;
 		document.getElementById(`theme-option-${nextOption.value}`)?.focus();
+	}
+
+	function toggleHaptics() {
+		progress.toggleHaptics();
+		if (progress.haptics) {
+			haptic('light');
+		}
 	}
 
 	function handleWindowKeydown(event: KeyboardEvent) {
@@ -251,13 +259,13 @@
 		</div>
 	</header>
 
-	<!-- 1. Tampilan (Theme Switcher) -->
+	<!-- 1. Tampilan & Interaksi (Theme & Haptics) -->
 	<section class="mt-5" aria-labelledby="theme-heading">
 		<h2
 			id="theme-heading"
 			class="mb-2.5 text-xs font-semibold tracking-wide text-ink-soft uppercase"
 		>
-			Tampilan
+			Tampilan & Interaksi
 		</h2>
 
 		<div class="rounded-2xl bg-paper-raised p-4 shadow-card sm:p-5">
@@ -268,7 +276,7 @@
 			<div
 				id="theme-switcher"
 				role="radiogroup"
-				aria-labelledby="theme-heading"
+				aria-label="Pilih tema tampilan"
 				class="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2"
 			>
 				{#each themeOptions as option, idx (option.value)}
@@ -285,7 +293,7 @@
 							'flex min-h-[52px] items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all active:scale-[0.98]',
 							active
 								? 'border-accent bg-accent-wash text-accent-ink'
-								: 'border-line bg-paper text-ink-soft hover:bg-paper-sunk'
+								: 'border-ink-soft/60 bg-paper text-ink-soft hover:bg-paper-sunk'
 						]}
 					>
 						<div
@@ -306,6 +314,48 @@
 						</div>
 					</button>
 				{/each}
+			</div>
+
+			<div class="mt-4 border-t border-line pt-4">
+				<button
+					id="haptics-toggle"
+					type="button"
+					role="switch"
+					aria-checked={progress.haptics}
+					aria-labelledby="haptics-label"
+					aria-describedby="haptics-hint"
+					onclick={toggleHaptics}
+					class="flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl px-1 py-1 text-left transition-colors hover:bg-paper-sunk/50 active:scale-[0.99]"
+				>
+					<div class="min-w-0">
+						<span id="haptics-label" class="block text-sm font-semibold text-ink">
+							Getaran haptik
+						</span>
+						<span id="haptics-hint" class="block text-xs leading-snug text-ink-faint">
+							Getaran halus saat membalik kartu flashcard, menjawab kuis, atau menandai kata.
+						</span>
+					</div>
+
+					<span class="flex shrink-0 items-center gap-2">
+						<span class="text-xs font-medium text-ink-faint">
+							{progress.haptics ? 'Aktif' : 'Nonaktif'}
+						</span>
+						<span
+							aria-hidden="true"
+							class={[
+								'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors',
+								progress.haptics ? 'border-accent bg-accent' : 'border-ink-soft/60 bg-paper-sunk'
+							]}
+						>
+							<span
+								class={[
+									'inline-block size-5 rounded-full transition-transform duration-200',
+									progress.haptics ? 'translate-x-5.5 bg-paper-raised' : 'translate-x-1 bg-ink-soft'
+								]}
+							></span>
+						</span>
+					</span>
+				</button>
 			</div>
 		</div>
 	</section>

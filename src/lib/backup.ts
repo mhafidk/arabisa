@@ -189,6 +189,7 @@ export function parseBackupJson(raw: string): ParseBackupResult {
 	const front = rawData.front === 'id' ? 'id' : 'ar';
 	const theme = rawData.theme === 'dark' ? 'dark' : rawData.theme === 'light' ? 'light' : undefined;
 	const speechSpeed = rawData.speechSpeed === 0.8 ? 0.8 : 1.0;
+	const haptics = typeof rawData.haptics === 'boolean' ? rawData.haptics : true;
 
 	const data: ProgressData = {
 		cards,
@@ -198,6 +199,7 @@ export function parseBackupJson(raw: string): ParseBackupResult {
 		completedLessons: sanitizeStringList(rawData.completedLessons),
 		...(theme ? { theme } : {}),
 		speechSpeed,
+		haptics,
 		mistakeIds: sanitizeStringList(rawData.mistakeIds),
 		starredWords: sanitizeStringList(rawData.starredWords)
 	};
