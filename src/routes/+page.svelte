@@ -7,8 +7,6 @@
 	import ClipboardCheck from '@lucide/svelte/icons/clipboard-check';
 	import Flame from '@lucide/svelte/icons/flame';
 	import Layers from '@lucide/svelte/icons/layers';
-	import Moon from '@lucide/svelte/icons/moon';
-	import Sun from '@lucide/svelte/icons/sun';
 	import StarMark from '#lib/components/StarMark.svelte';
 	import { getBook } from '#lib/data/books.ts';
 	import { decks } from '#lib/data/decks.ts';
@@ -45,7 +43,9 @@
 	/>
 </svelte:head>
 
-<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
+<main
+	class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-[calc(7rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))] sm:px-5 sm:pb-[calc(6rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))]"
+>
 	<!-- App Header -->
 	<header class="flex items-center justify-between">
 		<div class="flex items-center gap-2.5 text-ink">
@@ -53,39 +53,22 @@
 			<span class="text-lg font-semibold tracking-tight">Arabisa</span>
 		</div>
 
-		<div class="flex items-center gap-2">
-			<div
-				class={[
-					'flex h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-medium tabular-nums',
-					progress.studiedToday ? 'bg-accent-wash text-accent-ink' : 'bg-paper-sunk text-ink-soft'
-				]}
-				role="status"
-				aria-label="{progress.streak} hari belajar beruntun. {progress.studiedToday
-					? 'Kamu sudah belajar hari ini'
-					: 'Belajar hari ini untuk menjaga runtutan harimu'}"
-				title={progress.studiedToday
-					? 'Kamu sudah belajar hari ini'
-					: 'Belajar hari ini untuk menjaga runtutan harimu'}
-			>
-				<Flame size={16} strokeWidth={2.25} />
-				{progress.streak}
-				<span class="sr-only">hari beruntun</span>
-			</div>
-
-			<button
-				id="theme-switcher"
-				type="button"
-				onclick={() => progress.toggleTheme()}
-				class="grid size-11 place-items-center rounded-xl bg-paper-sunk text-ink-soft transition-colors hover:text-ink active:scale-[0.96]"
-				aria-label={progress.theme === 'dark' ? 'Ganti ke tema terang' : 'Ganti ke tema gelap'}
-				title={progress.theme === 'dark' ? 'Tema terang' : 'Tema gelap'}
-			>
-				{#if progress.theme === 'dark'}
-					<Sun size={18} />
-				{:else}
-					<Moon size={18} />
-				{/if}
-			</button>
+		<div
+			class={[
+				'flex h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-medium tabular-nums',
+				progress.studiedToday ? 'bg-accent-wash text-accent-ink' : 'bg-paper-sunk text-ink-soft'
+			]}
+			role="status"
+			aria-label="{progress.streak} hari belajar beruntun. {progress.studiedToday
+				? 'Kamu sudah belajar hari ini'
+				: 'Belajar hari ini untuk menjaga runtutan harimu'}"
+			title={progress.studiedToday
+				? 'Kamu sudah belajar hari ini'
+				: 'Belajar hari ini untuk menjaga runtutan harimu'}
+		>
+			<Flame size={16} strokeWidth={2.25} aria-hidden="true" />
+			{progress.streak}
+			<span class="sr-only">hari beruntun</span>
 		</div>
 	</header>
 
@@ -166,7 +149,7 @@
 
 		<div class="grid grid-cols-3 gap-2 sm:gap-2.5">
 			<div class="rounded-2xl bg-paper-raised p-3 shadow-card sm:p-3.5">
-				<p class="whitespace-nowrap text-xl font-bold text-ink tabular-nums sm:text-2xl">
+				<p class="text-xl font-bold whitespace-nowrap text-ink tabular-nums sm:text-2xl">
 					{completedCount}<span class="text-xs font-medium text-ink-faint sm:text-sm"
 						>/{lessons.length}</span
 					>
@@ -175,7 +158,7 @@
 			</div>
 
 			<div class="rounded-2xl bg-paper-raised p-3 shadow-card sm:p-3.5">
-				<p class="whitespace-nowrap text-xl font-bold text-good tabular-nums sm:text-2xl">
+				<p class="text-xl font-bold whitespace-nowrap text-good tabular-nums sm:text-2xl">
 					{vocabStats.mastered}<span class="text-xs font-medium text-ink-faint sm:text-sm"
 						>/{vocabStats.total}</span
 					>
@@ -184,7 +167,7 @@
 			</div>
 
 			<div class="rounded-2xl bg-paper-raised p-3 shadow-card sm:p-3.5">
-				<p class="whitespace-nowrap text-xl font-bold text-accent-ink tabular-nums sm:text-2xl">
+				<p class="text-xl font-bold whitespace-nowrap text-accent-ink tabular-nums sm:text-2xl">
 					{vocabStats.studied}
 				</p>
 				<p class="mt-1 text-xs font-medium text-ink-soft">Kata Dipelajari</p>
@@ -194,16 +177,16 @@
 
 	<!-- 3. Materi Pembelajaran (Materi Selanjutnya) -->
 	<section class="mt-6" aria-labelledby="topics-heading">
-		<div class="mb-2.5 flex items-center justify-between gap-4">
+		<div class="mb-1 flex items-center justify-between gap-4">
 			<h2 id="topics-heading" class="text-xs font-semibold tracking-wide text-ink-soft uppercase">
 				Materi Selanjutnya
 			</h2>
 			<a
 				href={resolve('/materi')}
-				class="inline-flex items-center gap-1 text-xs font-semibold text-accent-ink hover:underline"
+				class="-mr-2 inline-flex min-h-[44px] items-center gap-1 rounded-lg px-2 text-xs font-semibold text-accent-ink transition-colors hover:underline active:bg-paper-sunk"
 			>
 				<span>Lihat semua ({lessons.length})</span>
-				<ArrowRight size={14} />
+				<ArrowRight size={14} aria-hidden="true" />
 			</a>
 		</div>
 

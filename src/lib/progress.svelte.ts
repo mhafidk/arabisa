@@ -13,13 +13,13 @@ export type FrontSide = 'ar' | 'id';
 export type Theme = 'light' | 'dark';
 export type SpeechSpeed = 0.8 | 1.0;
 
-interface CardProgress {
+export interface CardProgress {
 	box: number;
 	reviews: number;
 	last: number;
 }
 
-interface ProgressData {
+export interface ProgressData {
 	cards: Record<string, CardProgress>;
 	streak: number;
 	lastStudyDay: string | null;
@@ -205,6 +205,47 @@ class Progress {
 			this.#data.starredWords = list.filter((w) => w !== key);
 		} else {
 			this.#data.starredWords = [...list, key];
+		}
+		this.#persist();
+	}
+
+	exportData(): ProgressData {
+		const snap = $state.snapshot(this.#data);
+		const cards: Record<string, CardProgress> = {};
+		for (const [id, entry] of Object.entries(snap.cards ?? {})) {
+			cards[id] = { box: entry.box, reviews: entry.reviews, last: entry.last };
+		}
+		return {
+			cards,
+			streak: snap.streak ?? 0,
+			lastStudyDay: snap.lastStudyDay ?? null,
+			front: this.front,
+			completedLessons: [...(snap.completedLessons ?? [])],
+			...(snap.theme === 'light' || snap.theme === 'dark' ? { theme: snap.theme } : {}),
+			speechSpeed: this.speechSpeed,
+			mistakeIds: [...(snap.mistakeIds ?? [])],
+			starredWords: [...(snap.starredWords ?? [])]
+		};
+	}
+
+	importData(next: ProgressData) {
+		const cards: Record<string, CardProgress> = {};
+		for (const [id, entry] of Object.entries(next.cards ?? {})) {
+			cards[id] = { box: entry.box, reviews: entry.reviews, last: entry.last };
+		}
+		this.#data = {
+			cards,
+			streak: next.streak,
+			lastStudyDay: next.lastStudyDay,
+			front: next.front,
+			completedLessons: [...next.completedLessons],
+			...(next.theme === 'light' || next.theme === 'dark' ? { theme: next.theme } : {}),
+			speechSpeed: next.speechSpeed ?? 1.0,
+			mistakeIds: [...(next.mistakeIds ?? [])],
+			starredWords: [...(next.starredWords ?? [])]
+		};
+		if (typeof document !== 'undefined') {
+			document.documentElement.dataset.theme = this.theme;
 		}
 		this.#persist();
 	}

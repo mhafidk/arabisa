@@ -35,9 +35,9 @@ Arabisa teaches foundational Arabic grammar and vocabulary in step-by-step lesso
 - **Flashcards:** Leitner-box spaced repetition. Decks exist per lesson (grouped by `Jilid 1` and `Jilid 2`), per category, and as a custom **Kosakata Disimpan** deck built from user-bookmarked words. Back faces include singular and plural forms (*Mufrad & Jamak*) with audio playback.
 - **Latihan (practice):** 230 interactive questions (10 per lesson across Books 1 and 2) combining multiple-choice questions, *Tebak Harakat* (choosing the right case ending), and *Susun Kata* (assembling Arabic word tiles right-to-left), plus per-book drill modes and an automatic **Ulangi Kesalahan** remedial mode for missed questions.
 - **Kosakata (vocabulary):** a searchable dictionary covering singular Arabic, plural Arabic (*Jamak*), transliteration, and Indonesian meaning, with custom grouped filters per book/lesson, word category, and bookmarked status.
-- **Settings and info:** light/dark theme switch, speech speed toggle (`0.8x` / `1.0x`), an About & FAQ page (Tentang), and a privacy policy page (Privasi).
+- **Settings and info:** a Settings page (`/pengaturan`, with `/tentang` redirecting there) containing the light/dark theme switch, offline JSON backup & restore, the About section, and FAQ; speech speed toggle (`0.8x` / `1.0x`); and a privacy policy page (`/privasi`).
 - **Tech:** SvelteKit with the static adapter, Svelte 5, Tailwind v4, Capacitor 8 (Android), and a service worker for offline use. Fonts and compressed MP3 audio clips are bundled locally. State is stored in `localStorage` on the device.
-- **Terminology:** the UI is in Indonesian (`lang="id"`). Routes and labels use Indonesian terms: Materi, Latihan, Kosakata, Dek/Flashcard, Tentang, Privasi, Dikuasai.
+- **Terminology:** the UI is in Indonesian (`lang="id"`). Routes and labels use Indonesian terms: Materi, Latihan, Kosakata, Dek/Flashcard, Pengaturan, Privasi, Dikuasai.
 - **Arabic text:** must always render right-to-left with full harakat. Diacritics must stay legible at every size where Arabic appears.
 - **Scope direction:** grow to cover later books in the Madinah Arabic Reader series (Book 3 onward) while staying offline, ad-free, and account-free.
 - **Open:** when Book 3 and subsequent books will be added is undecided.

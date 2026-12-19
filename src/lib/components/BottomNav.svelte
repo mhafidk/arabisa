@@ -3,9 +3,9 @@
 	import { page } from '$app/state';
 	import BookOpen from '@lucide/svelte/icons/book-open';
 	import ClipboardCheck from '@lucide/svelte/icons/clipboard-check';
-	import HelpCircle from '@lucide/svelte/icons/help-circle';
 	import Layers from '@lucide/svelte/icons/layers';
 	import Search from '@lucide/svelte/icons/search';
+	import Settings from '@lucide/svelte/icons/settings';
 
 	const pathname = $derived(page.url.pathname);
 	const hidden = $derived(pathname.startsWith('/deck/'));
@@ -40,11 +40,12 @@
 			match: (p: string) => p.startsWith('/kosakata')
 		},
 		{
-			id: 'nav-tab-tentang',
-			label: 'Tentang',
-			href: resolve('/tentang'),
-			icon: HelpCircle,
-			match: (p: string) => p.startsWith('/tentang') || p.startsWith('/privasi')
+			id: 'nav-tab-pengaturan',
+			label: 'Pengaturan',
+			href: resolve('/pengaturan'),
+			icon: Settings,
+			match: (p: string) =>
+				p.startsWith('/pengaturan') || p.startsWith('/tentang') || p.startsWith('/privasi')
 		}
 	];
 </script>
@@ -72,7 +73,7 @@
 					<div
 						class={[
 							'grid h-7 w-11 place-items-center rounded-md transition-all duration-200',
-							active ? 'bg-accent-wash scale-100 text-accent-ink' : 'group-hover:bg-paper-sunk/60'
+							active ? 'scale-100 bg-accent-wash text-accent-ink' : 'group-hover:bg-paper-sunk/60'
 						]}
 					>
 						<Icon size={18} strokeWidth={active ? 2.4 : 2} aria-hidden="true" />

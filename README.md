@@ -77,7 +77,8 @@ learn-arabic-app/
 │   │   ├── deck/[id]/             # Latihan flashcard interaktif
 │   │   ├── latihan/               # Latihan soal pilihan ganda, susun kata, & tebak harakat
 │   │   ├── kosakata/              # Kamus kosakata, bentuk jamak, & filter
-│   │   ├── tentang/               # Informasi aplikasi & FAQ
+│   │   ├── pengaturan/            # Pengaturan tema, cadangan data, tentang & FAQ
+│   │   ├── tentang/               # Redirect ke /pengaturan
 │   │   └── privasi/               # Kebijakan Privasi
 │   ├── service-worker/    # Service worker offline cache
 │   └── app.html           # Template root HTML

@@ -12,27 +12,29 @@
 	/>
 </svelte:head>
 
-<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-28 sm:pb-24 sm:px-5">
+<main
+	class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-5 pb-[calc(7rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))] sm:px-5 sm:pb-[calc(6rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))]"
+>
 	<header class="flex items-center gap-3">
 		<a
-			id="back-to-tentang"
-			href={resolve('/tentang')}
+			id="back-to-pengaturan"
+			href={resolve('/pengaturan')}
 			class="-ml-2 grid size-11 shrink-0 place-items-center rounded-xl text-ink-soft transition-colors hover:bg-paper-sunk hover:text-ink"
-			aria-label="Kembali ke halaman Tentang"
+			aria-label="Kembali ke halaman Pengaturan"
 		>
-			<ArrowLeft size={22} />
+			<ArrowLeft size={22} aria-hidden="true" />
 		</a>
 		<div class="min-w-0 flex-1">
 			<h1 class="truncate text-lg leading-tight font-semibold text-ink">Kebijakan Privasi</h1>
-			<p class="text-xs text-ink-faint">Terakhir diperbarui: 11 November 2026</p>
+			<p class="text-xs text-ink-faint">Terakhir diperbarui: 19 Desember 2026</p>
 		</div>
 	</header>
 
 	<article
-		class="mt-5 space-y-5 rounded-2xl bg-paper-raised p-5 text-sm leading-relaxed text-ink-soft shadow-card"
+		class="mt-5 space-y-5 rounded-2xl bg-paper-raised p-4 text-sm leading-relaxed text-ink-soft shadow-card sm:p-5"
 	>
 		<div class="flex items-start gap-3 rounded-xl bg-good-wash p-3.5 text-ink">
-			<ShieldCheck size={20} class="mt-0.5 shrink-0 text-good" />
+			<ShieldCheck size={20} class="mt-0.5 shrink-0 text-good" aria-hidden="true" />
 			<p class="text-xs leading-relaxed">
 				<strong class="font-semibold">Ringkasan:</strong> Arabisa berjalan 100% secara offline. Kami tidak
 				mengumpulkan, menyimpan di server, melacak, atau membagikan data pribadi apa pun dari perangkatmu.
@@ -64,7 +66,8 @@
 				Data tersebut tidak pernah dikirim ke server mana pun dan dapat kamu hapus kapan saja dengan
 				menghapus data aplikasi melalui pengaturan perangkat atau mencopot pemasangan (<em
 					>uninstall</em
-				>) aplikasi.
+				>) aplikasi. Kamu juga dapat mengekspor dan memulihkan salinan progres secara manual dalam
+				format JSON di perangkatmu sendiri melalui halaman Pengaturan.
 			</p>
 		</section>
 

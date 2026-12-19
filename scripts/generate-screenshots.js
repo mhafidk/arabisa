@@ -10,7 +10,7 @@ const SCREENS = [
 	{ name: '03-flashcard-leitner.png', path: '/deck/lesson-1' },
 	{ name: '04-latihan-soal.png', path: '/latihan' },
 	{ name: '05-kamus-kosakata.png', path: '/kosakata' },
-	{ name: '06-tentang-dan-faq.png', path: '/tentang' }
+	{ name: '06-pengaturan.png', path: '/pengaturan' }
 ];
 
 const DEVICES = [

@@ -12,7 +12,7 @@ Seluruh aset grafis di bawah ini sudah tersedia dan memenuhi syarat rasio serta 
 | :----------------------------------- | :-------------------------------------------- | :---------------------------------------------------------------- |
 | **App Icon (Play Store)**            | `docs/playstore/icon-512-playstore.png`       | 512 × 512 px PNG (Full-bleed square, sesuai syarat Google Play)   |
 | **Feature Graphic**                  | `docs/playstore/feature-graphic-1024x500.png` | 1024 × 500 px PNG                                                 |
-| **Screenshot Ponsel (6 gambar)**     | `docs/playstore/screenshots/phone/*.png`      | 1080 × 1920 px PNG (Beranda, Materi, Flashcard, Kuis, Kamus, FAQ) |
+| **Screenshot Ponsel (6 gambar)**     | `docs/playstore/screenshots/phone/*.png`      | 1080 × 1920 px PNG (Beranda, Materi, Flashcard, Kuis, Kamus, Pengaturan) |
 | **Screenshot Tablet 7" (6 gambar)**  | `docs/playstore/screenshots/tablet-7/*.png`   | 1200 × 1920 px PNG (Rasio 10:16 untuk tablet kecil)               |
 | **Screenshot Tablet 10" (6 gambar)** | `docs/playstore/screenshots/tablet-10/*.png`  | 1600 × 2560 px PNG (Rasio 10:16 untuk tablet besar)               |
 | **Android Adaptive & Legacy Icons**  | `android/app/src/main/res/mipmap-*`           | `mdpi` s/d `xxxhdpi` + XML vector                                 |

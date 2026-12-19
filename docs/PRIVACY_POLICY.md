@@ -2,7 +2,7 @@
 
 **Nama Aplikasi:** Arabisa  
 **ID Paket (Application ID):** `com.mhk.arabisa`  
-**Terakhir Diperbarui:** 11 November 2026
+**Terakhir Diperbarui:** 19 Desember 2026
 
 ## Ringkasan
 
@@ -16,7 +16,7 @@ Aplikasi **Arabisa** (`com.mhk.arabisa`) tidak mengumpulkan informasi pribadi ap
 
 Seluruh catatan progres belajarmu, meliputi topik pelajaran yang selesai, progres hafalan _flashcard_ (Leitner box), kosakata yang disimpan, daftar soal latihan yang perlu diulang, runtutan hari belajar (_streak_), kecepatan audio pelafalan, serta pilihan tema tampilan terang atau gelap, disimpan secara lokal di penyimpanan internal perangkatmu (`localStorage`).
 
-Data tersebut tidak pernah dikirim ke server mana pun dan dapat kamu hapus kapan saja dengan menghapus data aplikasi melalui pengaturan perangkat atau mencopot pemasangan (_uninstall_) aplikasi.
+Data tersebut tidak pernah dikirim ke server mana pun dan dapat kamu hapus kapan saja dengan menghapus data aplikasi melalui pengaturan perangkat atau mencopot pemasangan (_uninstall_) aplikasi. Kamu juga dapat mengekspor dan memulihkan salinan progres secara manual dalam format JSON di perangkatmu sendiri melalui halaman Pengaturan.
 
 ## 3. Layanan Pihak Ketiga, Analitik & Iklan
 
